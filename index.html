@@ -1,0 +1,3766 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f7a68">
+<title>יוונית בקלות — לימוד יוונית בשיטת TPRS</title>
+<meta name="description" content="אפליקציית לימוד יוונית בעברית בשיטת TPRS: סיפור, הקראה, פירוק מילים, שאלות הבנה ומענה קולי.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f7a68'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EΕΛ%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f8f5ef;
+  --card:#fffdf9;
+  --ink:#1e2a32;
+  --muted:#6b7c85;
+  --line:#e8e0d4;
+  --brand:#2f7a68;
+  --brand-2:#1f5a4c;
+  --brand-soft:#e7f2ee;
+  --accent:#c9791f;
+  --accent-soft:#fdf1e2;
+  --danger:#b34a37;
+  --radius:20px;
+  --shadow:0 10px 30px rgba(30,42,50,.07);
+  --shadow-sm:0 4px 14px rgba(30,42,50,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Heebo","Rubik","Assistant","Segoe UI",system-ui,-apple-system,"Arial",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1100px 520px at 100% -8%, #e9f3ef 0%, rgba(233,243,239,0) 62%),
+    radial-gradient(900px 460px at -8% 0%, #fdf1e3 0%, rgba(253,241,227,0) 58%),
+    var(--bg);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+}
+h1,h2,h3,h4{margin:0;line-height:1.28;font-weight:800}
+p{margin:0}
+ul,ol{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+a{color:var(--brand-2)}
+[hidden]{display:none!important}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+.el{direction:ltr;unicode-bidi:isolate;font-family:"Noto Sans Greek","DejaVu Sans","Segoe UI",system-ui,sans-serif}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;right:-999px;top:8px;background:#fff;padding:8px 14px;border-radius:10px;z-index:200}
+.skip:focus{right:12px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(248,245,239,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:46px;height:46px;flex:none;border-radius:14px;background:linear-gradient(150deg,#3f9a83,#256656);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.5px;box-shadow:0 6px 16px rgba(47,122,104,.3)}
+.brand-text{min-width:0}
+.brand-text h1{font-size:1.12rem;letter-spacing:-.01em}
+.brand-text p{margin:1px 0 0;font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-actions{display:flex;gap:8px;flex:none}
+
+/* ---------- stepper ---------- */
+.stepper{display:flex;gap:6px;list-style:none;padding:8px 0 12px;overflow-x:auto;scrollbar-width:none}
+.stepper::-webkit-scrollbar{display:none}
+.stepper li{flex:1 1 0;min-width:148px}
+.step{width:100%;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:14px;border:1px solid transparent;background:rgba(255,253,249,.55);color:var(--muted);font-size:.88rem;font-weight:700;transition:background .18s,border-color .18s,color .18s,box-shadow .18s}
+.step .num{width:24px;height:24px;flex:none;border-radius:50%;background:#efe9dd;color:#6b7c85;display:grid;place-items:center;font-size:.78rem;transition:.18s}
+.step:hover{background:#fffdf9;color:var(--brand-2)}
+.step.is-active{background:#fff;border-color:var(--brand);color:var(--brand-2);box-shadow:var(--shadow-sm)}
+.step.is-active .num{background:var(--brand);color:#fff}
+.step.is-done .num{background:var(--brand-soft);color:var(--brand-2)}
+
+/* ---------- layout ---------- */
+.panel{display:flex;flex-direction:column;gap:16px;padding-bottom:36px;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card h3{font-size:1.05rem;margin-bottom:6px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.nav-row{margin-top:4px}
+.hint{font-size:.79rem;color:var(--muted);margin-top:10px;line-height:1.55}
+.muted-sm{font-size:.87rem;color:var(--muted);margin:2px 0 10px;line-height:1.55}
+
+/* ---------- hero ---------- */
+.hero{display:flex;gap:18px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#eaf4f0,#fdf3e6);border:1px solid #e2e9de}
+.hero h2{font-size:1.32rem;margin:8px 0 6px}
+.hero p{color:#4d5c64;font-size:.94rem;max-width:62ch}
+.hero-emoji{font-size:2.7rem;opacity:.9;flex:none;filter:saturate(.85)}
+.eyebrow{display:inline-block;font-size:.73rem;font-weight:800;letter-spacing:.04em;color:var(--brand);background:var(--brand-soft);padding:3px 10px;border-radius:999px}
+
+/* ---------- story ---------- */
+.story-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.story-title{font-size:1.5rem;margin:10px 0 2px;color:var(--brand-2);text-align:right}
+.story-sub{color:var(--muted);font-size:.93rem}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.73rem;background:#f3efe6;border:1px solid var(--line);color:#5d6b73;border-radius:999px;padding:4px 10px;font-weight:600}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 4px;padding:12px;border-radius:16px;background:#f8f5ef;border:1px dashed var(--line)}
+.level-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding:8px 10px;border-radius:14px;background:#f8f5ef;border:1px solid var(--line)}
+.level-filter .chip{padding:6px 12px;font-size:.82rem}
+.level-filter .seg-label{padding:0 4px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:.9rem;transition:transform .15s,background .15s,border-color .15s,box-shadow .15s;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.btn:hover{background:#faf7f1;border-color:#d8cdbb;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn:focus-visible,.icon-btn:focus-visible,.step:focus-visible,.mic:focus-visible{outline:3px solid #a9d3c6;outline-offset:2px}
+.btn.primary{background:linear-gradient(150deg,#35836f,#256656);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(47,122,104,.24)}
+.btn.primary:hover{background:linear-gradient(150deg,#2d7663,#1f5a4c)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:7px 11px;font-size:.83rem;border-radius:10px}
+.btn.block{width:100%;margin-top:10px}
+.btn .ico{font-size:.8em;line-height:1}
+.seg{display:inline-flex;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg-label{font-size:.72rem;color:var(--muted);padding:0 7px;font-weight:700}
+.seg-btn{border:none;background:transparent;padding:6px 10px;border-radius:9px;font-size:.8rem;font-weight:800;color:var(--muted);transition:.15s}
+.seg-btn.is-active{background:var(--brand-soft);color:var(--brand-2)}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;color:#4d5c64;cursor:pointer;user-select:none;font-weight:600}
+.switch input{appearance:none;-webkit-appearance:none;width:38px;height:22px;border-radius:999px;background:#dcd3c3;position:relative;transition:background .2s;cursor:pointer;flex:none;margin:0}
+.switch input::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:right .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch input:checked{background:var(--brand)}
+.switch input:checked::after{right:19px}
+
+/* ---------- sentences ---------- */
+.sentences{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:6px;direction:ltr}
+.sentence{display:flex;gap:12px;align-items:flex-start;padding:11px 13px;border-radius:16px;border:1px solid transparent;transition:background .2s,border-color .2s,box-shadow .2s}
+.sentence:hover{background:#fbf8f2}
+.sentence.is-active{background:linear-gradient(90deg,#e9f4ef,#f8fcfa);border-color:#bedcd2;box-shadow:0 4px 14px rgba(47,122,104,.09)}
+.sentence .idx{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);font-weight:800;font-size:.8rem;display:grid;place-items:center;transition:.15s}
+.sentence.is-active .idx{background:var(--brand);border-color:var(--brand);color:#fff}
+.sentence .stext{flex:1;min-width:0}
+.sentence .el{font-size:1.2rem;line-height:1.62;color:#17242b;text-align:left}
+.sentence .he{font-size:.87rem;color:var(--muted);margin-top:3px;text-align:right;direction:rtl}
+.sentences.hide-he .he{display:none}
+.w{cursor:pointer;border-radius:6px;padding:0 2px;transition:background .15s,box-shadow .15s;border-bottom:2px solid transparent}
+.w:hover{background:var(--accent-soft);border-bottom-color:#e5b170}
+.w.is-open{background:#fbe3c6;border-bottom-color:var(--accent)}
+
+/* ---------- chips / word chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.84rem;font-weight:700;transition:.15s}
+.chip:hover{border-color:var(--brand);color:var(--brand-2);background:var(--brand-soft)}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.wordchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:10px;margin-top:16px}
+.wchip{display:flex;flex-direction:column;gap:2px;text-align:right;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;transition:.15s}
+.wchip:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.wchip .g{font-size:1.02rem;font-weight:800;color:var(--brand-2);text-align:left}
+.wchip .t{font-size:.74rem;color:var(--accent);font-weight:700}
+.wchip .h{font-size:.84rem;color:#4d5c64}
+.mini-el{font-size:1.08rem;line-height:1.95;color:#243239;text-align:left;margin-top:8px}
+
+/* ---------- tables ---------- */
+.table{width:100%;border-collapse:collapse;font-size:.9rem}
+.table th,.table td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+.table th{font-size:.76rem;color:var(--muted);font-weight:800}
+.table td.g{text-align:left}
+.table td.tr{color:var(--accent);font-weight:700}
+.table tr:last-child td{border-bottom:none}
+
+/* ---------- questions ---------- */
+.qbar{display:flex;align-items:center;gap:12px;margin:14px 0}
+.qbar .score{font-size:.84rem;color:var(--muted);font-weight:700;white-space:nowrap}
+.progress{height:8px;border-radius:999px;background:#eee7da;overflow:hidden;flex:1;min-width:60px}
+.progress > i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#2f7a68,#4aa78f);transition:width .35s ease}
+.qcard{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.qtop{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.qtype{font-size:.71rem;font-weight:800;color:#9a5b12;background:var(--accent-soft);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.qel{font-size:1.12rem;font-weight:700;color:#17242b;text-align:left}
+.qhe{font-size:.84rem;color:var(--muted);text-align:right}
+.icon-btn{width:36px;height:36px;flex:none;border-radius:11px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:.95rem;transition:.15s}
+.icon-btn:hover{background:var(--brand-soft);border-color:var(--brand)}
+details.ans{margin-top:2px}
+details.ans summary{cursor:pointer;font-size:.82rem;color:var(--brand);font-weight:800;list-style:none}
+details.ans summary::-webkit-details-marker{display:none}
+details.ans summary::before{content:"▸ ";font-size:.8em}
+details.ans[open] summary::before{content:"▾ "}
+.ansbody{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--brand-soft);font-size:.95rem;text-align:left}
+
+/* ---------- quiz ---------- */
+.quiz-top{display:flex;align-items:center;gap:12px;font-size:.83rem;color:var(--muted);font-weight:700}
+.quiz-el{font-size:1.5rem;font-weight:800;color:#16232a;text-align:left;margin:18px 0 6px;line-height:1.45}
+.quiz-he{font-size:.94rem;color:var(--muted);text-align:right;min-height:1.4em}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+.mic-wrap{display:flex;flex-direction:column;align-items:center;gap:9px;margin:18px 0 6px}
+.mic{width:96px;height:96px;border-radius:50%;border:none;color:#fff;font-size:2rem;display:grid;place-items:center;background:linear-gradient(160deg,#3f9a83,#256656);box-shadow:0 12px 26px rgba(47,122,104,.3);transition:transform .18s,background .18s}
+.mic:hover{transform:translateY(-2px)}
+.mic.is-listening{background:linear-gradient(160deg,#e59a52,#cf6f26);animation:pulse 1.5s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,121,31,.45)}70%{box-shadow:0 0 0 22px rgba(201,121,31,0)}100%{box-shadow:0 0 0 0 rgba(201,121,31,0)}}
+.mic-label{font-size:.83rem;color:var(--muted);font-weight:600;text-align:center}
+.transcript{min-height:54px;border:1px dashed #d9cfbe;border-radius:14px;padding:12px 14px;background:#fbf8f2;font-size:1.05rem;text-align:left;direction:ltr;unicode-bidi:isolate}
+.transcript:empty::before{content:"מה שתגידו יופיע כאן…";color:#a9b4ba;font-size:.88rem;direction:rtl}
+.transcript.is-interim{color:#8a969c}
+.feedback{border-radius:14px;padding:12px 14px;font-size:.94rem;line-height:1.6;display:none;margin-top:12px}
+.feedback.show{display:block;animation:fade .25s ease}
+.feedback.ok{background:#e9f5f0;border:1px solid #bfe0d5;color:#1c5346}
+.feedback.warn{background:#fdf2e4;border:1px solid #f0d5b3;color:#8a5620}
+.feedback .ans-line{margin-top:6px;font-size:1rem;color:#243239}
+.feedback .fb-title{font-weight:800}
+.typing{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.typing input{flex:1;min-width:180px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:.95rem;direction:ltr}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:#e4dccd;border:none;padding:0}
+.dot.ok{background:var(--brand)}
+.dot.bad{background:#dfa48f}
+.dot.now{outline:2px solid var(--brand-2);outline-offset:2px}
+.done-box{text-align:center;padding:10px 0}
+.done-box .big{font-size:3rem;line-height:1}
+.done-box h3{font-size:1.3rem;margin:10px 0 4px}
+.done-box p{color:var(--muted);font-size:.94rem}
+
+/* ---------- sheets & modals ---------- */
+.overlay{position:fixed;inset:0;background:rgba(18,28,33,.38);backdrop-filter:blur(3px);z-index:80;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--card);width:min(620px,100%);border-radius:24px 24px 0 0;padding:22px;box-shadow:0 -12px 40px rgba(0,0,0,.18);animation:slideUp .25s ease;max-height:92vh;overflow:auto}
+@keyframes slideUp{from{transform:translateY(28px);opacity:.7}to{transform:none;opacity:1}}
+@media (min-width:700px){.overlay{align-items:center;padding:24px}.sheet{border-radius:24px}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.sheet-head h3{font-size:1.15rem}
+.word-big{font-size:2rem;font-weight:800;color:var(--brand-2);text-align:left;margin:10px 0 2px;line-height:1.25}
+.word-tr{font-size:1.05rem;color:var(--accent);font-weight:800}
+.word-he{font-size:1.12rem;margin-top:6px;line-height:1.6}
+.word-sent{font-size:.88rem;color:var(--muted);text-align:left;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.word-sent .el{font-size:.95rem}
+.wbw-word{font-size:2.5rem;font-weight:800;color:var(--brand-2);text-align:center;margin:10px 0 2px;line-height:1.3}
+.wbw-tr{text-align:center;color:var(--accent);font-weight:800;font-size:1.05rem}
+.wbw-he{text-align:center;font-size:1.25rem;margin-top:4px;font-weight:600}
+.wbw-sent{text-align:center;color:var(--muted);font-size:.88rem;margin-top:14px;padding:10px;background:#f8f5ef;border-radius:12px}
+.wbw-sent .el{font-size:.95rem}
+
+/* ---------- forms ---------- */
+.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.field > span{font-size:.8rem;font-weight:700;color:#4d5c64}
+input[type=text],input[type=password],select,textarea{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:.95rem;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #bcdcd1;outline-offset:1px;border-color:var(--brand)}
+textarea{resize:vertical;min-height:110px;line-height:1.65}
+.paste summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:800;list-style:none}
+.paste summary::-webkit-details-marker{display:none}
+.paste summary .chev{transition:transform .2s;color:var(--muted)}
+.paste[open] summary .chev{transform:rotate(180deg)}
+.paste-body{margin-top:14px}
+.voice-box{margin-top:14px;padding:12px;border-radius:12px;background:#f8f5ef;border:1px dashed var(--line);font-size:.82rem;color:var(--muted);line-height:1.6}
+.voice-box b{color:#4d5c64}
+.lib-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:10px}
+.lib-item .t{font-weight:800;color:var(--brand-2);text-align:right}
+.lib-item .s{font-size:.8rem;color:var(--muted);margin-top:2px}
+.lib-item .acts{display:flex;gap:6px;flex:none}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);background:#1f2c33;color:#fff;padding:12px 18px;border-radius:14px;font-size:.88rem;box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;max-width:92vw;text-align:center;line-height:1.5}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#8f3a2c}
+.foot{padding:10px 0 42px;text-align:center;color:var(--muted);font-size:.78rem;line-height:1.8}
+
+/* ---------- retelling ---------- */
+.retell-result{margin-top:16px}
+.retell-stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.stat{flex:1 1 140px;background:#f8f5ef;border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--brand-2);line-height:1.2}
+.stat span{font-size:.78rem;color:var(--muted);font-weight:700}
+.keylist{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.keylist .k{border-radius:999px;padding:6px 10px;font-size:.85rem;border:1px solid var(--line);background:#fff}
+.keylist .k.ok{background:#e9f5f0;border-color:#bfe0d5;color:#1c5346}
+.keylist .k.miss{background:#fdf2e4;border-color:#f0d5b3;color:#8a5620}
+.cmp{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.cmp .el{text-align:left;font-size:.95rem;line-height:1.7;color:#243239}
+.retell-result .fb-title{font-weight:800}
+
+/* ---------- responsive ---------- */
+@media (max-width:760px){
+  .grid-2{grid-template-columns:1fr}
+  .hero-emoji{display:none}
+}
+@media (max-width:600px){
+  .brand-text p{display:none}
+  .brand-text h1{font-size:1.02rem}
+  .logo{width:40px;height:40px;border-radius:12px;font-size:13px}
+  .card{padding:16px;border-radius:16px}
+  .hero h2{font-size:1.14rem}
+  .hero p{font-size:.88rem}
+  .story-title{font-size:1.28rem}
+  .sentence .el{font-size:1.08rem}
+  .sentence{padding:9px 10px;gap:9px}
+  .quiz-el{font-size:1.24rem}
+  .stepper li{min-width:126px}
+  .step{font-size:.79rem;padding:8px 9px;gap:6px}
+  .mic{width:84px;height:84px;font-size:1.7rem}
+  .wbw-word{font-size:2.05rem}
+  .sheet{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דלג לתוכן</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">ΕΛ</div>
+      <div class="brand-text">
+        <h1>יוונית בקלות</h1>
+        <p>לימוד יוונית בשיטת TPRS — סיפור, הבנה, דיבור</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn ghost sm" id="btnLibraryTop" type="button">📚 מאגר</button>
+      <button class="btn ghost sm" id="btnSettings" type="button">⚙️ הגדרות</button>
+    </div>
+  </div>
+</header>
+
+<nav class="stepper-wrap" aria-label="שלבי השיעור">
+  <div class="wrap">
+    <ol class="stepper" id="stepper">
+      <li><button class="step is-active" type="button" data-step="1"><span class="num">1</span><span class="lbl">סיפור והקראה</span></button></li>
+      <li><button class="step" type="button" data-step="2"><span class="num">2</span><span class="lbl">שאלות ותשובות</span></button></li>
+      <li><button class="step" type="button" data-step="3"><span class="num">3</span><span class="lbl">ספרו את הסיפור</span></button></li>
+    </ol>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+
+  <!-- ================= STEP 1 ================= -->
+  <section class="panel" id="panel-1" aria-labelledby="h-step1">
+    <div class="hero card">
+      <div>
+        <span class="eyebrow">שלב 1 מתוך 3</span>
+        <h2 id="h-step1">קוראים סיפור ביוונית — ומבינים הכול</h2>
+        <p>בשיטת TPRS מתחילים מסיפור קצר ופשוט. הקשיבו להקראה, עקבו אחרי המשפט המסומן, ולחצו על כל מילה כדי לגלות את המשמעות שלה.</p>
+      </div>
+      <div class="hero-emoji" aria-hidden="true">📖</div>
+    </div>
+
+    <div class="card">
+      <div class="story-head">
+        <div>
+          <span class="eyebrow" id="storyTopic">מהמאגר</span>
+          <h2 class="story-title el" id="storyTitleEl" dir="ltr">—</h2>
+          <p class="story-sub" id="storyTitleHe">—</p>
+        </div>
+        <div class="meta" id="storyMeta"></div>
+      </div>
+
+      <div class="level-filter" role="group" aria-label="סינון לפי רמת קושי">
+        <span class="seg-label">רמת קושי</span>
+        <button class="chip is-active" type="button" data-level="all">הכל</button>
+        <button class="chip" type="button" data-level="A0">A0 · צעד ראשון</button>
+        <button class="chip" type="button" data-level="A1">A1 · מתחילים</button>
+        <button class="chip" type="button" data-level="A2">A2 · מתקדמים</button>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn primary" id="btnRead" type="button"><span class="ico">▶</span> הקרא סיפור</button>
+        <button class="btn" id="btnStop" type="button" disabled><span class="ico">■</span> עצור</button>
+        <div class="seg" role="group" aria-label="קצב הקראה">
+          <span class="seg-label">קצב</span>
+          <button class="seg-btn is-active" type="button" data-rate="1">1x</button>
+          <button class="seg-btn" type="button" data-rate="0.75">0.75x</button>
+          <button class="seg-btn" type="button" data-rate="0.6">0.6x</button>
+        </div>
+        <label class="switch"><input type="checkbox" id="toggleHe" checked><span>תרגום לעברית</span></label>
+      </div>
+
+      <ol class="sentences" id="sentences"></ol>
+      <p class="hint">טיפ: לחיצה על מספר המשפט מקריאה רק אותו משפט. לחיצה על מילה פותחת פירוש, תעתיק והשמעה.</p>
+      <p class="hint" id="voiceHint"></p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>✨ סיפור חדש</h3>
+        <p class="muted-sm">בחרו נושא וניצור סיפור. בלי מפתח API נבחר סיפור מהמאגר; עם מפתח — ניצור סיפור חדש לגמרי.</p>
+        <div class="chips" id="topics"></div>
+        <p class="hint" id="genLevelHint"></p>
+        <button class="btn primary block" id="btnNewStory" type="button">צור סיפור חדש</button>
+      </div>
+      <div class="card">
+        <h3>📚 מאגר הסיפורים</h3>
+        <p class="muted-sm" id="libraryCount">טוען…</p>
+        <button class="btn block" id="btnLibrary" type="button">פתח את המאגר</button>
+        <button class="btn block" id="btnRandom" type="button">🎲 סיפור אקראי</button>
+      </div>
+    </div>
+
+    <details class="card paste">
+      <summary><span>📝 הדבקת סיפור משלך</span><span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="paste-body">
+        <label class="field">
+          <span>כותרת (לא חובה)</span>
+          <input id="pasteTitle" type="text" placeholder="לדוגמה: הסיפור שלי על טיול" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>טקסט ביוונית</span>
+          <textarea id="pasteText" rows="6" dir="ltr" placeholder="Γράφω μια μικρή ιστορία…"></textarea>
+        </label>
+        <div class="row">
+          <button class="btn primary" id="btnLoadPaste" type="button">טען את הסיפור</button>
+          <button class="btn" id="btnAiEnrich" type="button">✨ הוסף תרגום ושאלות עם AI</button>
+        </div>
+        <p class="hint">אפשר להדביק 5–8 משפטים פשוטים. מילים מוכרות יקבלו פירוש מהמאגר המקומי; עם מפתח API אפשר להעשיר את הכול אוטומטית.</p>
+      </div>
+    </details>
+
+    <div class="row nav-row">
+      <button class="btn primary" type="button" data-goto="2">המשך לשלב 2 — שאלות ותשובות</button>
+    </div>
+  </section>
+
+  <!-- ================= STEP 2: questions + answers ================= -->
+  <section class="panel" id="panel-2" aria-labelledby="h-step2" hidden>
+    <div class="hero card">
+      <div>
+        <span class="eyebrow">שלב 2 מתוך 3</span>
+        <h2 id="h-step2">שאלות הבנה — עונים כאן, מיד</h2>
+        <p>שאלה אחת בכל פעם. הקשיבו לשאלה ביוונית, ענו בקול או בהקלדה — וקבלו משוב מיד. אפשר לחזור אחורה, לדלג קדימה ולחזור על השאלות.</p>
+      </div>
+      <div class="hero-emoji" aria-hidden="true">🎤</div>
+    </div>
+
+    <div class="card">
+      <div class="quiz-top">
+        <span id="quizCounter">שאלה 1</span>
+        <div class="progress"><i id="quizBar"></i></div>
+        <span class="score" id="qScore">0 מתוך 0</span>
+      </div>
+
+      <div id="quizBody">
+        <div class="quiz-el el" id="quizEl" dir="ltr"></div>
+        <div class="quiz-he" id="quizHe"></div>
+        <div class="quiz-actions">
+          <span class="qtype" id="quizType">כן/לא</span>
+          <button class="btn sm" id="btnQuizRead" type="button">🔊 השמע שאלה</button>
+          <button class="btn sm" id="btnQuizReveal" type="button">👁 הצג תשובה</button>
+        </div>
+
+        <div class="mic-wrap">
+          <button class="mic" id="btnMic" type="button" aria-label="לחצו כדי לענות בקול">🎤</button>
+          <div class="mic-label" id="micLabel">לחצו על המיקרופון וענו ביוונית</div>
+        </div>
+
+        <div class="transcript" id="transcript" aria-live="polite"></div>
+
+        <div class="typing">
+          <input id="typedAnswer" type="text" placeholder="או הקלידו את התשובה ביוונית…" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button class="btn" id="btnCheckTyped" type="button">בדוק תשובה</button>
+        </div>
+
+        <div class="feedback" id="feedback" role="status"></div>
+
+        <div class="row" style="justify-content:space-between;margin-top:18px">
+          <button class="btn" id="btnQuizPrev" type="button">הקודם</button>
+          <button class="btn primary" id="btnQuizNext" type="button">הבא</button>
+        </div>
+        <div class="dots" id="quizDots"></div>
+      </div>
+
+      <div id="quizDone" hidden></div>
+
+      <div class="row" style="justify-content:center;margin-top:10px">
+        <button class="btn sm" id="btnRestartQuiz" type="button">התחל את השאלות מחדש</button>
+      </div>
+
+      <div class="row nav-row">
+        <button class="btn" type="button" data-goto="1">חזרה לסיפור</button>
+        <button class="btn primary" type="button" data-goto="3">המשך לשלב 3 — ספרו את הסיפור</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STEP 3: retelling ================= -->
+  <section class="panel" id="panel-3" aria-labelledby="h-step3" hidden>
+    <div class="hero card">
+      <div>
+        <span class="eyebrow">שלב 3 מתוך 3</span>
+        <h2 id="h-step3">ספרו את הסיפור בעצמכם</h2>
+        <p>ספרו את הסיפור שוב, במילים שלכם וביוונית. אפשר לדבר למיקרופון כמה משפטים ברצף, או להקליד. בסיום נבדוק יחד מה כבר זוכרים ומה אפשר לשפר.</p>
+      </div>
+      <div class="hero-emoji" aria-hidden="true">🗣️</div>
+    </div>
+
+    <div class="card">
+      <label class="field">
+        <span>הסיפור שלכם ביוונית</span>
+        <textarea id="retellText" rows="6" dir="ltr" placeholder="Ξεκινάω την ιστορία…"></textarea>
+      </label>
+
+      <div class="mic-wrap">
+        <button class="mic" id="btnRetellMic" type="button" aria-label="לחצו כדי לספר את הסיפור">🎤</button>
+        <div class="mic-label" id="retellMicLabel">לחצו על המיקרופון וספרו את הסיפור — אפשר כמה משפטים ברצף</div>
+      </div>
+
+      <div class="transcript" id="retellTranscript" aria-live="polite"></div>
+
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" id="btnRetellEval" type="button">🧪 הערך את הסיפור שלי</button>
+        <button class="btn" id="btnRetellClear" type="button">נקה</button>
+      </div>
+
+      <div id="retellResult" class="retell-result"></div>
+    </div>
+
+    <div class="row nav-row">
+      <button class="btn" type="button" data-goto="2">חזרה לשאלות</button>
+      <button class="btn" type="button" data-goto="1">חזרה לסיפור</button>
+    </div>
+  </section>
+
+  <div class="foot">
+    יוונית בקלות · לימוד בשיטת TPRS · ההקראה: OpenAI TTS (כשמוגדר מפתח) או Web Speech API · זיהוי הדיבור: Web Speech API של הדפדפן<br>
+    כל הנתונים נשמרים מקומית בדפדפן שלכם בלבד.
+  </div>
+</main>
+
+<!-- ============ word sheet ============ -->
+<div class="overlay" id="wordSheet" role="dialog" aria-modal="true" aria-labelledby="wWord">
+  <div class="sheet">
+    <div class="sheet-head">
+      <span class="eyebrow">מילה מהסיפור</span>
+      <button class="icon-btn" id="wClose" type="button" aria-label="סגירה">✕</button>
+    </div>
+    <div class="word-big el" id="wWord" dir="ltr">—</div>
+    <div class="word-tr" id="wTr"></div>
+    <div class="word-he" id="wHe"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn primary" id="btnWSpeak" type="button">🔊 השמע מילה</button>
+      <button class="btn" id="btnWSpeakSentence" type="button">🔉 השמע את המשפט</button>
+    </div>
+    <div class="word-sent" id="wSentenceWrap" hidden>
+      <div class="el" id="wSentence" dir="ltr"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ settings ============ -->
+<div class="overlay" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 id="settingsTitle">⚙️ הגדרות</h3>
+      <button class="icon-btn" id="settingsClose" type="button" aria-label="סגירה">✕</button>
+    </div>
+    <p class="muted-sm">האפליקציה עובדת לגמרי גם בלי מפתח. מפתח API פותח יצירת סיפורים חדשים ללא הגבלה (OpenAI או Google Gemini).</p>
+
+    <label class="field">
+      <span>ספק AI</span>
+      <select id="setProvider">
+        <option value="openai">OpenAI</option>
+        <option value="gemini">Google Gemini</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>מפתח API</span>
+      <input id="setKey" type="password" placeholder="sk-… או AIza…" dir="ltr" autocomplete="off" spellcheck="false">
+    </label>
+    <label class="field">
+      <span>מודל (לא חובה)</span>
+      <input id="setModel" type="text" placeholder="gpt-4o-mini / gemini-2.0-flash" dir="ltr" autocomplete="off" spellcheck="false">
+    </label>
+
+    <label class="field">
+      <span>קול הקראה — OpenAI TTS</span>
+      <select id="setTtsVoice">
+        <option value="nova">nova — נשית, טבעית וחמה</option>
+        <option value="onyx">onyx — גברית, עמוקה</option>
+        <option value="alloy">alloy — ניטרלית, מאוזנת</option>
+        <option value="shimmer">shimmer — נשית, עדינה</option>
+        <option value="echo">echo — גברית, צעירה</option>
+        <option value="fable">fable — ניטרלית, סיפורית</option>
+      </select>
+    </label>
+    <p class="hint">כשספק ה־AI הוא OpenAI ומפתח תקין הוזן, ההקראה משתמשת ב־OpenAI TTS (מודל tts-1) בקול ובקצב שנבחרו. בלי מפתח או בשגיאת רשת — הקראה מובנית של הדפדפן (el-GR).</p>
+
+    <p class="hint">🔒 המפתח נשמר רק בדפדפן שלכם (localStorage) ונשלח ישירות לספק שבחרתם. אין שרת ביניים.</p>
+
+    <div class="voice-box">
+      <b>מצב הקראה:</b> <span id="ttsMode">—</span><br>
+      <b>קול הדפדפן:</b> <span id="voiceInfo">בודק…</span><br>
+      <button class="btn sm" id="btnRefreshVoices" type="button" style="margin-top:8px">רענן רשימת קולות</button>
+    </div>
+
+    <div class="row" style="margin-top:16px">
+      <button class="btn primary" id="saveSettings" type="button">שמירה</button>
+      <button class="btn" id="clearKey" type="button">מחיקת מפתח</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ library ============ -->
+<div class="overlay" id="libraryModal" role="dialog" aria-modal="true" aria-labelledby="libraryTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 id="libraryTitle">📚 מאגר הסיפורים</h3>
+      <button class="icon-btn" id="libraryClose" type="button" aria-label="סגירה">✕</button>
+    </div>
+    <p class="muted-sm">בחרו סיפור כדי להתחיל שיעור חדש. הסיפורים המובנים מסודרים לפי נושא.</p>
+    <div class="level-filter" role="group" aria-label="סינון לפי רמת קושי" style="margin:0 0 12px">
+      <span class="seg-label">רמה</span>
+      <button class="chip is-active" type="button" data-level="all">הכל</button>
+      <button class="chip" type="button" data-level="A0">A0</button>
+      <button class="chip" type="button" data-level="A1">A1</button>
+      <button class="chip" type="button" data-level="A2">A2</button>
+    </div>
+    <div id="libraryList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<script>
+'use strict';
+
+/* =========================================================
+   יוונית בקלות — TPRS · אפליקציית קובץ יחיד
+   ========================================================= */
+
+/* ---------- helpers ---------- */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+const norm = (s = '') => String(s).toLowerCase()
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .replace(/ς/g, 'σ')
+  .replace(/[.,!;·:«»"“”'’()\[\]\-–—]/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+const GREEK_WORD = /[\u0370-\u03FF\u1F00-\u1FFF]+(?:['’][\u0370-\u03FF\u1F00-\u1FFF]+)?/g;
+
+function tokenize(text) {
+  const out = [];
+  let last = 0;
+  let m;
+  GREEK_WORD.lastIndex = 0;
+  while ((m = GREEK_WORD.exec(text))) {
+    if (m.index > last) out.push({ type: 'sep', text: text.slice(last, m.index) });
+    out.push({ type: 'word', text: m[0] });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push({ type: 'sep', text: text.slice(last) });
+  return out;
+}
+
+function splitSentences(text) {
+  const t = String(text || '').replace(/\s+/g, ' ').trim();
+  const out = [];
+  let cur = '';
+  for (const ch of t) {
+    cur += ch;
+    if (/[.!;·]/.test(ch)) { out.push(cur.trim()); cur = ''; }
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out.filter((s) => /[Α-Ωα-ωΆ-Ώά-ώ]/.test(s));
+}
+
+/* ---------- local Greek → Hebrew lexicon ---------- */
+const LEXICON = {
+  // articles & function words
+  "ο": ["ה׳ הידיעה (זכר)", "אוֹ"],
+  "η": ["ה׳ הידיעה (נקבה)", "אִי"],
+  "το": ["ה׳ הידיעה (נייטרלי)", "טוֹ"],
+  "οι": ["ה׳ הידיעה (רבים)", "אִי"],
+  "τα": ["ה׳ הידיעה (רבים)", "טָה"],
+  "τον": ["את ה־ (זכר)", "טוֹן"],
+  "την": ["את ה־ (נקבה)", "טִין"],
+  "τη": ["את ה־ (נקבה)", "טִי"],
+  "τους": ["את ה־ (רבים); שלהם", "טוּס"],
+  "τις": ["את ה־ (רבות)", "טִיס"],
+  "ένας": ["אחד", "אֶנָס"],
+  "έναν": ["אחד / את ה־", "אֶנָן"],
+  "ένα": ["אחד / את ה־", "אֶנָה"],
+  "μια": ["אחת / את ה־", "מִיָה"],
+  "και": ["ו־, וגם", "קֶה"],
+  "σε": ["ב־, אל", "סֶה"],
+  "στο": ["ב־, אל ה־", "סְטוֹ"],
+  "στη": ["ב־, אל ה־", "סְטִי"],
+  "στην": ["ב־, אל ה־", "סְטִין"],
+  "στον": ["ב־, אל ה־", "סְטוֹן"],
+  "στις": ["ב־; בשעה", "סְטִיס"],
+  "στους": ["ב־ (רבים)", "סְטוּס"],
+  "με": ["עם", "מֶה"],
+  "για": ["בשביל, על", "יָה"],
+  "από": ["מ־, מאת", "אָפּוֹ"],
+  "πού": ["איפה, מהיכן", "פּוּ"],
+  "να": ["ש־ (לפני פועל)", "נָה"],
+  "θα": ["עתיד (יהיה)", "תַ'ה"],
+  "δεν": ["לא (שלילה)", "דֶן"],
+  "μου": ["שלי, לי", "מוּ"],
+  "σου": ["שלך, לך", "סוּ"],
+  "του": ["שלו, לו", "טוּ"],
+  "της": ["שלה, לה", "טִיס"],
+  "μας": ["שלנו, לנו", "מָס"],
+  "σας": ["שלכם, לכם", "סָס"],
+  "εγώ": ["אני", "אֶגוֹ"],
+  "εσύ": ["אתה, את", "אֶסִי"],
+  "εσένα": ["אתה, אותך", "אֶסֶנָה"],
+  "αυτό": ["זה", "אָפְטוֹ"],
+  "αυτή": ["היא, הזאת", "אָפְטִי"],
+  "αυτός": ["הוא, הזה", "אָפְטוֹס"],
+  "αυτοί": ["הם", "אָפְטִי"],
+  "όλοι": ["כולם", "אוֹלִי"],
+  "όλα": ["הכול", "אוֹלָה"],
+  "πολύ": ["מאוד, הרבה", "פּוֹלִי"],
+  "πολλή": ["הרבה (נקבה)", "פּוֹלִי"],
+  "λίγο": ["קצת", "לִיגוֹ"],
+  "καλά": ["טוב, בסדר", "קָלָה"],
+  "εδώ": ["כאן", "אֶדוֹ"],
+  "εκεί": ["שם", "אֶקִי"],
+  "κοντά": ["קרוב", "קוֹנְטָ"],
+  "μαζί": ["יחד", "מָזִי"],
+  "μετά": ["אחרי, אחר כך", "מֶטָ"],
+  "πριν": ["לפני", "פְּרִין"],
+  "τώρα": ["עכשיו", "טוֹרָה"],
+  "τότε": ["אז", "טוֹטֶה"],
+  "σήμερα": ["היום", "סִימֶרָה"],
+  "αύριο": ["מחר", "אָבְרִיוֹ"],
+  "χθες": ["אתמול", "חְתֶס"],
+  "πάντα": ["תמיד", "פָּנְטָה"],
+  "επίσης": ["גם כן", "אֶפִּיסִיס"],
+  "μόνο": ["רק", "מוֹנוֹ"],
+  "ακόμα": ["עוד", "אָקוֹמָה"],
+  "πρώτα": ["קודם", "פְּרוֹטָה"],
+  "γρήγορα": ["מהר", "גְרִיגוֹרָה"],
+  "αργά": ["לאט", "אָרְגָה"],
+  "δυνατά": ["חזק, בקול רם", "דִינָטָה"],
+  "νωρίς": ["מוקדם", "נוֹרִיס"],
+  "τι": ["מה", "טִי"],
+  "ποιος": ["מי", "פְּיוֹס"],
+  "πώς": ["איך", "פּוֹס"],
+  "πότε": ["מתי", "פּוֹטֶה"],
+  "γιατί": ["למה", "יָטִי"],
+  "πόσο": ["כמה", "פּוֹסוֹ"],
+  "αλλά": ["אבל", "אָלָה"],
+  "ναι": ["כן", "נֶה"],
+  "όχι": ["לא", "אוֹחִי"],
+  "ευχαριστώ": ["תודה", "אֶפְחָרִיסְטוֹ"],
+  "παρακαλώ": ["בבקשה", "פָּרָקָלוֹ"],
+  "συγγνώμη": ["סליחה", "סִיגְנוֹמִי"],
+  "καλημέρα": ["בוקר טוב", "קָלִימֶרָה"],
+  "καλησπέρα": ["ערב טוב", "קָלִיסְפֶּרָה"],
+  "καληνύχτα": ["לילה טוב", "קָלִינִיחְטָה"],
+  "γεια": ["שלום", "יָה"],
+  "αντίο": ["להתראות", "אַנְטִיוֹ"],
+  "δύο": ["שניים", "דִיוֹ"],
+  "τρεις": ["שלושה", "טְרִיס"],
+  "τρία": ["שלושה", "טְרִיָה"],
+  "τέσσερα": ["ארבעה", "טֶסֶרָה"],
+  "πέντε": ["חמישה", "פֶּנְטֶה"],
+  "έξι": ["שישה", "אֶקְסִי"],
+  "επτά": ["שבעה", "אֶפְּטָ"],
+  "οκτώ": ["שמונה", "אוֹקְטוֹ"],
+  "εννέα": ["תשעה", "אֶנֶאָה"],
+  "δέκα": ["עשרה", "דֶקָה"],
+  "ώρα": ["שעה", "אוֹרָה"],
+  "μέρα": ["יום", "מֶרָה"],
+  "ημέρα": ["יום", "אִימֶרָה"],
+  "χρόνος": ["שנה, זמן", "חְרוֹנוֹס"],
+  "φορά": ["פעם", "פוֹרָה"],
+  "άνθρωπος": ["אדם", "אָנְתְ'רוֹפּוֹס"],
+  "ιστορία": ["סיפור, היסטוריה", "אִיסְטוֹרְיָה"],
+  "παραμύθι": ["אגדה, סיפור", "פָּרָמִיתִ'י"],
+  "όνομα": ["שם", "אוֹנוֹמָה"],
+  "βοήθεια": ["עזרה", "בּוֹאִיתְיָה"],
+  "αγάπη": ["אהבה", "אָגָפִּי"],
+  "ζωή": ["חיים", "זוֹאִי"],
+  "χαρά": ["שמחה", "חָרָה"],
+  "ελληνικά": ["יוונית", "אֶלִינִיקָה"],
+  "εβραϊκά": ["עברית", "אֶבְרָאִיקָה"],
+
+  // verbs
+  "είμαι": ["אני (להיות)", "אִימֶה"],
+  "είσαι": ["אתה/את (להיות)", "אִיסֶה"],
+  "είναι": ["הוא/היא/זה (להיות)", "אִינֶה"],
+  "ήταν": ["היה, הייתה", "אִיטָן"],
+  "έχω": ["יש לי", "אֶחוֹ"],
+  "έχει": ["יש לו/לה", "אֶחִי"],
+  "θέλω": ["רוצה", "תֶ'לוֹ"],
+  "θέλει": ["רוצה (הוא/היא)", "תֶ'לִי"],
+  "θέλεις": ["רוצה (אתה)", "תֶ'לִיס"],
+  "πηγαίνω": ["הולך", "פִּיֵינוֹ"],
+  "πηγαίνει": ["הולך (הוא/היא)", "פִּיֵינִי"],
+  "πηγαίνουν": ["הולכים", "פִּיֵינוּן"],
+  "πηγαίνουμε": ["הולכים (אנחנו)", "פִּיֵינוּמֶה"],
+  "έρχομαι": ["בא", "אֶרְחוֹמֶה"],
+  "κάνω": ["עושה", "קָנוֹ"],
+  "λέω": ["אומר", "לֶאוֹ"],
+  "λέει": ["אומר (הוא/היא)", "לֶאִי"],
+  "λένε": ["אומרים; קוראים (לו)", "לֶנֶה"],
+  "μιλάω": ["מדבר", "מִילָאוֹ"],
+  "μιλάει": ["מדבר (הוא/היא)", "מִילָאי"],
+  "μιλάνε": ["מדברים", "מִילָנֶה"],
+  "ρωτάει": ["שואל", "רוֹטָאי"],
+  "απαντάει": ["עונה", "אָפָּנְטָאי"],
+  "δουλεύει": ["עובד", "דוּלֶבִי"],
+  "δουλεύω": ["עובד (אני)", "דוּלֶבוֹ"],
+  "διαβάζει": ["קורא", "דְיָבָזִי"],
+  "διαβάζω": ["קורא (אני)", "דְיָבָזוֹ"],
+  "γράφει": ["כותב", "גְרָפִי"],
+  "πίνει": ["שותה", "פִּינִי"],
+  "πίνω": ["שותה (אני)", "פִּינוֹ"],
+  "τρώει": ["אוכל", "טְרוֹאִי"],
+  "τρώνε": ["אוכלים", "טְרוֹנֶה"],
+  "μαγειρεύει": ["מבשל", "מָגִירֶבִי"],
+  "αγοράζει": ["קונה", "אָגוֹרָזִי"],
+  "αγοράσει": ["יקנה", "אָגוֹרָסִי"],
+  "πληρώνει": ["משלם", "פְּלִירוֹנִי"],
+  "βάζει": ["שם, מכניס", "בָזִי"],
+  "παίρνει": ["לוקח", "פֶּרְנִי"],
+  "παίρνουν": ["לוקחים", "פֶּרְנוּן"],
+  "φτάνουν": ["מגיעים", "פְטָנוּן"],
+  "γυρίζει": ["חוזר", "יִירִיזִי"],
+  "γυρίζουν": ["חוזרים", "יִירִיזוּן"],
+  "κολυμπάει": ["שוחה", "קוֹלִימְפָּאי"],
+  "παίζουν": ["משחקים", "פֶּזוּן"],
+  "γελούν": ["צוחקים", "יֶלוּן"],
+  "αγαπάει": ["אוהב", "אָגָפָּאי"],
+  "κοιμάται": ["ישן", "קִימָטֶה"],
+  "ξυπνάει": ["מתעורר", "קְסִיפְּנָאי"],
+  "βλέπει": ["רואה", "בְלֶפִּי"],
+  "μένω": ["גר, נשאר", "מֶנוֹ"],
+  "μένει": ["גר (הוא/היא)", "מֶנִי"],
+  "μένουν": ["גרים", "מֶנוּן"],
+  "συναντά": ["פוגש", "סִינָנְטָ"],
+  "γίνονται": ["נהיים", "יִינוֹנְטֶה"],
+  "φτιάχνει": ["מכין, מתקן", "פְטְיָאחְנִי"],
+  "ξέρω": ["יודע", "קְסֶרוֹ"],
+  "καταλαβαίνω": ["מבין", "קָטָלָבֶנוֹ"],
+  "μπορώ": ["יכול", "בּוֹרוֹ"],
+  "πρέπει": ["צריך", "פְּרֶפֶּי"],
+  "μαθαίνω": ["לומד", "מָתֶנוֹ"],
+  "δίνει": ["נותן", "דִינִי"],
+  "βρίσκει": ["מוצא", "בְרִיסְקִי"],
+  "ανοίγει": ["פותח", "אָנִיגִי"],
+  "κλείνει": ["סוגר", "קְלִינִי"],
+  "περιμένει": ["מחכה", "פֶּרִימֶנִי"],
+  "βοηθάει": ["עוזר", "בּוֹאִיתָ'אי"],
+
+  // nouns & adjectives
+  "νερό": ["מים", "נֶרוֹ"],
+  "καφές": ["קפה", "קָפֶס"],
+  "καφέ": ["בית קפה; חום", "קָפֶה"],
+  "τσάι": ["תה", "צַ'אי"],
+  "ψωμί": ["לחם", "פְּסוֹמִי"],
+  "γάλα": ["חלב", "גָלָה"],
+  "μήλο": ["תפוח", "מִילוֹ"],
+  "μήλα": ["תפוחים", "מִילָה"],
+  "τυρί": ["גבינה", "טִירִי"],
+  "ψάρι": ["דג", "פְּסָרִי"],
+  "σαλάτα": ["סלט", "סָלָטָה"],
+  "κουλούρι": ["לחמנייה", "קוּלוּרִי"],
+  "σάντουιτς": ["סנדוויץ׳", "סָנְדְוִויץ׳"],
+  "φαγητό": ["אוכל", "פָגִיטוֹ"],
+  "πρωινό": ["ארוחת בוקר", "פְּרוֹאִינוֹ"],
+  "μεσημέρι": ["צהריים", "מֶסִימֶרִי"],
+  "απόγευμα": ["אחר הצהריים", "אָפּוֹגֶבְמָה"],
+  "βράδυ": ["ערב, לילה", "בְּרָדִי"],
+  "πρωί": ["בוקר", "פְּרוֹי"],
+  "σπίτι": ["בית", "סְפִּיטִי"],
+  "θάλασσα": ["ים", "תָ'לָסָה"],
+  "παραλία": ["חוף", "פָּרָלִיָה"],
+  "ήλιος": ["שמש", "אִילְיוֹס"],
+  "ουρανός": ["שמיים", "אוּרָנוֹס"],
+  "καιρός": ["מזג אוויר; זמן", "קֶרוֹס"],
+  "ζεστός": ["חם", "זֶסְטוֹס"],
+  "κρύο": ["קר", "קְרִיוֹ"],
+  "ωραίος": ["יפה, נחמד", "אוֹרֵאוֹס"],
+  "ωραία": ["יפה, נחמד", "אוֹרֵאָה"],
+  "μικρό": ["קטן", "מִיקְרוֹ"],
+  "μεγάλο": ["גדול", "מֶגָלוֹ"],
+  "μεγάλη": ["גדולה", "מֶגָלִי"],
+  "όμορφο": ["יפה", "אוֹמוֹרְפוֹ"],
+  "καθαρή": ["נקייה", "קָתָ'רִי"],
+  "γαλάζια": ["תכלת", "גָלָזְיָה"],
+  "φρέσκο": ["טרי", "פְרֶסְקוֹ"],
+  "κόκκινα": ["אדומים", "קוֹקִינָה"],
+  "γλυκά": ["מתוקים", "גְלִיקָה"],
+  "νόστιμο": ["טעים", "נוֹסְטִימוֹ"],
+  "χαρούμενος": ["שמח", "חָרוּמֶנוֹס"],
+  "κουρασμένος": ["עייף", "קוּרָזְמֶנוֹס"],
+  "κουρασμένοι": ["עייפים", "קוּרָזְמֶנִי"],
+  "βιβλίο": ["ספר", "בִיבְלִיוֹ"],
+  "δουλειά": ["עבודה", "דוּלְיָה"],
+  "γραφείο": ["משרד", "גְרָפִיוֹ"],
+  "κέντρο": ["מרכז", "קֶנְטְרוֹ"],
+  "πόλη": ["עיר", "פּוֹלִי"],
+  "χωριό": ["כפר", "חוֹרְיוֹ"],
+  "δρόμος": ["רחוב, דרך", "דְרוֹמוֹס"],
+  "βουνό": ["הר", "בוּנוֹ"],
+  "αυτοκίνητο": ["מכונית", "אָפְטוֹקִינִיטוֹ"],
+  "λεωφορείο": ["אוטובוס", "לֶאוֹפוֹרִיוֹ"],
+  "ποδήλατο": ["אופניים", "פּוֹדִילָטוֹ"],
+  "τρένο": ["רכבת", "טְרֶנוֹ"],
+  "αεροπλάνο": ["מטוס", "אֶרוֹפְּלָנוֹ"],
+  "εισιτήριο": ["כרטיס", "אִיסִיטִירְיוֹ"],
+  "ξενοδοχείο": ["מלון", "קְסֶנוֹדוֹחִיוֹ"],
+  "δωμάτιο": ["חדר", "דוֹמָטְיוֹ"],
+  "κλειδί": ["מפתח", "קְלִידִי"],
+  "ταμείο": ["קופה", "טָמִיוֹ"],
+  "ευρώ": ["אירו", "אֶבְרוֹ"],
+  "τσάντα": ["תיק", "צַ'נְטָה"],
+  "πράγματα": ["דברים", "פְּרָגְמָטָה"],
+  "σούπερ": ["סופר", "סוּפֶּר"],
+  "μάρκετ": ["מרקט", "מָרְקֶט"],
+  "αγορά": ["שוק, קנייה", "אָגוֹרָה"],
+  "ποτήρι": ["כוס", "פּוֹטִירִי"],
+  "χαρτιά": ["קלפים, ניירות", "חָרְטְיָה"],
+  "τηλεόραση": ["טלוויזיה", "טִילֶאוֹרָסִי"],
+  "καλοκαίρι": ["קיץ", "קָלוֹקֶרִי"],
+  "χειμώνας": ["חורף", "חִימוֹנָס"],
+  "άνοιξη": ["אביב", "אָנִיקְסִי"],
+  "φθινόπωρο": ["סתיו", "פְתִינוֹפּוֹרוֹ"],
+  "χιόνι": ["שלג", "חְיוֹנִי"],
+  "βροχή": ["גשם", "בְרוֹחִי"],
+  "νύχτα": ["לילה", "נִיחְטָה"],
+  "οικογένεια": ["משפחה", "אִיקוֹיֶנְיָה"],
+  "πατέρας": ["אבא", "פָּטֶרָס"],
+  "μητέρα": ["אמא", "מִיטֶרָה"],
+  "αδερφός": ["אח", "אָדֶרְפוֹס"],
+  "αδερφό": ["אח", "אָדֶרְפוֹ"],
+  "αδερφή": ["אחות", "אָדֶרְפִי"],
+  "αδέρφια": ["אחים", "אָדֶרְפְיָה"],
+  "γιαγιά": ["סבתא", "יָיָה"],
+  "παππούς": ["סבא", "פָּפּוּס"],
+  "γιος": ["בן", "יוֹס"],
+  "κόρη": ["בת", "קוֹרִי"],
+  "φίλος": ["חבר", "פִילוֹס"],
+  "φίλοι": ["חברים", "פִילִי"],
+  "φίλους": ["חברים", "פִילוּס"],
+  "φίλη": ["חברה", "פִילִי"],
+  "κοπέλα": ["בחורה", "קוֹפֶּלָה"],
+  "φοιτητής": ["סטודנט", "פִיטִיטִיס"],
+  "δάσκαλος": ["מורה", "דָסְקָלוֹס"],
+  "γιατρός": ["רופא", "יָטְרוֹס"],
+  "κύριος": ["אדון, מר", "קִירְיוֹס"],
+  "πελάτες": ["לקוחות", "פֶּלָטֶס"],
+
+  // names & places
+  "Γιώργος": ["ג׳ורג׳וס", "יוֹרְגּוֹס"],
+  "Μαρία": ["מריה", "מָרִיָה"],
+  "Άννα": ["אנה", "אָנָה"],
+  "Νίκος": ["ניקוס", "נִיקוֹס"],
+  "Γιάννης": ["יאניס", "יָאנִיס"],
+  "Γιάννη": ["יאניס", "יָאנִי"],
+  "Σοφία": ["סופיה", "סוֹפִיָה"],
+  "Ελένη": ["לני", "אֶלֶנִי"],
+  "Πέτρος": ["פטרוס", "פֶּטְרוֹס"],
+  "Πέτρου": ["של פטרוס", "פֶּטְרוּ"],
+  "Μάρκος": ["מרקוס", "מָרְקוֹס"],
+  "Αθήνα": ["אתונה", "אָתִ'ינָה"],
+  "Θεσσαλονίκη": ["סלוניקי", "תֶ'סָלוֹנִיקִי"],
+  "Ελλάδα": ["יוון", "אֶלָדָה"],
+  "Κυριακή": ["יום ראשון", "קִירְיָקִי"],
+  "Δευτέρα": ["יום שני", "דֶפְטֶרָה"],
+  // --- remaining A1 stories vocabulary (shop, family, work) ---
+  "γεμάτο": ["מלא", "יֶמָטוֹ"],
+  "γλυκό": ["קינוח, מתוק", "יְלִיקוֹ"],
+  "γράμματα": ["מכתבים", "גְרָמָטָה"],
+  "γυναίκα": ["אישה", "יִנֶקָה"],
+  "εφημερίδα": ["עיתון", "אֶפִימֶרִידָה"],
+  "Θέλετε": ["אתם רוצים, תרצו (נימוס)", "תֶ'לֶטֶה"],
+  "ιστορίες": ["סיפורים", "אִיסְטוֹרִיֶס"],
+  "καθαρό": ["נקי", "קָתָ'רוֹ"],
+  "κάθεται": ["יושב", "קָתֶ'טֶה"],
+  "κήπο": ["גינה", "קִיפּוֹ"],
+  "λαχανικά": ["ירקות", "לָחָנִיקָה"],
+  "λουλούδια": ["פרחים", "לוּלוּדְיָה"],
+  "μικρή": ["קטנה", "מִיקְרִי"],
+  "πολλά": ["הרבה, רבים", "פּוֹלָה"],
+  "σακούλα": ["שקית", "סָקוּלָה"],
+  "σκύλο": ["כלב (מושא)", "סְקִילוֹ"],
+  "συναδέλφους": ["עמיתים לעבודה", "סִינָדֶלְפוּס"],
+  "τραγουδάνε": ["שרים", "טְרָגוּדָאנֶה"],
+  "τραπέζι": ["שולחן", "טְרָאפֶּזִי"],
+  "φέρνει": ["מביא", "פֶרְנִי"],
+  "φωτεινό": ["מואר", "פוֹטִינוֹ"],
+  "χρονών": ["בן/בת (שנים), בגיל", "חְרוֹנוֹן"],
+  // --- A0 stories vocabulary (morning, neighbours, fruits) ---
+  "γείτονες": ["שכנים", "יֶיטוֹנֶס"],
+  "γειτονιά": ["שכונה", "יֶיטוֹנְיָה"],
+  "μπανάνες": ["בננות", "מְפָּאנָאנֶס"],
+  "νέοι": ["חדשים, צעירים", "נֶאִי"],
+  "χαρούμενη": ["שמחה", "חָרוּמֶנִי"],
+  "ωραίο": ["יפה, נחמד", "אוֹרֶאוֹ"],
+  // --- A0 stories vocabulary (park, evening) ---
+  "γρασίδι": ["דשא", "גְרָאסִידִי"],
+  "δέντρα": ["עצים", "דֶנְדְרָה"],
+  "ήσυχα": ["בשקט", "אִיסִיחָה"],
+  "ήσυχο": ["שקט", "אִיסִיחוֹ"],
+  "καλό": ["טוב", "קָלוֹ"],
+  "κρεβάτι": ["מיטה", "קְרֶבָטִי"],
+  "πάρκο": ["פארק", "פָּארְקוֹ"],
+  "πουλιά": ["ציפורים", "פּוּלְיָה"],
+  "ταινία": ["סרט", "טֶנְיָה"],
+  "τραγουδούν": ["שרים", "טְרָגוּדוּן"],
+  // --- expanded A1 stories vocabulary ---
+  "αντηλιακό": ["קרם הגנה", "אַנְדִילְיָאקוֹ"],
+  "αρέσει": ["מוצא חן (μου αρέσει = אני אוהב)", "אָרֶסִי"],
+  "βγάζει": ["מוציא, מצלם", "בְגָאזִי"],
+  "γαλάζιος": ["כחול, תכלת", "גָלָאזְיוֹס"],
+  "γίνεται": ["נעשה, הופך", "יִינֶטֶה"],
+  "Γιώργου": ["של ג׳ורג׳וס", "יוֹרְגּוּ"],
+  "δύει": ["שוקעת (שמש)", "דִיאִי"],
+  "Έξω": ["בחוץ", "אֶקְסוֹ"],
+  "έρχεται": ["מגיע, בא", "אֶרְחֶטֶה"],
+  "Κάθονται": ["מתיישבים", "קָת'וֹנְדֶה"],
+  "καπέλο": ["כובע", "קָפֶּלוֹ"],
+  "κόκκινος": ["אדום", "קוֹקִינוֹס"],
+  "λάμπει": ["זורחת, מאירה", "לָמְפֶּה"],
+  "μουσείο": ["מוזיאון", "מוּסִיאוֹ"],
+  "μπάλα": ["כדור", "מְפָּאלָה"],
+  "Νίκο": ["ניקו (פנייה לניקוס)", "נִיקוֹ"],
+  "παγκάκι": ["ספסל", "פָּאנְגָּקִי"],
+  "παγωτό": ["גלידה", "פָּאגּוֹטוֹ"],
+  "πάει": ["הולך, נוסע", "פָּאִי"],
+  "παιδί": ["ילד", "פֶּדִי"],
+  "παίζει": ["משחק", "פֶזִי"],
+  "Πίνουν": ["שותים", "פִּינוּן"],
+  "ποδόσφαιρο": ["כדורגל", "פּוֹדוֹסְפֶרוֹ"],
+  "σπουδάζεις": ["לומד (אתה)", "סְפּוּדָאזִיס"],
+  "σπουδάζω": ["לומד (אני)", "סְפּוּדָאזוֹ"],
+  "φοιτήτρια": ["סטודנטית", "פִיטִיטְרְיָה"],
+  "φοράει": ["לובש, חובש", "פוֹרָאִי"],
+  "φωτογραφίες": ["תמונות", "פוֹטוֹגְרָפִיאֶס"],
+  "χαμογελάει": ["מחייך/מחייכת", "חָמוֹיֶלָאִי"],
+  // --- gym lesson (A1) vocabulary ---
+  "αναπνέει": ["נושם, נושמת", "אָנָפְּנֶה"],
+  "αναπνεύστε": ["נשמו! (ציווי)", "אָנָפְּנֶפְסְטֶה"],
+  "αναπνέω": ["לנשום", "אָנָפְּנֶאוֹ"],
+  "αριστερά": ["שמאלה", "אָרִיסְטֶרָה"],
+  "βαθιά": ["עמוק", "וָתְ'יָה"],
+  "γόνατα": ["ברכיים", "גּוֹנָטָה"],
+  "γυμναστήριο": ["חדר כושר", "יִימְנָסְטִירְיוֹ"],
+  "γυμναστικής": ["של התעמלות", "יִימְנָסְטִיקִיס"],
+  "γυμναστική": ["התעמלות", "יִימְנָסְטִיקִי"],
+  "γυρίστε": ["סובבו! (ציווי)", "יִירִיסְטֶה"],
+  "γυρίζω": ["לסובב, לחזור", "יִירִיזוֹ"],
+  "δασκάλα": ["מורה (נקבה)", "דָסְקָלָה"],
+  "δεξιά": ["ימינה", "דֶקְסְיָה"],
+  "εβδομάδα": ["שבוע", "אֶבְדּוֹמָדָה"],
+  "Είμαστε": ["אנחנו (הווה)", "אִימָסְטֶה"],
+  "έρθει": ["יבוא (עתיד/תנאי)", "אֶרְתֶ'י"],
+  "έτοιμοι": ["מוכנים", "אֶטִימי"],
+  "ίσια": ["ישר", "אִיסְיָה"],
+  "κεφάλι": ["ראש", "קֶפָלִי"],
+  "κρατά": ["מחזיק, שומר", "קְרָטָה"],
+  "λυγίζει": ["מכופף", "לִיגִיזִי"],
+  "λυγίζω": ["לכופף", "לִיגִיזוֹ"],
+  "Λυγίστε": ["כופפו! (ציווי)", "לִיגִיסְטֶה"],
+  "μάθημα": ["שיעור", "מָתִימָה"],
+  "μετράει": ["סופר", "מֶטְרָאִי"],
+  "Νατάσα": ["נטשה (שם)", "נָטָסָה"],
+  "νιώθει": ["מרגיש", "נְיוֹתִ'י"],
+  "πλάτη": ["גב", "פְּלָטִי"],
+  "πόδι": ["רגל", "פּוֹדִי"],
+  "πόδια": ["רגליים", "פּוֹדְיָה"],
+  "σηκώνει": ["מרים", "סִיקוֹנִי"],
+  "σηκώνω": ["להרים", "סִיקוֹנוֹ"],
+  "Σηκώστε": ["הרימו! (ציווי)", "סִיקוֹסְטֶה"],
+  "σώμα": ["גוף", "סוֹמָה"],
+  "τέλος": ["סוף", "טֶלוֹס"],
+  "τεντώνει": ["מותח", "טֶנְטוֹנִי"],
+  "τεντώνω": ["למתוח", "טֶנְטוֹנוֹ"],
+  "Τεντώστε": ["מתחו! (ציווי)", "טֶנְטוֹסְטֶה"],
+  "χαμηλώστε": ["הורידו, הנמיכו!", "חָמִילוֹסְטֶה"],
+  "χειροκροτούν": ["מוחאים כפיים", "חִירוֹקְרוֹטוּן"],
+  "χέρια": ["ידיים", "חֶרְיָה"],
+  "ψηλά": ["למעלה, גבוה", "פְּסִילָה"],
+  "ώμους": ["כתפיים (מושא)", "אוֹמוּס"],
+  "ώμοι": ["כתפיים", "אוֹמִי"],
+  "ως": ["עד, כמו", "אוֹס"],
+  // --- A2 stories vocabulary (Chalkidiki, Modiano, plumber, taverna, KTEL) ---
+  "αγγούρια": ["מלפפונים", "אַנְגּוּרְיָה"],
+  "αγόρασε": ["קנה/קנתה (עבר)", "אָגוֹרָסֶה"],
+  "Άλλαξε": ["החליף/החליפה (עבר)", "אָלָקְסֶה"],
+  "αμέσως": ["מיד", "אַמֶסוֹס"],
+  "άμμο": ["חול", "אָמוֹ"],
+  "Αν": ["אם (בתנאי)", "אָן"],
+  "ανησυχείς": ["אתה דואג", "אָנִיסִיכִיס"],
+  "άνθρωποι": ["אנשים", "אָנְתְ'רוֹפִּי"],
+  "άνοιξαν": ["פתחו (עבר)", "אָנִיקְסָן"],
+  "απάντησε": ["ענה/ענתה (עבר)", "אָפָּנְדִיסֶה"],
+  "αργότερα": ["מאוחר יותר", "אַרְגּוֹטֶרָה"],
+  "άρεσε": ["מצא חן בעיני", "אָרֶסֶה"],
+  "άφησαν": ["השאירו (עבר)", "אָפִיסָן"],
+  "βαλίτσες": ["מזוודות", "וָלִיצֶס"],
+  "βγήκαν": ["יצאו (עבר)", "בְגִ'יקָן"],
+  "βιβλία": ["ספרים", "בִיבְלִיָה"],
+  "βραδινό": ["של הערב, ארוחת ערב", "בְרָדִינוֹ"],
+  "βρήκε": ["מצא/מצאה (עבר)", "בְרִיקֶה"],
+  "βρύση": ["ברז", "בְרִיסִי"],
+  "γέλασαν": ["צחקו (עבר)", "יֶלָסָן"],
+  "γέλασε": ["צחק/צחקה (עבר)", "יֶלָסֶה"],
+  "γεμάτοι": ["מלאים", "יֶמָטִי"],
+  "γέμισε": ["מילא, התמלא (עבר)", "יֶמִיסֶה"],
+  "γεμιστά": ["ירקות ממולאים", "יֶמִיסְטָה"],
+  "γι": ["בשביל (קיצור של για)", "יִי"],
+  "Γιάννενα": ["יאנינה (עיר)", "יָאנֶנָה"],
+  "Γύρισαν": ["חזרו (עבר)", "יִירִיסָן"],
+  "Δεκαπέντε": ["חמישה עשר", "דֶקָפֶנְדֶה"],
+  "διάβασαν": ["קראו (עבר)", "דְיָאבָסָן"],
+  "διακοπές": ["חופשות", "דְיָאקוֹפֶּס"],
+  "διαρροή": ["נזילה", "דְיָאאוֹרִי"],
+  "δίπλα": ["ליד, לצד", "דִיפְּלָה"],
+  "δοκίμασαν": ["טעמו (עבר)", "דוֹקִימָסָן"],
+  "δοκίμασε": ["טעם/טעמה (עבר)", "דוֹקִימָסֶה"],
+  "Δοκιμάστε": ["טעמו! (ציווי)", "דוֹקִימָסְטֶה"],
+  "δρόμο": ["דרך, כביש", "דְרוֹמוֹ"],
+  "δυνατός": ["חזק", "דִינָטוֹס"],
+  "έγινε": ["הפך, נהיה (עבר)", "אֶגִּינֶה"],
+  "έδωσε": ["נתן/נתנה (עבר)", "אֶדוֹסֶה"],
+  "είκοσι": ["עשרים", "אִיקוֹסִי"],
+  "είπαν": ["אמרו (עבר)", "אִיפָּן"],
+  "είπε": ["אמר/אמרה (עבר)", "אִיפֶּה"],
+  "Είστε": ["אתם/אתה (הווה)", "אִיסְטֶה"],
+  "έκαναν": ["עשו (עבר)", "אֶקָנָן"],
+  "εκείνη": ["היא, ההיא", "אֶקִינִי"],
+  "εκείνον": ["אותו, ההוא", "אֶקִינוֹן"],
+  "έκλεισε": ["סגר/סגרה (עבר)", "אֶקְלִיסֶה"],
+  "έλαμπαν": ["האירו, נצצו", "אֶלָמְפָּן"],
+  "ελιές": ["זיתים", "אֶלְיֶס"],
+  "έμπορος": ["סוחר", "אֶמְפּוֹרוֹס"],
+  "έπαιξαν": ["שיחקו (עבר)", "אֶפֶּקְסָן"],
+  "επιστροφής": ["של החזרה", "אֶפִּיסְטְרוֹפִיס"],
+  "επόμενη": ["הבאה (נקבה)", "אֶפּוֹמֶנִי"],
+  "επόμενο": ["הבא (נייטרלי)", "אֶפּוֹמֶנוֹ"],
+  "εργαλειοθήκη": ["ארגז כלים", "אֶרְגָלְיוֹתִיקִי"],
+  "έρθετε": ["תבואו (עתיד/תנאי)", "אֶרְתֶ'טֶה"],
+  "έσπασε": ["נשבר, שבר (עבר)", "אֶסְפָּסֶה"],
+  "ετοίμασαν": ["הכינו (עבר)", "אֶטִימָסָן"],
+  "έτρεχε": ["זרם, רץ (עבר)", "אֶטְרֶכֶה"],
+  "ευγενικά": ["בנימוס", "אֶבְיֶנִיקָה"],
+  "ευγενικός": ["אדיב, מנומס", "אֶבְיֶנִיקוֹס"],
+  "ευχαρίστησε": ["הודה (עבר)", "אֶפְחָרִיסְטִיסֶה"],
+  "έφαγαν": ["אכלו (עבר)", "אֶפָאגָן"],
+  "έφτασαν": ["הגיעו (עבר)", "אֶפְטָסָן"],
+  "έφτιαξε": ["הכין, תיקן (עבר)", "אֶפְטְיָאקְסֶה"],
+  "έφυγαν": ["עזבו (עבר)", "אֶפִיגָן"],
+  "Έχουμε": ["יש לנו", "אֶחוּמֶה"],
+  "ζεστό": ["חם", "זֶסְטוֹ"],
+  "Ήθελε": ["רצה/רצתה (עבר)", "אִיתֶלֶה"],
+  "ηλικιωμένη": ["מבוגרת, קשישה", "אִילִיקְיוֹמֶנִי"],
+  "ήπιαν": ["שתו (עבר)", "אִיפְּיָאן"],
+  "ήρθατε": ["באתם (עבר)", "אִירְתָ'טֶה"],
+  "ησύχασε": ["נרגע (עבר)", "אִיסִיחָסֶה"],
+  "ήσυχη": ["שקטה", "אִיסִיחִי"],
+  "θέα": ["נוף", "תֶ'אָה"],
+  "ιδιοκτήτη": ["של בעל הבית", "אִידְיוֹקְטִיטִי"],
+  "ιδιοκτήτης": ["בעל הבית", "אִידְיוֹקְטִיטִיס"],
+  "καθαρά": ["נקיים, צלולים", "קָתָ'רָה"],
+  "Κάθισε": ["התיישב (עבר)", "קָתִ'יסֶה"],
+  "καλάθι": ["סל", "קָלָתִ'י"],
+  "καλαμαράκια": ["קלמארי, דיונונים", "קָלָמָרָאקְיָה"],
+  "κάλεσε": ["הזמין, התקשר (עבר)", "קָלֶסֶה"],
+  "καλύτερο": ["טוב יותר, הטוב", "קָלִיטֶרוֹ"],
+  "Καλώς": ["ברוך (בברכה)", "קָלוֹס"],
+  "κάνουν": ["עושים; עולים (במחיר)", "קָנוּן"],
+  "κάστρα": ["טירות, מבצרים", "קָסְטְרָה"],
+  "Κατάλαβε": ["הבין (עבר)", "קָטָלָבֶה"],
+  "κατέβηκε": ["ירד (עבר)", "קָטֶבִיקֶה"],
+  "κιλό": ["קילו", "קִילוֹ"],
+  "Κοίταξε": ["הסתכל (עבר)", "קִיטָקְסֶה"],
+  "Κολύμπησαν": ["שחו (עבר)", "קוֹלִימְפִּיסָן"],
+  "κόσμος": ["אנשים, עולם", "קוֹזְמוֹס"],
+  "κοστίσει": ["יעלה (בכסף)", "קוֹסְטִיסִי"],
+  "κουδούνι": ["פעמון", "קוּדוּנִי"],
+  "κουζίνα": ["מטבח", "קוּזִינָה"],
+  "κουλούρια": ["לחמניות", "קוּלוּרְיָה"],
+  "κρασί": ["יין", "קְרָסִי"],
+  "κρατάει": ["אורך, מחזיק", "קְרָטָאִי"],
+  "κρέας": ["בשר", "קְרֶאָס"],
+  "κρεμμύδια": ["בצלים", "קְרֶמִידְיָה"],
+  "ΚΤΕΛ": ["קטל (חברת אוטובוסים)", "קְטֶל"],
+  "κυρία": ["גברת", "קִירְיָה"],
+  "κύριε": ["אדון (בפנייה)", "קִירְיֶה"],
+  "λάδι": ["שמן", "לָאדִי"],
+  "λεπτά": ["דקות; קטן", "לֶפְּטָה"],
+  "λίγες": ["קצת, מעטות", "לִיגֶס"],
+  "λίμνη": ["אגם", "לִימְנִי"],
+  "λογαριασμός": ["חשבון", "לוֹגָרְיָאזְמוֹס"],
+  "μαγείρεψε": ["בישל/בישלה (עבר)", "מָגִירֶפְּסֶה"],
+  "μεζέδες": ["מזדים, מנות קטנות", "מֶזֶדֶס"],
+  "μείνουμε": ["נישאר (עתיד)", "מִינוּמֶה"],
+  "μέλι": ["דבש", "מֶלִי"],
+  "Μην": ["אל (ציווי שלילי)", "מִין"],
+  "μίλησαν": ["דיברו (עבר)", "מִילִיסָן"],
+  "Μιλούσαν": ["דיברו (עבר מתמשך)", "מִילוּסָן"],
+  "Μισή": ["חצי", "מִיסִי"],
+  "μισό": ["חצי", "מִיסוֹ"],
+  "Μοδιάνο": ["מודיאנו (שוק בסלוניקי)", "מוֹדְיָאנוֹ"],
+  "μοιραστούμε": ["לחלוק (בינינו)", "מִירָסְטוּמֶה"],
+  "μπάνιο": ["אמבטיה", "מְפָּאנְיוֹ"],
+  "μπαχαρικά": ["תבלינים", "מְפָּאחָרִיקָה"],
+  "μπουκάλι": ["בקבוק", "מְפּוּקָלִי"],
+  "νέα": ["חדשה (נקבה)", "נֶאָה"],
+  "νερά": ["מים", "נֶרָה"],
+  "ντομάτες": ["עגבניות", "נְטוֹמָטֶס"],
+  "ξανά": ["שוב", "קְסָאנָה"],
+  "ξανάρθουν": ["יחזרו שוב", "קְסָאנָרְת'וּן"],
+  "ξύπνησαν": ["התעוררו (עבר)", "קְסִיפְּנִיסָן"],
+  "όλη": ["כל, כל היום", "אוֹלִי"],
+  "όμορφη": ["יפה", "אוֹמוֹרְפִי"],
+  "όμως": ["אבל, אולם", "אוֹמוֹס"],
+  "Όταν": ["כאשר", "אוֹטָן"],
+  "ότι": ["ש־ (מילת קישור)", "אוֹטִי"],
+  "πάγκο": ["דוכן", "פָּאנְגּוֹ"],
+  "πάγκοι": ["דוכנים", "פָּאנְגִּי"],
+  "πάλι": ["שוב", "פָּאלִי"],
+  "παλιά": ["ישנים, עתיקים", "פָּאלְיָה"],
+  "Πάμε": ["בואו נלך", "פָּאמֶה"],
+  "παντού": ["בכל מקום", "פָּאנְדוּ"],
+  "Παραγγείλαμε": ["הזמנו (עבר)", "פָּארָנְגִּילָמֶה"],
+  "Παρασκευή": ["יום שישי", "פָּארָסְקֶבִי"],
+  "Παρασκευής": ["של יום שישי", "פָּארָסְקֶבִיס"],
+  "πάρετε": ["תקחו (ציווי)", "פָּארֶטֶה"],
+  "πάρουμε": ["ניקח (עתיד)", "פָּארוּמֶה"],
+  "Παύλος": ["פאבלוס (שם)", "פָּאבְלוֹס"],
+  "περίπου": ["בערך", "פֶּרִיפּוּ"],
+  "περισσότερο": ["יותר", "פֶּרִיסוֹטֶרוֹ"],
+  "Πέτρα": ["פטרה (שם)", "פֶּטְרָה"],
+  "Πηγαίνετε": ["אתם נוסעים/הולכים", "פִּיגֶנֶטֶה"],
+  "Πήγαν": ["הלכו, נסעו (עבר)", "פִּיגָן"],
+  "πήγε": ["הלך, נסע (עבר)", "פִּיגֶה"],
+  "πήραν": ["לקחו (עבר)", "פִּירָן"],
+  "πήρε": ["לקח (עבר)", "פִּירֶה"],
+  "πιείτε": ["תשתו (ציווי)", "פִּיאִיטֶה"],
+  "πιο": ["יותר (בהשוואה)", "פְּיוֹ"],
+  "πλήρωσε": ["שילם/שילמה (עבר)", "פְּלִירוֹסֶה"],
+  "πληρώσει": ["ישלם (עתיד)", "פְּלִירוֹסִי"],
+  "ποικιλία": ["זן, מגוון", "פִּיקִילְיָה"],
+  "πολλοί": ["רבים, הרבה", "פּוֹלִי"],
+  "πολλούς": ["רבים (מושא)", "פּוֹלוּס"],
+  "πρόβλημα": ["בעיה", "פְּרוֹבְלִימָה"],
+  "προσέχουμε": ["נהיה זהירים, נשים לב", "פְּרוֹסֶחוּמֶה"],
+  "πρότεινε": ["הציע (עבר)", "פְּרוֹטִינֶה"],
+  "ρίγανη": ["אורגנו", "רִיגָאנִי"],
+  "ρώτησε": ["שאל/שאלה (עבר)", "רוֹטִיסֶה"],
+  "Σάββατο": ["יום שבת", "סָבָאטוֹ"],
+  "σκυλί": ["כלב", "סְקִילִי"],
+  "σπιτιού": ["של הבית", "סְפִּיטְיוּ"],
+  "στα": ["ב־, אל ה־ (רבים)", "סְטָה"],
+  "Σταμάτησαν": ["עצרו (עבר)", "סְטָמָטִיסָן"],
+  "σταμάτησε": ["עצר/עצרה (עבר)", "סְטָמָטִיסֶה"],
+  "στάση": ["תחנה; עצירה", "סְטָסִי"],
+  "στείλω": ["אשלח (עתיד)", "סְטִילוֹ"],
+  "σωλήνα": ["צינור (מושא)", "סוֹלִינָה"],
+  "σωλήνας": ["צינור", "סוֹלִינָס"],
+  "ταβέρνα": ["טברנה", "טָבֶרְנָה"],
+  "ταξίδι": ["טיול, נסיעה", "טָקְסִידִי"],
+  "Τέλεια": ["מושלם, מעולה", "טֶלְיָה"],
+  "τελευταίο": ["האחרון", "טֶלֶפְטֶאוֹ"],
+  "τζατζίκι": ["צזיקי (מטבל יוגורט)", "צָאצִ'יקִי"],
+  "τηλέφωνο": ["טלפון", "טִילֶפוֹנוֹ"],
+  "τυριά": ["גבינות", "טִירְיָה"],
+  "των": ["של ה־ (רבים)", "טוֹן"],
+  "υδραυλικό": ["אינסטלטור (מושא)", "אִידְרָבְלִיקוֹ"],
+  "υδραυλικός": ["אינסטלטור", "אִידְרָבְלִיקוֹס"],
+  "υπάρχουν": ["יש, קיימים", "אִיפָּארְחוּן"],
+  "υπήρχε": ["היה, היו (עבר)", "אִיפִּירְחֶה"],
+  "υποδέχτηκε": ["קיבל את פני (עבר)", "אִיפּוֹדֶחְטִיקֶה"],
+  "υποσχέθηκαν": ["הבטיחו (עבר)", "אִיפּוֹסְחֶתִ'יקָן"],
+  "Φέραμε": ["הבאנו (עבר)", "פֶרָאמֶה"],
+  "φέρουμε": ["נביא (עתיד)", "פֶרוּמֶה"],
+  "φέτα": ["פטה (גבינה)", "פֶטָה"],
+  "φιλοδώρημα": ["טיפ", "פִילוֹדוֹרִימָה"],
+  "φρούτα": ["פירות", "פְרוּטָה"],
+  "φώτα": ["אורות", "פוֹטָה"],
+  "Χαιρέτησαν": ["נפרדו לשלום (עבר)", "חֶרֶטִיסָן"],
+  "Χαλκιδική": ["כלקידיקי (אזור)", "חָלְקִידִיקִי"],
+  "χαμόγελο": ["חיוך", "חָמוֹיֶלוֹ"],
+  "χαμογελώντας": ["בחיוך", "חָמוֹיֶלוֹנְדָס"],
+  "χαρούμενοι": ["שמחים", "חָרוּמֶנִי"],
+  "χτύπησε": ["צלצל; היכה (עבר)", "חְטִיפִּיסֶה"],
+  "χωριάτικη": ["כפרי (סלט)", "חוֹרְיָאטִיקִי"],
+  "ψαράδες": ["דייגים", "פְּסָרָדֶס"],
+  "ψαράδων": ["של הדייגים", "פְּסָרָדוֹן"],
+  "ψάρια": ["דגים", "פְּסָרְיָה"],
+  "ώρες": ["שעות", "אוֹרֶס"],
+
+};
+
+const LEX = {};
+Object.keys(LEXICON).forEach((k) => { LEX[norm(k)] = { he: LEXICON[k][0], tr: LEXICON[k][1] }; });
+
+
+/* ---------- topics ---------- */
+const TOPICS = [
+  { id: 'cafe', label: 'בית קפה' },
+  { id: 'trip', label: 'טיול' },
+  { id: 'meet', label: 'היכרות' },
+  { id: 'shop', label: 'קניות' },
+  { id: 'family', label: 'משפחה' },
+  { id: 'work', label: 'יום עבודה' },
+  { id: 'market', label: 'שוק' },
+  { id: 'home', label: 'דירה ובית' },
+  { id: 'park', label: 'פארק' },
+  { id: 'taverna', label: 'טברנה' },
+  { id: 'gym', label: 'התעמלות' }
+];
+
+/* ---------- built-in stories (A1) ---------- */
+const STORIES = [
+
+  {
+    id: "morning", topic: "home", level: "A0",
+    titleEl: "Καλημέρα στο σπίτι", titleHe: "בוקר טוב בבית",
+    sentences: [
+      { el: "Ο Νίκος ξυπνάει νωρίς.", he: "ניקוס מתעורר מוקדם." },
+      { el: "Είναι ένα ωραίο πρωί.", he: "זה בוקר יפה." },
+      { el: "Ο Νίκος θέλει καφέ.", he: "ניקוס רוצה קפה." },
+      { el: "Πίνει ζεστό καφέ.", he: "הוא שותה קפה חם." },
+      { el: "Η Μαρία θέλει τσάι.", he: "מריה רוצה תה." },
+      { el: "Πίνει τσάι με γάλα.", he: "היא שותה תה עם חלב." },
+      { el: "Τρώνε ψωμί με τυρί.", he: "הם אוכלים לחם עם גבינה." },
+      { el: "Το ψωμί είναι φρέσκο.", he: "הלחם טרי." },
+      { el: "Η Μαρία αγαπάει το πρωινό.", he: "מריה אוהבת את ארוחת הבוקר." },
+      { el: "Πηγαίνουν στη δουλειά.", he: "הם הולכים לעבודה." },
+    ],
+    questions: [
+      { el: "Ξυπνάει νωρίς ο Νίκος;", he: "האם ניקוס מתעורר מוקדם?", answer: "Ναι, ξυπνάει νωρίς.", accept: ["ναι", "ξυπνα"], type: "yn" },
+      { el: "Τι θέλει ο Νίκος;", he: "מה רוצה ניקוס?", answer: "Θέλει καφέ.", accept: ["καφε"], type: "wh" },
+      { el: "Τι πίνει η Μαρία;", he: "מה שותה מריה?", answer: "Πίνει τσάι.", accept: ["τσαι"], type: "wh" },
+      { el: "Τρώνε ψωμί με τυρί;", he: "האם הם אוכלים לחם עם גבינה?", answer: "Ναι, τρώνε ψωμί με τυρί.", accept: ["ναι", "τυρι"], type: "yn" },
+      { el: "Είναι φρέσκο το ψωμί;", he: "האם הלחם טרי?", answer: "Ναι, είναι φρέσκο.", accept: ["ναι", "φρεσκο"], type: "yn" },
+      { el: "Πηγαίνουν στη δουλειά;", he: "האם הם הולכים לעבודה?", answer: "Ναι, πηγαίνουν στη δουλειά.", accept: ["ναι", "δουλει"], type: "yn" },
+    ]
+  },
+  {
+    id: "neighbors", topic: "meet", level: "A0",
+    titleEl: "Δύο νέοι γείτονες", titleHe: "שני שכנים חדשים",
+    sentences: [
+      { el: "Η Άννα μένει εδώ.", he: "אנה גרה כאן." },
+      { el: "Ο Πέτρος μένει εδώ.", he: "פטרוס גר כאן." },
+      { el: "Είναι νέοι γείτονες.", he: "הם שכנים חדשים." },
+      { el: "«Γεια σου! Είμαι η Άννα.»", he: "\"שלום! אני אנה.\"" },
+      { el: "«Γεια σου! Είμαι ο Πέτρος.»", he: "\"שלום! אני פטרוס.\"" },
+      { el: "«Μένεις εδώ;» ρωτάει.", he: "\"גר כאן?\" הוא שואל." },
+      { el: "«Ναι, μένω εδώ.»", he: "\"כן, גר כאן.\"" },
+      { el: "Ο Πέτρος αγαπάει τη γειτονιά.", he: "פטרוס אוהב את השכונה." },
+      { el: "Η Άννα θέλει καφέ.", he: "אנה רוצה קפה." },
+      { el: "Πίνουν καφέ μαζί.", he: "הם שותים קפה יחד." },
+    ],
+    questions: [
+      { el: "Μένει η Άννα εδώ;", he: "האם אנה גרה כאן?", answer: "Ναι, μένει εδώ.", accept: ["ναι", "μεν"], type: "yn" },
+      { el: "Πού μένει ο Πέτρος;", he: "איפה גר פטרוס?", answer: "Μένει εδώ.", accept: ["εδω"], type: "wh" },
+      { el: "Είναι νέοι γείτονες;", he: "האם הם שכנים חדשים?", answer: "Ναι, είναι νέοι γείτονες.", accept: ["ναι", "γειτον"], type: "yn" },
+      { el: "Πώς τη λένε;", he: "איך קוראים לה?", answer: "Τη λένε Άννα.", accept: ["αννα"], type: "wh" },
+      { el: "Αγαπάει ο Πέτρος τη γειτονιά;", he: "האם פטרוס אוהב את השכונה?", answer: "Ναι, την αγαπάει.", accept: ["ναι", "γειτονι"], type: "yn" },
+      { el: "Πίνουν καφέ μαζί;", he: "האם הם שותים קפה יחד?", answer: "Ναι, πίνουν καφέ μαζί.", accept: ["ναι", "καφε"], type: "yn" },
+    ]
+  },
+  {
+    id: "fruits", topic: "shop", level: "A0",
+    titleEl: "Φρούτα και λαχανικά", titleHe: "פירות וירקות",
+    sentences: [
+      { el: "Η Ελένη πηγαίνει στο μάρκετ.", he: "לני הולכת לסופר." },
+      { el: "Θέλει φρούτα και λαχανικά.", he: "היא רוצה פירות וירקות." },
+      { el: "Βλέπει κόκκινα μήλα.", he: "היא רואה תפוחים אדומים." },
+      { el: "Τα μήλα είναι γλυκά.", he: "התפוחים מתוקים." },
+      { el: "Θέλει και μπανάνες.", he: "היא רוצה גם בננות." },
+      { el: "Παίρνει τρεις μπανάνες.", he: "היא לוקחת שלוש בננות." },
+      { el: "Παίρνει και ντομάτες.", he: "היא לוקחת גם עגבניות." },
+      { el: "Ο κύριος λέει: «Καλημέρα!»", he: "האדון אומר: \"בוקר טוב!\"" },
+      { el: "Η Ελένη πληρώνει δέκα ευρώ.", he: "לני משלמת עשרה אירו." },
+      { el: "Πηγαίνει στο σπίτι χαρούμενη.", he: "היא הולכת הביתה שמחה." },
+    ],
+    questions: [
+      { el: "Πού πηγαίνει η Ελένη;", he: "לאן הולכת לני?", answer: "Πηγαίνει στο μάρκετ.", accept: ["μαρκετ"], type: "wh" },
+      { el: "Τι θέλει;", he: "מה היא רוצה?", answer: "Θέλει φρούτα και λαχανικά.", accept: ["φρουτ", "λαχανικ"], type: "wh" },
+      { el: "Είναι γλυκά τα μήλα;", he: "האם התפוחים מתוקים?", answer: "Ναι, είναι γλυκά.", accept: ["ναι", "γλυκ"], type: "yn" },
+      { el: "Παίρνει μπανάνες;", he: "האם היא לוקחת בננות?", answer: "Ναι, παίρνει τρεις μπανάνες.", accept: ["ναι", "μπαναν"], type: "yn" },
+      { el: "Πόσο πληρώνει;", he: "כמה היא משלמת?", answer: "Πληρώνει δέκα ευρώ.", accept: ["δεκα", "ευρω"], type: "wh" },
+      { el: "Πηγαίνει στο σπίτι χαρούμενη;", he: "האם היא הולכת הביתה שמחה?", answer: "Ναι, πηγαίνει χαρούμενη.", accept: ["ναι", "χαρουμεν"], type: "yn" },
+    ]
+  },
+  {
+    id: "park", topic: "park", level: "A0",
+    titleEl: "Στο πάρκο", titleHe: "בפארק",
+    sentences: [
+      { el: "Ο καιρός είναι ωραίος.", he: "מזג האוויר יפה." },
+      { el: "Η Μαρία πηγαίνει στο πάρκο.", he: "מריה הולכת לפארק." },
+      { el: "Το πάρκο είναι μεγάλο.", he: "הפארק גדול." },
+      { el: "Έχει πολλά δέντρα.", he: "יש בו הרבה עצים." },
+      { el: "Ο ήλιος λάμπει.", he: "השמש זורחת." },
+      { el: "Τα πουλιά τραγουδούν.", he: "הציפורים שרות." },
+      { el: "Η Μαρία κάθεται στο γρασίδι.", he: "מריה יושבת על הדשא." },
+      { el: "Διαβάζει ένα βιβλίο.", he: "היא קוראת ספר." },
+      { el: "Πίνει λίγο νερό.", he: "היא שותה קצת מים." },
+      { el: "Είναι πολύ χαρούμενη.", he: "היא מאוד שמחה." },
+    ],
+    questions: [
+      { el: "Πηγαίνει η Μαρία στο πάρκο;", he: "האם מריה הולכת לפארק?", answer: "Ναι, πηγαίνει στο πάρκο.", accept: ["ναι", "παρκο"], type: "yn" },
+      { el: "Πώς είναι ο καιρός;", he: "איך מזג האוויר?", answer: "Είναι ωραίος.", accept: ["ωραι"], type: "wh" },
+      { el: "Τι έχει το πάρκο;", he: "מה יש בפארק?", answer: "Έχει πολλά δέντρα.", accept: ["δεντρ"], type: "wh" },
+      { el: "Τι κάνουν τα πουλιά;", he: "מה עושות הציפורים?", answer: "Τα πουλιά τραγουδούν.", accept: ["πουλ", "τραγουδ"], type: "wh" },
+      { el: "Πού κάθεται η Μαρία;", he: "איפה מריה יושבת?", answer: "Κάθεται στο γρασίδι.", accept: ["γρασιδ"], type: "wh" },
+      { el: "Είναι χαρούμενη η Μαρία;", he: "האם מריה שמחה?", answer: "Ναι, είναι πολύ χαρούμενη.", accept: ["ναι", "χαρουμεν"], type: "yn" },
+    ]
+  },
+  {
+    id: "evening", topic: "home", level: "A0",
+    titleEl: "Ένα ήσυχο βράδυ", titleHe: "ערב שקט",
+    sentences: [
+      { el: "Είναι ήσυχο βράδυ.", he: "זה ערב שקט." },
+      { el: "Ο Πέτρος είναι στο σπίτι.", he: "פטרוס בבית." },
+      { el: "Διαβάζει ένα βιβλίο.", he: "הוא קורא ספר." },
+      { el: "Το βιβλίο είναι καλό.", he: "הספר טוב." },
+      { el: "Μετά βλέπει τηλεόραση.", he: "אחר כך הוא רואה טלוויזיה." },
+      { el: "Η ταινία είναι ωραία.", he: "הסרט יפה." },
+      { el: "Πίνει ένα τσάι.", he: "הוא שותה תה." },
+      { el: "Νιώθει πολύ κουρασμένος.", he: "הוא מרגיש עייף מאוד." },
+      { el: "Πηγαίνει στο κρεβάτι.", he: "הוא הולך למיטה." },
+      { el: "Κοιμάται ήσυχα τώρα.", he: "הוא ישן בשקט עכשיו." },
+    ],
+    questions: [
+      { el: "Είναι ο Πέτρος στο σπίτι;", he: "האם פטרוס בבית?", answer: "Ναι, είναι στο σπίτι.", accept: ["ναι", "σπιτι"], type: "yn" },
+      { el: "Τι διαβάζει;", he: "מה הוא קורא?", answer: "Διαβάζει ένα βιβλίο.", accept: ["βιβλιο"], type: "wh" },
+      { el: "Είναι καλό το βιβλίο;", he: "האם הספר טוב?", answer: "Ναι, είναι καλό.", accept: ["ναι", "καλο"], type: "yn" },
+      { el: "Τι βλέπει μετά;", he: "מה הוא רואה אחר כך?", answer: "Βλέπει τηλεόραση.", accept: ["τηλεορασ"], type: "wh" },
+      { el: "Τι πίνει;", he: "מה הוא שותה?", answer: "Πίνει ένα τσάι.", accept: ["τσαι"], type: "wh" },
+      { el: "Πηγαίνει στο κρεβάτι;", he: "האם הוא הולך למיטה?", answer: "Ναι, πηγαίνει στο κρεβάτι.", accept: ["ναι", "κρεβατ"], type: "yn" },
+    ]
+  },
+  {
+    id: "cafe", topic: "cafe", level: "A1",
+    titleEl: "Στο καφέ", titleHe: "בבית הקפה",
+    sentences: [
+      { el: "Ο Γιώργος πηγαίνει στο καφέ το πρωί.", he: "ג׳ורג׳וס הולך לבית הקפה בבוקר." },
+      { el: "Το καφέ είναι μικρό και όμορφο.", he: "בית הקפה קטן ויפה." },
+      { el: "Η Μαρία δουλεύει εκεί. Είναι φίλη του Γιώργου.", he: "מריה עובדת שם. היא חברה של ג׳ורג׳וס." },
+      { el: "Η Μαρία λέει: «Καλημέρα! Τι θέλεις;»", he: "מריה אומרת: \"בוקר טוב! מה תרצה?\"" },
+      { el: "Ο Γιώργος θέλει έναν καφέ και ένα κουλούρι.", he: "ג׳ורג׳וס רוצה קפה ולחמנייה." },
+      { el: "«Θέλεις και νερό;» ρωτάει η Μαρία.", he: "\"תרצה גם מים?\" שואלת מריה." },
+      { el: "«Ναι, ευχαριστώ», λέει ο Γιώργος.", he: "\"כן, תודה,\" אומר ג׳ורג׳וס." },
+      { el: "Ο Γιώργος πίνει τον καφέ και διαβάζει ένα βιβλίο.", he: "ג׳ורג׳וס שותה את הקפה וקורא ספר." },
+      { el: "Ένας φίλος του, ο Νίκος, έρχεται στο καφέ.", he: "חבר שלו, ניקוס, מגיע לבית הקפה." },
+      { el: "«Γεια σου, Νίκο! Πίνεις καφέ μαζί μου;» λέει ο Γιώργος.", he: "\"שלום, ניקו! תשתה קפה איתי?\" אומר ג׳ורג׳וס." },
+      { el: "Ο Νίκος δεν θέλει καφέ. Πίνει ένα τσάι και τρώει ένα σάντουιτς.", he: "ניקוס לא רוצה קפה. הוא שותה תה ואוכל כריך." },
+      { el: "Μιλάνε για τη δουλειά και για το ποδόσφαιρο.", he: "הם מדברים על העבודה ועל הכדורגל." },
+      { el: "Έξω ο ήλιος λάμπει και ο καιρός είναι ζεστός.", he: "בחוץ השמש זורחת ומזג האוויר חם." },
+      { el: "Το μεσημέρι ο Γιώργος πληρώνει και λέει: «Ευχαριστώ! Αντίο!»", he: "בצהריים ג׳ורג׳וס משלם ואומר: \"תודה! להתראות!\"" },
+      { el: "Ο Γιώργος και ο Νίκος πηγαίνουν στο σπίτι χαρούμενοι.", he: "ג׳ורג׳וס וניקוס הולכים הביתה שמחים." },
+    ],
+    questions: [
+      { el: "Πηγαίνει ο Γιώργος στο καφέ το πρωί;", he: "האם ג׳ורג׳וס הולך לבית הקפה בבוקר?", answer: "Ναι, πηγαίνει στο καφέ.", accept: ["ναι", "καφε"], type: "yn" },
+      { el: "Είναι το καφέ μεγάλο;", he: "האם בית הקפה גדול?", answer: "Όχι, είναι μικρό.", accept: ["οχι", "μικρο"], type: "yn" },
+      { el: "Ποιος δουλεύει στο καφέ;", he: "מי עובד בבית הקפה?", answer: "Η Μαρία δουλεύει εκεί.", accept: ["μαρια"], type: "wh" },
+      { el: "Τι θέλει ο Γιώργος;", he: "מה רוצה ג׳ורג׳וס?", answer: "Θέλει έναν καφέ και ένα κουλούρι.", accept: ["καφε", "κουλουρι"], type: "wh" },
+      { el: "Θέλει και νερό ο Γιώργος;", he: "האם ג׳ורג׳וס רוצה גם מים?", answer: "Ναι, θέλει και νερό.", accept: ["ναι", "νερο"], type: "yn" },
+      { el: "Τι κάνει ο Γιώργος στο καφέ;", he: "מה עושה ג׳ורג׳וס בבית הקפה?", answer: "Πίνει καφέ και διαβάζει ένα βιβλίο.", accept: ["καφε", "βιβλιο"], type: "wh" },
+      { el: "Ποιος έρχεται στο καφέ;", he: "מי מגיע לבית הקפה?", answer: "Ο φίλος του, ο Νίκος.", accept: ["νικο"], type: "wh" },
+      { el: "Τι πίνει ο Νίκος;", he: "מה שותה ניקוס?", answer: "Πίνει ένα τσάι.", accept: ["τσαι"], type: "wh" },
+      { el: "Για τι μιλάνε οι δύο φίλοι;", he: "על מה מדברים שני החברים?", answer: "Μιλάνε για τη δουλειά και για το ποδόσφαιρο.", accept: ["δουλει", "ποδοσφαιρ"], type: "wh" },
+      { el: "Πηγαίνουν στο σπίτι χαρούμενοι;", he: "האם הם הולכים הביתה שמחים?", answer: "Ναι, πηγαίνουν χαρούμενοι.", accept: ["ναι", "χαρουμενο"], type: "yn" },
+    ]
+  },
+  {
+    id: "trip", topic: "trip", level: "A1",
+    titleEl: "Ένα ταξίδι στη θάλασσα", titleHe: "טיול לים",
+    sentences: [
+      { el: "Η Άννα και ο Νίκος πηγαίνουν στη θάλασσα.", he: "אנה וניקוס הולכים לים." },
+      { el: "Το καλοκαίρι ο καιρός είναι ζεστός και ο ουρανός είναι γαλάζιος.", he: "בקיץ מזג האוויר חם והשמיים כחולים." },
+      { el: "Παίρνουν το λεωφορείο και φτάνουν στην παραλία.", he: "הם לוקחים את האוטובוס ומגיעים לחוף." },
+      { el: "Η παραλία είναι μεγάλη και έχει πολλή άμμο.", he: "החוף גדול ויש בו הרבה חול." },
+      { el: "Η θάλασσα είναι γαλάζια και καθαρή.", he: "הים תכלת ונקי." },
+      { el: "Η Άννα βάζει αντηλιακό και φοράει το καπέλο της.", he: "אנה שמה קרם הגנה וחובשת את הכובע שלה." },
+      { el: "Η Άννα κολυμπάει, ο Νίκος διαβάζει.", he: "אנה שוחה, ניקוס קורא." },
+      { el: "Ένα παιδί παίζει με μια μπάλα κοντά στο νερό.", he: "ילד משחק בכדור ליד המים." },
+      { el: "Το μεσημέρι τρώνε ψάρι και σαλάτα.", he: "בצהריים הם אוכלים דג וסלט." },
+      { el: "Πίνουν κρύο νερό και τρώνε ένα παγωτό.", he: "הם שותים מים קרים ואוכלים גלידה." },
+      { el: "«Το παγωτό είναι πολύ νόστιμο!» λέει η Άννα.", he: "\"הגלידה מאוד טעימה!\" אומרת אנה." },
+      { el: "Ο Νίκος βγάζει φωτογραφίες με το τηλέφωνό του.", he: "ניקוס מצלם תמונות עם הטלפון שלו." },
+      { el: "Το απόγευμα ο ήλιος δύει και ο ουρανός γίνεται κόκκινος.", he: "אחר הצהריים השמש שוקעת והשמיים נעשים אדומים." },
+      { el: "Το βράδυ γυρίζουν στο σπίτι κουρασμένοι.", he: "בערב הם חוזרים הביתה עייפים." },
+      { el: "Λένε: «Ήταν μια ωραία μέρα!»", he: "הם אומרים: \"זה היה יום יפה!\"" },
+    ],
+    questions: [
+      { el: "Πηγαίνουν η Άννα και ο Νίκος στη θάλασσα;", he: "האם אנה וניקוס הולכים לים?", answer: "Ναι, πηγαίνουν στη θάλασσα.", accept: ["ναι", "θαλασσα"], type: "yn" },
+      { el: "Πώς είναι ο καιρός το καλοκαίρι;", he: "איך מזג האוויר בקיץ?", answer: "Είναι ζεστός.", accept: ["ζεστο"], type: "wh" },
+      { el: "Με τι πηγαίνουν στην παραλία;", he: "במה הם נוסעים לחוף?", answer: "Παίρνουν το λεωφορείο.", accept: ["λεωφορειο"], type: "wh" },
+      { el: "Είναι η θάλασσα καθαρή;", he: "האם הים נקי?", answer: "Ναι, είναι γαλάζια και καθαρή.", accept: ["ναι", "καθαρη"], type: "yn" },
+      { el: "Τι κάνει η Άννα;", he: "מה עושה אנה?", answer: "Η Άννα κολυμπάει.", accept: ["κολυμπα"], type: "wh" },
+      { el: "Τι τρώνε το μεσημέρι;", he: "מה הם אוכלים בצהריים?", answer: "Τρώνε ψάρι και σαλάτα.", accept: ["ψαρι", "σαλατα"], type: "wh" },
+      { el: "Τι τρώνε για επιδόρπιο;", he: "מה הם אוכלים לקינוח?", answer: "Τρώνε ένα παγωτό.", accept: ["παγωτο"], type: "wh" },
+      { el: "Τι κάνει ο Νίκος με το τηλέφωνό του;", he: "מה עושה ניקוס עם הטלפון שלו?", answer: "Βγάζει φωτογραφίες.", accept: ["φωτογραφι", "τηλεφων"], type: "wh" },
+      { el: "Πώς γίνεται ο ουρανός το απόγευμα;", he: "איך נעשים השמיים אחר הצהריים?", answer: "Γίνεται κόκκινος.", accept: ["κοκκιν"], type: "wh" },
+      { el: "Γυρίζουν στο σπίτι κουρασμένοι;", he: "האם הם חוזרים הביתה עייפים?", answer: "Ναι, γυρίζουν κουρασμένοι.", accept: ["ναι", "κουρασμενο"], type: "yn" },
+    ]
+  },
+  {
+    id: "meet", topic: "meet", level: "A1",
+    titleEl: "Μια νέα γνωριμία", titleHe: "היכרות חדשה",
+    sentences: [
+      { el: "Ο Γιάννης είναι φοιτητής.", he: "יאניס הוא סטודנט." },
+      { el: "Μένει στην Αθήνα με δύο φίλους.", he: "הוא גר באתונה עם שני חברים." },
+      { el: "Σήμερα συναντά μια κοπέλα, τη Σοφία.", he: "היום הוא פוגש בחורה — סופיה." },
+      { el: "Η Σοφία είναι φοιτήτρια και διαβάζει ένα βιβλίο.", he: "סופיה היא סטודנטית וקוראת ספר." },
+      { el: "«Γεια σου! Πώς σε λένε;» ρωτάει.", he: "\"שלום! איך קוראים לך?\" הוא שואל." },
+      { el: "«Με λένε Σοφία. Και εσένα;»", he: "\"קוראים לי סופיה. ואתה?\"" },
+      { el: "«Με λένε Γιάννη. Από πού είσαι;»", he: "\"קוראים לי יאניס. מאיפה אתה?\"" },
+      { el: "«Είμαι από τη Θεσσαλονίκη, αλλά μένω εδώ.»", he: "\"אני מסלוניקי, אבל גר כאן.\"" },
+      { el: "«Τι σπουδάζεις;» ρωτάει ο Γιάννης.", he: "\"מה את לומדת?\" שואל יאניס." },
+      { el: "«Σπουδάζω ιστορία. Μου αρέσει πολύ», λέει η Σοφία.", he: "\"אני לומדת היסטוריה. זה מאוד מוצא חן בעיניי,\" אומרת סופיה." },
+      { el: "«Και εγώ σπουδάζω ιστορία!» λέει ο Γιάννης χαρούμενος.", he: "\"גם אני לומד היסטוריה!\" אומר יאניס בשמחה." },
+      { el: "Κάθονται σε ένα παγκάκι και μιλάνε για τα βιβλία.", he: "הם מתיישבים על ספסל ומדברים על ספרים." },
+      { el: "Η Σοφία θέλει να πάει στο μουσείο το Σάββατο.", he: "סופיה רוצה ללכת למוזיאון בשבת." },
+      { el: "«Πάμε μαζί στο μουσείο;» ρωτάει ο Γιάννης.", he: "\"נלך יחד למוזיאון?\" שואל יאניס." },
+      { el: "Η Σοφία λέει «ναι» και χαμογελάει.", he: "סופיה אומרת \"כן\" ומחייכת." },
+    ],
+    questions: [
+      { el: "Είναι ο Γιάννης φοιτητής;", he: "האם יאניס סטודנט?", answer: "Ναι, είναι φοιτητής.", accept: ["ναι", "φοιτητ"], type: "yn" },
+      { el: "Πού μένει ο Γιάννης;", he: "איפה גר יאניס?", answer: "Μένει στην Αθήνα.", accept: ["αθηνα"], type: "wh" },
+      { el: "Με πόσους φίλους μένει;", he: "עם כמה חברים הוא גר?", answer: "Μένει με δύο φίλους.", accept: ["δυο"], type: "wh" },
+      { el: "Πώς τη λένε;", he: "איך קוראים לה?", answer: "Τη λένε Σοφία.", accept: ["σοφια"], type: "wh" },
+      { el: "Από πού είναι η Σοφία;", he: "מאיפה סופיה?", answer: "Είναι από τη Θεσσαλονίκη.", accept: ["θεσσαλονικ"], type: "wh" },
+      { el: "Μένει η Σοφία στη Θεσσαλονίκη τώρα;", he: "האם סופיה גרה עכשיו בסלוניקי?", answer: "Όχι, μένει στην Αθήνα.", accept: ["οχι", "αθηνα"], type: "yn" },
+      { el: "Τι σπουδάζει η Σοφία;", he: "מה לומדת סופיה?", answer: "Σπουδάζει ιστορία.", accept: ["ιστορια"], type: "wh" },
+      { el: "Τι θέλει να κάνει η Σοφία το Σάββατο;", he: "מה סופיה רוצה לעשות בשבת?", answer: "Θέλει να πάει στο μουσείο.", accept: ["μουσειο"], type: "wh" },
+      { el: "Πάει ο Γιάννης μαζί της;", he: "האם יאניס הולך איתה?", answer: "Ναι, πάει μαζί της.", accept: ["ναι", "μαζι"], type: "yn" },
+      { el: "Γίνονται φίλοι;", he: "האם הם נהיים חברים?", answer: "Ναι, γίνονται φίλοι.", accept: ["ναι", "φιλ"], type: "yn" },
+    ]
+  },
+  {
+    id: "shop", topic: "shop", level: "A1",
+    titleEl: "Στο σούπερ μάρκετ", titleHe: "בסופרמרקט",
+    sentences: [
+      { el: "Η Ελένη πηγαίνει στο σούπερ μάρκετ.", he: "לני הולכת לסופרמרקט." },
+      { el: "Θέλει να αγοράσει ψωμί, γάλα και μήλα.", he: "היא רוצה לקנות לחם, חלב ותפוחים." },
+      { el: "Το σούπερ μάρκετ είναι μεγάλο και καθαρό.", he: "הסופרמרקט גדול ונקי." },
+      { el: "Έχει πολλά φρούτα, λαχανικά και τυριά.", he: "יש בו הרבה פירות, ירקות וגבינות." },
+      { el: "Το ψωμί είναι φρέσκο και το γάλα είναι κρύο.", he: "הלחם טרי והחלב קר." },
+      { el: "Τα μήλα είναι κόκκινα και γλυκά.", he: "התפוחים אדומים ומתוקים." },
+      { el: "Η Ελένη παίρνει και ένα κιλό ντομάτες.", he: "לני לוקחת גם קילו עגבניות." },
+      { el: "Θέλει επίσης λίγο τυρί για το βραδινό φαγητό.", he: "היא רוצה גם קצת גבינה לארוחת הערב." },
+      { el: "Στο ταμείο πληρώνει δέκα ευρώ.", he: "בקופה היא משלמת עשרה אירו." },
+      { el: "Ο κύριος στο ταμείο λέει: «Καλημέρα!»", he: "האדון בקופה אומר: \"בוקר טוב!\"" },
+      { el: "«Θέλετε μια σακούλα;» ρωτάει ο κύριος.", he: "\"תרצו שקית?\" שואל האדון." },
+      { el: "«Ναι, ευχαριστώ», λέει η Ελένη.", he: "\"כן, תודה,\" אומרת לני." },
+      { el: "Η Ελένη βάζει τα πράγματα στην τσάντα.", he: "לני שמה את הדברים בתיק." },
+      { el: "Γυρίζει στο σπίτι και μαγειρεύει.", he: "היא חוזרת הביתה ומבשלת." },
+      { el: "Το βράδυ τρώει με την οικογένειά της και όλοι είναι χαρούμενοι.", he: "בערב היא אוכלת עם המשפחה שלה וכולם שמחים." },
+    ],
+    questions: [
+      { el: "Πού πηγαίνει η Ελένη;", he: "לאן הולכת לני?", answer: "Πηγαίνει στο σούπερ μάρκετ.", accept: ["σουπερ", "μαρκετ"], type: "wh" },
+      { el: "Τι θέλει να αγοράσει;", he: "מה היא רוצה לקנות?", answer: "Ψωμί, γάλα και μήλα.", accept: ["ψωμι", "γαλα", "μηλ"], type: "wh" },
+      { el: "Είναι το σούπερ μάρκετ μικρό;", he: "האם הסופרמרקט קטן?", answer: "Όχι, είναι μεγάλο.", accept: ["οχι", "μεγαλ"], type: "yn" },
+      { el: "Τι έχει το σούπερ μάρκετ;", he: "מה יש בסופרמרקט?", answer: "Έχει φρούτα, λαχανικά και τυριά.", accept: ["φρουτ", "λαχανικ"], type: "wh" },
+      { el: "Είναι το ψωμί φρέσκο;", he: "האם הלחם טרי?", answer: "Ναι, είναι φρέσκο.", accept: ["ναι", "φρεσκο"], type: "yn" },
+      { el: "Πόσο πληρώνει στο ταμείο;", he: "כמה היא משלמת בקופה?", answer: "Πληρώνει δέκα ευρώ.", accept: ["δεκα", "ευρω"], type: "wh" },
+      { el: "Τι λέει ο κύριος στο ταμείο;", he: "מה אומר האדון בקופה?", answer: "Λέει «Καλημέρα!».", accept: ["καλημερα"], type: "wh" },
+      { el: "Τι ρωτάει ο κύριος;", he: "מה שואל האדון?", answer: "Ρωτάει αν θέλει μια σακούλα.", accept: ["σακουλ"], type: "wh" },
+      { el: "Πού βάζει τα πράγματα η Ελένη;", he: "לאן לני שמה את הדברים?", answer: "Τα βάζει στην τσάντα.", accept: ["τσαντα"], type: "wh" },
+      { el: "Μαγειρεύει στο σπίτι;", he: "האם היא מבשלת בבית?", answer: "Ναι, μαγειρεύει.", accept: ["ναι", "μαγειρευ"], type: "yn" },
+    ]
+  },
+  {
+    id: "family", topic: "family", level: "A1",
+    titleEl: "Η οικογένεια του Πέτρου", titleHe: "המשפחה של פטרוס",
+    sentences: [
+      { el: "Η οικογένεια του Πέτρου είναι μεγάλη.", he: "המשפחה של פטרוס גדולה." },
+      { el: "Έχει δύο αδέρφια, έναν αδερφό και μια αδερφή.", he: "יש לו שני אחים: אח ואחות." },
+      { el: "Ο αδερφός του είναι δέκα χρονών και η αδερφή του είναι μικρή.", he: "אחיו בן עשר ואחותו קטנה." },
+      { el: "Ο πατέρας του είναι δάσκαλος και η μητέρα του είναι γιατρός.", he: "אבא שלו מורה ואמא שלו רופאה." },
+      { el: "Μένουν σε ένα σπίτι κοντά στη θάλασσα.", he: "הם גרים בבית קרוב לים." },
+      { el: "Το σπίτι έχει έναν μικρό κήπο με λουλούδια.", he: "לבית יש גינה קטנה עם פרחים." },
+      { el: "Ο παππούς κάθεται στον κήπο και διαβάζει την εφημερίδα.", he: "סבא יושב בגינה וקורא את העיתון." },
+      { el: "Την Κυριακή τρώνε όλοι μαζί.", he: "ביום ראשון כולם אוכלים יחד." },
+      { el: "Η γιαγιά φτιάχνει νόστιμο φαγητό.", he: "סבתא מכינה אוכל טעים." },
+      { el: "Το τραπέζι είναι γεμάτο ψωμί, τυρί και σαλάτα.", he: "השולחן מלא בלחם, גבינה וסלט." },
+      { el: "Μετά το φαγητό, παίζουν χαρτιά και γελούν.", he: "אחרי האוכל הם משחקים קלפים וצוחקים." },
+      { el: "Ο Πέτρος παίζει με τον σκύλο του στον κήπο.", he: "פטרוס משחק עם הכלב שלו בגינה." },
+      { el: "Η μητέρα φέρνει γλυκό και καφέ.", he: "אמא מביאה קינוח וקפה." },
+      { el: "Όλοι λένε ιστορίες και τραγουδάνε.", he: "כולם מספרים סיפורים ושרים." },
+      { el: "Ο Πέτρος αγαπάει την οικογένειά του.", he: "פטרוס אוהב את המשפחה שלו." },
+    ],
+    questions: [
+      { el: "Είναι μεγάλη η οικογένεια του Πέτρου;", he: "האם המשפחה של פטרוס גדולה?", answer: "Ναι, είναι μεγάλη.", accept: ["ναι", "μεγαλ"], type: "yn" },
+      { el: "Πόσα αδέρφια έχει ο Πέτρος;", he: "כמה אחים יש לפטרוס?", answer: "Έχει δύο αδέρφια.", accept: ["δυο", "αδερφ"], type: "wh" },
+      { el: "Πόσο χρονών είναι ο αδερφός του;", he: "בן כמה אחיו?", answer: "Είναι δέκα χρονών.", accept: ["δεκα", "χρον"], type: "wh" },
+      { el: "Τι δουλειά κάνει ο πατέρας του;", he: "מה העבודה של אבא שלו?", answer: "Είναι δάσκαλος.", accept: ["δασκαλ"], type: "wh" },
+      { el: "Τι δουλειά κάνει η μητέρα του;", he: "מה העבודה של אמא שלו?", answer: "Είναι γιατρός.", accept: ["γιατρ"], type: "wh" },
+      { el: "Πού μένουν;", he: "איפה הם גרים?", answer: "Μένουν σε ένα σπίτι κοντά στη θάλασσα.", accept: ["θαλασσα", "σπιτι"], type: "wh" },
+      { el: "Τι έχει ο κήπος;", he: "מה יש בגינה?", answer: "Έχει λουλούδια.", accept: ["λουλουδ"], type: "wh" },
+      { el: "Διαβάζει ο παππούς την εφημερίδα;", he: "האם סבא קורא את העיתון?", answer: "Ναι, διαβάζει την εφημερίδα στον κήπο.", accept: ["ναι", "εφημεριδ"], type: "yn" },
+      { el: "Τι κάνουν μετά το φαγητό;", he: "מה הם עושים אחרי האוכל?", answer: "Παίζουν χαρτιά και γελούν.", accept: ["χαρτια", "παιζ", "γελ"], type: "wh" },
+      { el: "Αγαπάει ο Πέτρος την οικογένειά του;", he: "האם פטרוס אוהב את המשפחה שלו?", answer: "Ναι, την αγαπάει.", accept: ["ναι", "αγαπ"], type: "yn" },
+    ]
+  },
+  {
+    id: "work", topic: "work", level: "A1",
+    titleEl: "Η μέρα του Μάρκου", titleHe: "היום של מרקוס",
+    sentences: [
+      { el: "Ο Μάρκος ξυπνάει στις επτά.", he: "מרקוס מתעורר בשבע." },
+      { el: "Πίνει ένα ποτήρι νερό και τρώει πρωινό.", he: "הוא שותה כוס מים ואוכל ארוחת בוקר." },
+      { el: "Στο πρωινό τρώει ψωμί με τυρί και ένα μήλο.", he: "בארוחת הבוקר הוא אוכל לחם עם גבינה ותפוח." },
+      { el: "Πηγαίνει στη δουλειά με το ποδήλατο.", he: "הוא הולך לעבודה באופניים." },
+      { el: "Δουλεύει σε ένα γραφείο στο κέντρο.", he: "הוא עובד במשרד במרכז." },
+      { el: "Το γραφείο είναι μικρό αλλά φωτεινό.", he: "המשרד קטן אבל מואר." },
+      { el: "Στις δέκα πίνει έναν καφέ με τους συναδέλφους του.", he: "בעשר הוא שותה קפה עם עמיתיו לעבודה." },
+      { el: "Στις δύο τρώει ένα σάντουιτς.", he: "בשעה שתיים הוא אוכל סנדוויץ׳." },
+      { el: "Μετά το φαγητό γράφει γράμματα και μιλάει στο τηλέφωνο.", he: "אחרי האוכל הוא כותב מכתבים ומדבר בטלפון." },
+      { el: "Το απόγευμα μιλάει με τους πελάτες.", he: "אחר הצהריים הוא מדבר עם הלקוחות." },
+      { el: "Στις έξι γυρίζει στο σπίτι.", he: "בשש הוא חוזר הביתה." },
+      { el: "Στο σπίτι μαγειρεύει και τρώει με τη γυναίκα του.", he: "בבית הוא מבשל ואוכל עם אשתו." },
+      { el: "Μετά το φαγητό διαβάζει ένα βιβλίο.", he: "אחרי האוכל הוא קורא ספר." },
+      { el: "Το βράδυ βλέπει τηλεόραση και κοιμάται νωρίς.", he: "בערב הוא רואה טלוויזיה והולך לישון מוקדם." },
+      { el: "Είναι κουρασμένος αλλά χαρούμενος.", he: "הוא עייף אבל שמח." },
+    ],
+    questions: [
+      { el: "Τι ώρα ξυπνάει ο Μάρκος;", he: "באיזו שעה מתעורר מרקוס?", answer: "Ξυπνάει στις επτά.", accept: ["επτα", "εφτα"], type: "wh" },
+      { el: "Τι τρώει στο πρωινό;", he: "מה הוא אוכל בארוחת הבוקר?", answer: "Τρώει ψωμί με τυρί και ένα μήλο.", accept: ["ψωμι", "τυρι", "μηλ"], type: "wh" },
+      { el: "Πώς πηγαίνει στη δουλειά;", he: "איך הוא הולך לעבודה?", answer: "Πηγαίνει με το ποδήλατο.", accept: ["ποδηλατο"], type: "wh" },
+      { el: "Πού είναι το γραφείο του;", he: "איפה המשרד שלו?", answer: "Είναι στο κέντρο.", accept: ["κεντρο"], type: "wh" },
+      { el: "Είναι μεγάλο το γραφείο;", he: "האם המשרד גדול?", answer: "Όχι, είναι μικρό αλλά φωτεινό.", accept: ["οχι", "μικρ"], type: "yn" },
+      { el: "Τι πίνει στις δέκα;", he: "מה הוא שותה בעשר?", answer: "Πίνει έναν καφέ με τους συναδέλφους του.", accept: ["καφε", "συναδελφ"], type: "wh" },
+      { el: "Τι τρώει στις δύο;", he: "מה הוא אוכל בשתיים?", answer: "Τρώει ένα σάντουιτς.", accept: ["σαντουιτς"], type: "wh" },
+      { el: "Μιλάει με τους πελάτες το απόγευμα;", he: "האם הוא מדבר עם הלקוחות אחר הצהריים?", answer: "Ναι, μιλάει με τους πελάτες.", accept: ["ναι", "πελατ"], type: "yn" },
+      { el: "Τι κάνει το βράδυ;", he: "מה הוא עושה בערב?", answer: "Βλέπει τηλεόραση και κοιμάται νωρίς.", accept: ["τηλεορασ", "κοιματ"], type: "wh" },
+      { el: "Είναι κουρασμένος αλλά χαρούμενος;", he: "האם הוא עייף אבל שמח?", answer: "Ναι, είναι κουρασμένος αλλά χαρούμενος.", accept: ["ναι", "χαρουμενο"], type: "yn" },
+    ]
+  },
+  {
+    id: "gym", topic: "gym", level: "A1",
+    titleEl: "Στο μάθημα γυμναστικής", titleHe: "בשיעור התעמלות",
+    sentences: [
+      { el: "Η Νατάσα πηγαίνει στο μάθημα γυμναστικής.", he: "נטשה הולכת לשיעור התעמלות." },
+      { el: "Το γυμναστήριο είναι μεγάλο και φωτεινό.", he: "חדר הכושר גדול ומואר." },
+      { el: "Η δασκάλα λέει: «Καλημέρα! Είμαστε έτοιμοι;»", he: "המורה אומרת: \"בוקר טוב! מוכנים?\"" },
+      { el: "«Σηκώστε τα χέρια ψηλά», λέει η δασκάλα.", he: "\"הרימו את הידיים למעלה,\" אומרת המורה." },
+      { el: "Η Νατάσα σηκώνει τα χέρια και αναπνέει αργά.", he: "נטשה מרימה את הידיים ונושמת לאט." },
+      { el: "«Τώρα γυρίστε το κεφάλι δεξιά και αριστερά», λέει.", he: "\"עכשיו סובבו את הראש ימינה ושמאלה,\" היא אומרת." },
+      { el: "«Λυγίστε τα γόνατα και χαμηλώστε το σώμα», λέει.", he: "\"כופפו את הברכיים והורידו את הגוף,\" היא אומרת." },
+      { el: "Η Νατάσα λυγίζει τα γόνατα και κρατά την πλάτη ίσια.", he: "נטשה מכופפת את הברכיים ושומרת על הגב ישר." },
+      { el: "«Τεντώστε τα πόδια και τους ώμους», λέει η δασκάλα.", he: "\"מתחו את הרגליים ואת הכתפיים,\" אומרת המורה." },
+      { el: "Η Νατάσα τεντώνει τα πόδια της και νιώθει καλά.", he: "נטשה מותחת את הרגליים ומרגישה טוב." },
+      { el: "Μετά η δασκάλα λέει: «Σηκώστε το ένα πόδι».", he: "אחר כך המורה אומרת: \"הרימו רגל אחת.\"" },
+      { el: "Η Νατάσα σηκώνει το πόδι και μετράει ως το δέκα.", he: "נטשה מרימה את הרגל וסופרת עד עשר." },
+      { el: "«Πολύ ωραία! Τώρα αναπνεύστε βαθιά», λέει η δασκάλα.", he: "\"יפה מאוד! עכשיו נשמו עמוק,\" אומרת המורה." },
+      { el: "Στο τέλος όλοι χειροκροτούν και η Νατάσα χαμογελάει.", he: "בסוף כולם מוחאים כפיים ונטשה מחייכת." },
+      { el: "Η Νατάσα θέλει να έρθει ξανά την επόμενη εβδομάδα.", he: "נטשה רוצה לבוא שוב בשבוע הבא." },
+    ],
+    questions: [
+      { el: "Πού πηγαίνει η Νατάσα;", he: "לאן הולכת נטשה?", answer: "Πηγαίνει στο μάθημα γυμναστικής.", accept: ["γυμναστικ"], type: "wh" },
+      { el: "Είναι μικρό το γυμναστήριο;", he: "האם חדר הכושר קטן?", answer: "Όχι, είναι μεγάλο.", accept: ["οχι", "μεγαλ"], type: "yn" },
+      { el: "Τι λέει η δασκάλα πρώτα;", he: "מה אומרת המורה קודם?", answer: "Λέει: «Σηκώστε τα χέρια ψηλά».", accept: ["χερ", "σηκωσ"], type: "wh" },
+      { el: "Τι κάνει η Νατάσα με τα χέρια;", he: "מה עושה נטשה עם הידיים?", answer: "Σηκώνει τα χέρια και αναπνέει.", accept: ["χερ", "αναπνε"], type: "wh" },
+      { el: "Τι γυρίζει η Νατάσα;", he: "מה נטשה מסובבת?", answer: "Γυρίζει το κεφάλι δεξιά και αριστερά.", accept: ["κεφαλ"], type: "wh" },
+      { el: "Λυγίζει τα γόνατα η Νατάσα;", he: "האם נטשה מכופפת את הברכיים?", answer: "Ναι, λυγίζει τα γόνατα.", accept: ["ναι", "γονατ"], type: "yn" },
+      { el: "Τι κάνει με το ένα πόδι;", he: "מה היא עושה עם רגל אחת?", answer: "Το σηκώνει και μετράει ως το δέκα.", accept: ["ποδι", "μετρ"], type: "wh" },
+      { el: "Θέλει να έρθει ξανά;", he: "האם היא רוצה לבוא שוב?", answer: "Ναι, την επόμενη εβδομάδα.", accept: ["ναι", "εβδομαδ"], type: "yn" },
+    ]
+  },
+  {
+    id: "a2-chalkidiki", topic: "trip", level: "A2",
+    titleEl: "Σαββατοκύριακο στη Χαλκιδική", titleHe: "סוף שבוע בכלקידיקי",
+    sentences: [
+      { el: "Την Παρασκευή το βράδυ, ο Μάρκος και η Ελένη ετοίμασαν τις βαλίτσες τους.", he: "ביום שישי בערב, מרקוס ואלני הכינו את המזוודות שלהם." },
+      { el: "Το Σάββατο το πρωί ξύπνησαν νωρίς και πήραν το αυτοκίνητο.", he: "בשבת בבוקר הם התעוררו מוקדם ולקחו את המכונית." },
+      { el: "«Πάμε στη Χαλκιδική;» ρώτησε η Ελένη.", he: "\"ניסע לכלקידיקי?\" שאלה אלני." },
+      { el: "«Ναι, αλλά θέλω μια ήσυχη παραλία», απάντησε ο Μάρκος.", he: "\"כן, אבל אני רוצה חוף שקט,\" ענה מרקוס." },
+      { el: "Ο δρόμος ήταν μεγάλος, όμως η θέα ήταν όμορφη.", he: "הדרך הייתה ארוכה, אבל הנוף היה יפה." },
+      { el: "Σταμάτησαν σε ένα μικρό χωριό για καφέ και κουλούρια.", he: "הם עצרו בכפר קטן לקפה ולחמניות." },
+      { el: "Μετά από δύο ώρες έφτασαν σε μια παραλία με άμμο και καθαρά νερά.", he: "אחרי שעתיים הם הגיעו לחוף עם חול ומים נקיים." },
+      { el: "Δεν υπήρχε κόσμος, μόνο δύο ψαράδες και ένα σκυλί.", he: "לא היו אנשים, רק שני דייגים וכלב." },
+      { el: "«Τέλεια! Εδώ θα μείνουμε όλη μέρα», είπε ο Μάρκος.", he: "\"מושלם! כאן נישאר כל היום,\" אמר מרקוס." },
+      { el: "Κολύμπησαν, έπαιξαν με το σκυλί και διάβασαν βιβλία.", he: "הם שחו, שיחקו עם הכלב וקראו ספרים." },
+      { el: "Το μεσημέρι άνοιξαν το καλάθι και έφαγαν ψωμί, τυρί και ντομάτες.", he: "בצהריים הם פתחו את הסל ואכלו לחם, גבינה ועגבניות." },
+      { el: "Το απόγευμα ο ήλιος έγινε πιο δυνατός, γι' αυτό έφυγαν νωρίς.", he: "אחר הצהריים השמש התחזקה, ולכן הם עזבו מוקדם." },
+      { el: "Στο δρόμο της επιστροφής μίλησαν για το επόμενο ταξίδι.", he: "בדרך חזרה הם דיברו על הטיול הבא." },
+      { el: "«Την επόμενη φορά θα φέρουμε και τους φίλους μας», είπε η Ελένη.", he: "\"בפעם הבאה נביא גם את החברים שלנו,\" אמרה אלני." },
+      { el: "Έφτασαν στο σπίτι αργά το βράδυ, κουρασμένοι αλλά χαρούμενοι.", he: "הם הגיעו הביתה מאוחר בערב, עייפים אבל שמחים." },
+    ],
+    questions: [
+      { el: "Πού πήγαν ο Μάρκος και η Ελένη;", he: "לאן נסעו מרקוס ואלני?", answer: "Πήγαν στη Χαλκιδική.", accept: ["χαλκιδικ"], type: "wh" },
+      { el: "Πότε ετοίμασαν τις βαλίτσες;", he: "מתי הם הכינו את המזוודות?", answer: "Την Παρασκευή το βράδυ.", accept: ["παρασκευ"], type: "wh" },
+      { el: "Πήραν το λεωφορείο;", he: "האם הם לקחו אוטובוס?", answer: "Όχι, πήραν το αυτοκίνητο.", accept: ["οχι", "αυτοκινητ"], type: "yn" },
+      { el: "Τι ήθελε ο Μάρκος;", he: "מה רצה מרקוס?", answer: "Ήθελε μια ήσυχη παραλία.", accept: ["ησυχ", "παραλι"], type: "wh" },
+      { el: "Πώς ήταν η θέα στο δρόμο;", he: "איך היה הנוף בדרך?", answer: "Ήταν όμορφη.", accept: ["ομορφ"], type: "wh" },
+      { el: "Έφτασαν σε παραλία με κόσμο;", he: "האם הם הגיעו לחוף עם אנשים?", answer: "Όχι, δεν υπήρχε κόσμος.", accept: ["οχι", "κοσμ"], type: "yn" },
+      { el: "Ποιοι ήταν στην παραλία;", he: "מי היה בחוף?", answer: "Δύο ψαράδες και ένα σκυλί.", accept: ["ψαραδ", "σκυλ"], type: "wh" },
+      { el: "Τι έκαναν το μεσημέρι;", he: "מה הם עשו בצהריים?", answer: "Άνοιξαν το καλάθι και έφαγαν.", accept: ["καλαθ", "εφαγ"], type: "wh" },
+      { el: "Γιατί έφυγαν νωρίς;", he: "למה הם עזבו מוקדם?", answer: "Γιατί ο ήλιος έγινε δυνατός.", accept: ["ηλι", "δυνατ"], type: "wh" },
+      { el: "Θα φέρουν τους φίλους τους την επόμενη φορά;", he: "האם יביאו את חבריהם בפעם הבאה?", answer: "Ναι, θα φέρουν τους φίλους τους.", accept: ["ναι", "φιλ"], type: "yn" },
+    ]
+  },
+  {
+    id: "a2-modiano", topic: "market", level: "A2",
+    titleEl: "Στην αγορά Μοδιάνο", titleHe: "בשוק מודיאנו",
+    sentences: [
+      { el: "Το Σάββατο το πρωί η Ελένη πήγε στη μεγάλη αγορά της πόλης.", he: "בשבת בבוקר אלני הלכה לשוק הגדול של העיר." },
+      { el: "Ήθελε να αγοράσει τυριά, ελιές και μπαχαρικά για το βραδινό φαγητό.", he: "היא רצתה לקנות גבינות, זיתים ותבלינים לארוחת הערב." },
+      { el: "Στην αγορά Μοδιάνο υπάρχουν πολλοί πάγκοι με φρούτα, ψάρια και κρέας.", he: "בשוק מודיאנו יש הרבה דוכנים עם פירות, דגים ובשר." },
+      { el: "«Καλημέρα! Τι θα πάρετε;» ρώτησε ο έμπορος.", he: "\"בוקר טוב! מה תקחו?\" שאל הסוחר." },
+      { el: "«Θέλω μισό κιλό φέτα και λίγες ελιές», είπε η Ελένη.", he: "\"אני רוצה חצי קילו פטה וכמה זיתים,\" אמרה אלני." },
+      { el: "Ο έμπορος της έδωσε το τυρί και της πρότεινε μια νέα ποικιλία.", he: "הסוחר נתן לה את הגבינה והציע לה זן חדש." },
+      { el: "«Δοκιμάστε αυτό το τυρί με το μέλι», της είπε.", he: "\"טעמו את הגבינה הזו עם הדבש,\" הוא אמר לה." },
+      { el: "Η Ελένη δοκίμασε και της άρεσε πολύ.", he: "אלני טעמה וזה מצא חן בעיניה מאוד." },
+      { el: "Μετά αγόρασε ντομάτες, αγγούρια, κρεμμύδια και ρίγανη.", he: "אחר כך היא קנתה עגבניות, מלפפונים, בצלים ואורגנו." },
+      { el: "Στον τελευταίο πάγκο βρήκε φρέσκο ψωμί και ένα μπουκάλι λάδι.", he: "בדוכן האחרון היא מצאה לחם טרי ובקבוק שמן." },
+      { el: "«Πόσο κάνουν όλα μαζί;» ρώτησε.", he: "\"כמה זה עולה הכול יחד?\" היא שאלה." },
+      { el: "«Δεκαπέντε ευρώ», απάντησε ο έμπορος με ένα χαμόγελο.", he: "\"חמישה עשר אירו,\" ענה הסוחר בחיוך." },
+      { el: "Η Ελένη πλήρωσε, ευχαρίστησε και γέμισε την τσάντα της.", he: "אלני שילמה, הודתה ומילאה את התיק שלה." },
+      { el: "Το βράδυ μαγείρεψε για τους φίλους της και όλοι είπαν ότι το φαγητό ήταν νόστιμο.", he: "בערב היא בישלה לחברים שלה וכולם אמרו שהאוכל היה טעים." },
+      { el: "«Την επόμενη φορά θα πάμε μαζί στην αγορά», είπε ο Γιώργος.", he: "\"בפעם הבאה נלך יחד לשוק,\" אמר ג'ורג'וס." },
+    ],
+    questions: [
+      { el: "Πού πήγε η Ελένη το Σάββατο;", he: "לאן הלכה אלני בשבת?", answer: "Στη μεγάλη αγορά.", accept: ["αγορα"], type: "wh" },
+      { el: "Τι ήθελε να αγοράσει;", he: "מה היא רצתה לקנות?", answer: "Τυριά, ελιές και μπαχαρικά.", accept: ["τυρι", "ελι", "μπαχαρικ"], type: "wh" },
+      { el: "Υπάρχουν πάγκοι με ψάρια στο Μοδιάνο;", he: "האם יש דוכנים עם דגים במודיאנו?", answer: "Ναι, υπάρχουν.", accept: ["ναι", "ψαρι"], type: "yn" },
+      { el: "Τι ζήτησε η Ελένη από τον έμπορο;", he: "מה ביקשה אלני מהסוחר?", answer: "Μισό κιλό φέτα και λίγες ελιές.", accept: ["φετα", "ελι"], type: "wh" },
+      { el: "Της πρότεινε ο έμπορος κάτι νέο;", he: "האם הסוחר הציע לה משהו חדש?", answer: "Ναι, μια νέα ποικιλία τυριού.", accept: ["ναι", "ποικιλ"], type: "yn" },
+      { el: "Με τι δοκίμασε το τυρί;", he: "עם מה היא טעמה את הגבינה?", answer: "Με μέλι.", accept: ["μελι"], type: "wh" },
+      { el: "Τι αγόρασε μετά;", he: "מה היא קנתה אחר כך?", answer: "Ντομάτες, αγγούρια, κρεμμύδια και ρίγανη.", accept: ["ντοματ", "αγγουρ"], type: "wh" },
+      { el: "Πόσο πλήρωσε για όλα;", he: "כמה היא שילמה על הכול?", answer: "Δεκαπέντε ευρώ.", accept: ["δεκαπεντε", "ευρω"], type: "wh" },
+      { el: "Μαγείρεψε το βράδυ;", he: "האם היא בישלה בערב?", answer: "Ναι, μαγείρεψε για τους φίλους της.", accept: ["ναι", "μαγειρεψ"], type: "yn" },
+      { el: "Τι είπαν οι φίλοι για το φαγητό;", he: "מה אמרו החברים על האוכל?", answer: "Είπαν ότι ήταν νόστιμο.", accept: ["νοστιμ"], type: "wh" },
+    ]
+  },
+  {
+    id: "a2-plumber", topic: "home", level: "A2",
+    titleEl: "Ένα πρόβλημα στο σπίτι", titleHe: "בעיה בבית",
+    sentences: [
+      { el: "Χθες το βράδυ έσπασε ο σωλήνας στο μπάνιο του σπιτιού.", he: "אתמול בערב נשבר הצינור בחדר האמבטיה של הבית." },
+      { el: "Το νερό έτρεχε παντού και η κουζίνα γέμισε νερά.", he: "המים זרמו בכל מקום והמטבח התמלא במים." },
+      { el: "Ο Νίκος πήρε αμέσως τηλέφωνο τον ιδιοκτήτη.", he: "ניקוס התקשר מיד לבעל הבית." },
+      { el: "«Καλησπέρα, κύριε Γιάννη. Έχουμε ένα πρόβλημα με τον σωλήνα», είπε.", he: "\"ערב טוב, אדון יאניס. יש לנו בעיה עם הצינור,\" הוא אמר." },
+      { el: "«Μην ανησυχείς, θα στείλω τον υδραυλικό αμέσως», απάντησε ο ιδιοκτήτης.", he: "\"אל תדאג, אשלח את האינסטלטור מיד,\" ענה בעל הבית." },
+      { el: "Μισή ώρα αργότερα χτύπησε το κουδούνι.", he: "חצי שעה אחר כך צלצל הפעמון." },
+      { el: "Ήταν ο κύριος Παύλος, ο υδραυλικός, με μια μεγάλη εργαλειοθήκη.", he: "זה היה אדון פאבלוס, האינסטלטור, עם ארגז כלים גדול." },
+      { el: "Κοίταξε τον σωλήνα και είπε: «Το πρόβλημα είναι μικρό».", he: "הוא הסתכל על הצינור ואמר: \"הבעיה קטנה.\"" },
+      { el: "Άλλαξε μια βρύση και έκλεισε τη διαρροή σε είκοσι λεπτά.", he: "הוא החליף ברז וסגר את הנזילה בעשרים דקות." },
+      { el: "«Πόσο θα κοστίσει;» ρώτησε ο Νίκος.", he: "\"כמה זה יעלה?\" שאל ניקוס." },
+      { el: "«Θα το πληρώσει ο ιδιοκτήτης», απάντησε ο υδραυλικός.", he: "\"בעל הבית ישלם על זה,\" ענה האינסטלטור." },
+      { el: "Ο Νίκος ευχαρίστησε και κάλεσε πάλι τον ιδιοκτήτη.", he: "ניקוס הודה והתקשר שוב לבעל הבית." },
+      { el: "«Όλα καλά τώρα. Ευχαριστώ πολύ!» του είπε.", he: "\"הכול בסדר עכשיו. תודה רבה!\" הוא אמר לו." },
+      { el: "«Την επόμενη φορά θα προσέχουμε περισσότερο», είπε ο ιδιοκτήτης και γέλασε.", he: "\"בפעם הבאה נהיה זהירים יותר,\" אמר בעל הבית וצחק." },
+      { el: "Το βράδυ ο Νίκος έφτιαξε ένα ζεστό τσάι και ησύχασε.", he: "בערב ניקוס הכין תה חם ונרגע." },
+    ],
+    questions: [
+      { el: "Τι έσπασε στο μπάνιο;", he: "מה נשבר באמבטיה?", answer: "Έσπασε ο σωλήνας.", accept: ["σωλην"], type: "wh" },
+      { el: "Πού έτρεχε το νερό;", he: "לאן זרמו המים?", answer: "Παντού, και στην κουζίνα.", accept: ["κουζιν", "παντου"], type: "wh" },
+      { el: "Ποιον πήρε τηλέφωνο ο Νίκος;", he: "למי ניקוס התקשר?", answer: "Πήρε τον ιδιοκτήτη.", accept: ["ιδιοκτητ"], type: "wh" },
+      { el: "Θα στείλει ο ιδιοκτήτης κάποιον;", he: "האם בעל הבית ישלח מישהו?", answer: "Ναι, θα στείλει τον υδραυλικό.", accept: ["ναι", "υδραυλικ"], type: "yn" },
+      { el: "Πόση ώρα πέρασε μέχρι να χτυπήσει το κουδούνι;", he: "כמה זמן עבר עד שצלצל הפעמון?", answer: "Μισή ώρα.", accept: ["μιση", "ωρα"], type: "wh" },
+      { el: "Τι έφερε ο υδραυλικός;", he: "מה הביא האינסטלטור?", answer: "Μια μεγάλη εργαλειοθήκη.", accept: ["εργαλειοθηκ"], type: "wh" },
+      { el: "Ήταν μεγάλο το πρόβλημα;", he: "האם הבעיה הייתה גדולה?", answer: "Όχι, ήταν μικρό.", accept: ["οχι", "μικρ"], type: "yn" },
+      { el: "Τι άλλαξε ο υδραυλικός;", he: "מה החליף האינסטלטור?", answer: "Άλλαξε μια βρύση.", accept: ["βρυσ"], type: "wh" },
+      { el: "Ποιος θα πληρώσει;", he: "מי ישלם?", answer: "Θα πληρώσει ο ιδιοκτήτης.", accept: ["ιδιοκτητ"], type: "wh" },
+      { el: "Ήπιε τσάι ο Νίκος το βράδυ;", he: "האם ניקוס שתה תה בערב?", answer: "Ναι, έφτιαξε ένα ζεστό τσάι.", accept: ["ναι", "τσαι"], type: "yn" },
+    ]
+  },
+  {
+    id: "a2-taverna", topic: "taverna", level: "A2",
+    titleEl: "Βραδιά σε ταβέρνα", titleHe: "ערב בטברנה",
+    sentences: [
+      { el: "Το βράδυ της Παρασκευής ο Μάρκος και η Πέτρα βγήκαν με φίλους.", he: "בערב יום שישי מרקוס ופטרה יצאו עם חברים." },
+      { el: "Πήγαν σε μια ταβέρνα δίπλα στη θάλασσα.", he: "הם הלכו לטברנה ליד הים." },
+      { el: "Ο ιδιοκτήτης τούς υποδέχτηκε με ένα μεγάλο χαμόγελο.", he: "בעל המקום קיבל אותם בחיוך גדול." },
+      { el: "«Καλώς ήρθατε! Τι θα πιείτε;» ρώτησε.", he: "\"ברוכים הבאים! מה תשתו?\" הוא שאל." },
+      { el: "«Θα πάρουμε ένα μπουκάλι κρασί και νερό», απάντησε η Πέτρα.", he: "\"ניקח בקבוק יין ומים,\" ענתה פטרה." },
+      { el: "Παραγγείλαμε πολλούς μεζέδες για να μοιραστούμε.", he: "הזמנו הרבה מנות קטנות כדי לחלוק." },
+      { el: "Φέραμε τζατζίκι, χωριάτικη σαλάτα, γεμιστά και καλαμαράκια.", he: "הבאנו צזיקי, סלט כפרי, ירקות ממולאים וקלמארי." },
+      { el: "Όλοι δοκίμασαν λίγο από όλα και γέλασαν πολύ.", he: "כולם טעמו קצת מכל דבר וצחקו הרבה." },
+      { el: "«Αυτό το τζατζίκι είναι το καλύτερο στην πόλη», είπε ο Γιώργος.", he: "\"הצזיקי הזה הוא הטוב בעיר,\" אמר ג'ורג'וס." },
+      { el: "Μετά το φαγητό ήπιαν καφέ και μίλησαν για τις διακοπές τους.", he: "אחרי האוכל הם שתו קפה ודיברו על החופשות שלהם." },
+      { el: "Η θάλασσα ήταν ήσυχη και τα φώτα των ψαράδων έλαμπαν.", he: "הים היה שקט ואורות הדייגים האירו." },
+      { el: "«Την επόμενη φορά θα φέρουμε και την Άννα», είπε ο Μάρκος.", he: "\"בפעם הבאה נביא גם את אנה,\" אמר מרקוס." },
+      { el: "Ο λογαριασμός ήταν μικρός, γι' αυτό άφησαν και φιλοδώρημα.", he: "החשבון היה קטן, ולכן הם השאירו גם טיפ." },
+      { el: "Χαιρέτησαν τον ιδιοκτήτη και υποσχέθηκαν να ξανάρθουν.", he: "הם נפרדו מבעל המקום והבטיחו לחזור שוב." },
+      { el: "Γύρισαν στο σπίτι αργά, χαρούμενοι και γεμάτοι.", he: "הם חזרו הביתה מאוחר, שמחים ומלאים." },
+    ],
+    questions: [
+      { el: "Με ποιους βγήκαν ο Μάρκος και η Πέτρα;", he: "עם מי יצאו מרקוס ופטרה?", answer: "Βγήκαν με φίλους.", accept: ["φιλ"], type: "wh" },
+      { el: "Πού πήγαν;", he: "לאן הם הלכו?", answer: "Σε μια ταβέρνα δίπλα στη θάλασσα.", accept: ["ταβερν"], type: "wh" },
+      { el: "Πώς τους υποδέχτηκε ο ιδιοκτήτης;", he: "איך קיבל אותם בעל המקום?", answer: "Με ένα μεγάλο χαμόγελο.", accept: ["χαμογελ"], type: "wh" },
+      { el: "Τι θα πιουν;", he: "מה הם ישתו?", answer: "Ένα μπουκάλι κρασί και νερό.", accept: ["κρασι", "νερ"], type: "wh" },
+      { el: "Παραγγείλαμε μεζέδες;", he: "האם הזמנו מזדים?", answer: "Ναι, πολλούς μεζέδες.", accept: ["ναι", "μεζεδ"], type: "yn" },
+      { el: "Ποια πιάτα έφεραν;", he: "אילו מנות הביאו?", answer: "Τζατζίκι, σαλάτα, γεμιστά και καλαμαράκια.", accept: ["τζατζικ", "καλαμαρ"], type: "wh" },
+      { el: "Τι είπε ο Γιώργος για το τζατζίκι;", he: "מה אמר ג'ורג'וס על הצזיקי?", answer: "Ότι είναι το καλύτερο στην πόλη.", accept: ["καλυτερ"], type: "wh" },
+      { el: "Τι έκαναν μετά το φαγητό;", he: "מה הם עשו אחרי האוכל?", answer: "Ήπιαν καφέ και μίλησαν.", accept: ["καφε", "μιλησ"], type: "wh" },
+      { el: "Άφησαν φιλοδώρημα;", he: "האם השאירו טיפ?", answer: "Ναι, άφησαν φιλοδώρημα.", accept: ["ναι", "φιλοδωρ"], type: "yn" },
+      { el: "Τι υποσχέθηκαν στον ιδιοκτήτη;", he: "מה הבטיחו לבעל המקום?", answer: "Υποσχέθηκαν να ξανάρθουν.", accept: ["ξαναρθ", "υποσχεθ"], type: "wh" },
+    ]
+  },
+  {
+    id: "a2-ktel", topic: "trip", level: "A2",
+    titleEl: "Ταξίδι με το λεωφορείο του ΚΤΕΛ", titleHe: "נסיעה באוטובוס של קטל",
+    sentences: [
+      { el: "Την Κυριακή το πρωί ο Πέτρος πήρε το λεωφορείο του ΚΤΕΛ για τα Γιάννενα.", he: "ביום ראשון בבוקר פטרוס לקח את אוטובוס הקְטֶל ליאנינה." },
+      { el: "Το ταξίδι κρατάει περίπου πέντε ώρες.", he: "הנסיעה אורכת כחמש שעות." },
+      { el: "Κάθισε δίπλα σε μια ηλικιωμένη κυρία με ένα καλάθι.", he: "הוא התיישב ליד גברת מבוגרת עם סל." },
+      { el: "«Πηγαίνετε στα Γιάννενα;» τη ρώτησε ευγενικά.", he: "\"אתם נוסעים ליאנינה?\" הוא שאל אותה בנימוס." },
+      { el: "«Ναι, πηγαίνω στην κόρη μου. Μένει εκεί με την οικογένειά της», απάντησε.", he: "\"כן, אני נוסעת לבת שלי. היא גרה שם עם המשפחה שלה,\" היא ענתה." },
+      { el: "«Είναι ωραία πόλη;» ρώτησε ο Πέτρος.", he: "\"זו עיר יפה?\" שאל פטרוס." },
+      { el: "«Πολύ ωραία! Έχει μια μεγάλη λίμνη και παλιά κάστρα», είπε εκείνη.", he: "\"מאוד יפה! יש בה אגם גדול וטירות עתיקות,\" היא אמרה." },
+      { el: "Μιλούσαν για την ιστορία της πόλης και για το φαγητό.", he: "הם דיברו על ההיסטוריה של העיר ועל האוכל." },
+      { el: "Σε μια στάση το λεωφορείο σταμάτησε για δεκαπέντε λεπτά.", he: "בתחנה אחת האוטובוס עצר לחמש עשרה דקות." },
+      { el: "Ο Πέτρος αγόρασε καφέ και κουλούρια για εκείνον και την κυρία.", he: "פטרוס קנה קפה ולחמניות לעצמו ולגברת." },
+      { el: "«Ευχαριστώ πολύ! Είστε πολύ ευγενικός», του είπε εκείνη.", he: "\"תודה רבה! אתה מאוד אדיב,\" היא אמרה לו." },
+      { el: "Όταν έφτασαν, εκείνη του έδωσε το τηλέφωνό της.", he: "כשהם הגיעו, היא נתנה לו את מספר הטלפון שלה." },
+      { el: "«Αν έρθετε ξανά, να με πάρετε τηλέφωνο», είπε χαμογελώντας.", he: "\"אם תחזרו, תתקשרו אליי,\" היא אמרה בחיוך." },
+      { el: "Ο Πέτρος κατέβηκε από το λεωφορείο και κοίταξε τη λίμνη.", he: "פטרוס ירד מהאוטובוס והביט באגם." },
+      { el: "Κατάλαβε ότι το ταξίδι ήταν μικρό, αλλά οι άνθρωποι τον έκαναν όμορφο.", he: "הוא הבין שהנסיעה הייתה קצרה, אבל האנשים הפכו אותה ליפה." },
+    ],
+    questions: [
+      { el: "Πού πήγε ο Πέτρος την Κυριακή;", he: "לאן נסע פטרוס ביום ראשון?", answer: "Στα Γιάννενα.", accept: ["γιαννεν"], type: "wh" },
+      { el: "Πόσες ώρες κρατάει το ταξίδι;", he: "כמה שעות אורכת הנסיעה?", answer: "Περίπου πέντε ώρες.", accept: ["πεντε", "ωρ"], type: "wh" },
+      { el: "Πού κάθισε στο λεωφορείο;", he: "איפה הוא התיישב באוטובוס?", answer: "Δίπλα σε μια ηλικιωμένη κυρία.", accept: ["κυρι", "ηλικιωμεν"], type: "wh" },
+      { el: "Μίλησε με μια ηλικιωμένη κυρία;", he: "האם הוא דיבר עם גברת מבוגרת?", answer: "Ναι, μίλησε με μια ηλικιωμένη κυρία.", accept: ["ναι", "κυρι"], type: "yn" },
+      { el: "Πού πηγαίνει η κυρία;", he: "לאן נוסעת הגברת?", answer: "Πηγαίνει στην κόρη της.", accept: ["κορη"], type: "wh" },
+      { el: "Τι έχει η πόλη;", he: "מה יש בעיר?", answer: "Μια μεγάλη λίμνη και παλιά κάστρα.", accept: ["λιμν", "καστρ"], type: "wh" },
+      { el: "Για πόση ώρα σταμάτησε το λεωφορείο;", he: "לכמה זמן עצר האוטובוס?", answer: "Για δεκαπέντε λεπτά.", accept: ["δεκαπεντε", "λεπτ"], type: "wh" },
+      { el: "Τι αγόρασε ο Πέτρος στη στάση;", he: "מה קנה פטרוס בתחנה?", answer: "Καφέ και κουλούρια.", accept: ["καφε", "κουλουρ"], type: "wh" },
+      { el: "Του έδωσε η κυρία το τηλέφωνό της;", he: "האם הגברת נתנה לו את הטלפון שלה?", answer: "Ναι, του το έδωσε.", accept: ["ναι", "τηλεφων"], type: "yn" },
+      { el: "Πώς ήταν το ταξίδι για τον Πέτρο;", he: "איך הייתה הנסיעה עבור פטרוס?", answer: "Μικρό αλλά όμορφο.", accept: ["μικρ", "ομορφ"], type: "wh" },
+    ]
+  },
+];
+
+/* =========================================================
+   state
+   ========================================================= */
+const STORE_KEY = 'tprs-greek-v1';
+
+const state = {
+  story: null,
+  storyId: null,
+  gloss: {},
+  allWords: [],
+  step: 1,
+  rate: 1,
+  showHe: true,
+  topic: 'cafe',
+  level: 'all',
+  wordCtx: { word: '', sentence: '' },
+  quiz: { i: 0, results: [], done: false },
+  retell: { text: '', resultHtml: '' },
+  settings: { provider: 'openai', key: '', model: '', ttsVoice: 'nova' },
+  custom: []
+};
+
+const STOPWORDS = new Set(['ο', 'η', 'το', 'οι', 'τα', 'τον', 'την', 'τη', 'τους', 'τις', 'ενα', 'εναν', 'μια', 'και', 'σε', 'στο', 'στη', 'στην', 'στον', 'στις', 'στους', 'με', 'για', 'απο', 'να', 'θα', 'δεν', 'μου', 'σου', 'του', 'της', 'μας', 'σας', 'ειναι', 'ειμαι', 'εισαι', 'εχει', 'εχω', 'αυτο', 'αυτη', 'αυτος', 'ολα', 'ολοι']);
+
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d && d.settings) {
+      state.settings = {
+        provider: d.settings.provider || 'openai',
+        key: d.settings.key || '',
+        model: d.settings.model || '',
+        ttsVoice: d.settings.ttsVoice || 'nova'
+      };
+    }
+    if (d && Array.isArray(d.custom)) state.custom = d.custom.filter((s) => s && s.id && Array.isArray(s.sentences));
+    if (d && typeof d.rate === 'number' && d.rate > 0) state.rate = d.rate;
+    if (d && typeof d.showHe === 'boolean') state.showHe = d.showHe;
+    if (d && ['all', 'A0', 'A1', 'A2'].includes(d.level)) state.level = d.level;
+    if (d && d.storyId) state.storyId = d.storyId;
+  } catch (e) { /* storage unavailable or corrupt */ }
+}
+
+function saveStore() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      settings: state.settings,
+      custom: state.custom,
+      rate: state.rate,
+      showHe: state.showHe,
+      level: state.level,
+      storyId: state.story ? state.story.id : null
+    }));
+  } catch (e) { /* ignore quota errors */ }
+}
+
+function allStories() { return STORIES.concat(state.custom || []); }
+
+function levelMatches(story) {
+  return state.level === 'all' || (story.level || 'A1') === state.level;
+}
+
+function filteredStories() {
+  return allStories().filter(levelMatches);
+}
+
+function topicLabel(story) {
+  const t = TOPICS.find((x) => x.id === story.topic);
+  return t ? t.label : (story.topic || 'כללי');
+}
+
+/* =========================================================
+   dictionary lookup
+   ========================================================= */
+function lookupWord(raw) {
+  const key = norm(raw);
+  if (!key) return null;
+  if (state.gloss[key]) return state.gloss[key];
+  if (LEX[key]) return LEX[key];
+  const tries = [key.replace(/σ$/, ''), key.replace(/ν$/, ''), key.replace(/σ$/, '').replace(/ν$/, '')];
+  for (const t of tries) {
+    if (!t) continue;
+    if (state.gloss[t]) return state.gloss[t];
+    if (LEX[t]) return LEX[t];
+  }
+  return null;
+}
+
+function storyGloss(story) {
+  const g = {};
+  (story.words || []).forEach((w) => {
+    const k = norm(w.el);
+    if (k && w.he) g[k] = { he: w.he, tr: w.tr || '' };
+  });
+  return g;
+}
+
+function collectWords(story) {
+  const seen = new Set();
+  const out = [];
+  story.sentences.forEach((sn) => {
+    tokenize(sn.el).forEach((tok) => {
+      if (tok.type !== 'word') return;
+      const k = norm(tok.text);
+      if (!k || seen.has(k) || STOPWORDS.has(k)) return;
+      const entry = lookupWord(tok.text);
+      if (!entry) return;
+      seen.add(k);
+      out.push({ el: tok.text, he: entry.he, tr: entry.tr || '', sentence: sn.el });
+    });
+  });
+  return out;
+}
+
+/* =========================================================
+   speech synthesis
+   ========================================================= */
+const synth = window.speechSynthesis;
+let voices = [];
+let speakToken = 0;
+let speaking = false;
+
+function greekVoice() {
+  if (synth) {
+    try {
+      const fresh = synth.getVoices();
+      if (fresh && fresh.length) voices = fresh;
+    } catch (e) { /* noop */ }
+  }
+  const list = voices || [];
+  if (!list.length) return null;
+  return list.find((v) => /^el/i.test(v.lang)) ||
+    list.find((v) => /greek|ελλην/i.test(v.name)) ||
+    null;
+}
+
+/* ---------- OpenAI TTS (tts-1) with in-session cache ---------- */
+/* cache key → object URL של קובץ ה־MP3; האודיו נשמר בזיכרון הסשן בלבד */
+const ttsCache = new Map();
+const ttsPending = new Map();
+const ttsWaiters = new Set();
+let ttsFailUntil = 0;
+let currentAudio = null;
+let audioResolve = null;
+
+/* אלמנט אודיו גלובלי אחד: מחממים אותו בלחיצת המשתמש כדי לעקוף את חסימת ה־autoplay של Chrome,
+   וכל קובצי ה־MP3 מנוגנים דרכו (אלמנט שכבר הופעל באותו דף מורשה לנגן גם אחרי fetch). */
+const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+
+function makeSilentWavUrl() {
+  try {
+    const rate = 8000;
+    const samples = 960;
+    const buf = new ArrayBuffer(44 + samples * 2);
+    const view = new DataView(buf);
+    const put = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+    put(0, 'RIFF');
+    view.setUint32(4, 36 + samples * 2, true);
+    put(8, 'WAVE');
+    put(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, rate, true);
+    view.setUint32(28, rate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    put(36, 'data');
+    view.setUint32(40, samples * 2, true);
+    return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+  } catch (e) {
+    return SILENT_WAV;
+  }
+}
+
+const SILENT_WAV_URL = makeSilentWavUrl();
+const ttsAudio = new Audio();
+ttsAudio.preload = 'auto';
+let audioUnlocked = false;
+let unlockClipActive = false;
+let audioCtx = null;
+
+function unlockAudio() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!audioCtx && Ctx) audioCtx = new Ctx();
+    if (audioCtx && audioCtx.state === 'suspended') {
+      const rp = audioCtx.resume();
+      if (rp && rp.catch) rp.catch(() => {});
+    }
+  } catch (e) { /* noop */ }
+
+  if (audioUnlocked || currentAudio) return;
+  try {
+    unlockClipActive = true;
+    ttsAudio.src = SILENT_WAV_URL;
+    ttsAudio.volume = 0.01;
+    const p = ttsAudio.play();
+    if (p && p.then) {
+      p.then(() => {
+        audioUnlocked = true;
+        try {
+          if (unlockClipActive) { ttsAudio.pause(); ttsAudio.currentTime = 0; }
+          ttsAudio.volume = 1;
+        } catch (e) { /* noop */ }
+      }).catch(() => {
+        try { ttsAudio.volume = 1; } catch (e) { /* noop */ }
+      });
+    }
+  } catch (e) { /* noop */ }
+}
+
+function waitWithCancel(promise) {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const onCancel = () => {
+      if (settled) return;
+      settled = true;
+      ttsWaiters.delete(onCancel);
+      resolve(null);
+    };
+    ttsWaiters.add(onCancel);
+    promise.then(
+      (value) => { if (settled) return; settled = true; ttsWaiters.delete(onCancel); resolve(value); },
+      (err) => { if (settled) return; settled = true; ttsWaiters.delete(onCancel); reject(err); }
+    );
+  });
+}
+
+function cancelTtsWaiters() {
+  const list = Array.from(ttsWaiters);
+  ttsWaiters.clear();
+  list.forEach((fn) => { try { fn(); } catch (e) { /* noop */ } });
+}
+
+function useOpenAiTts() {
+  const s = state.settings || {};
+  if (!s.key) return false;
+  return s.provider === 'openai' || /^sk-/.test(s.key);
+}
+
+function ttsVoiceName() {
+  return (state.settings && state.settings.ttsVoice) || 'nova';
+}
+
+function ttsKey(text, rate) {
+  const speed = Math.round(Math.max(0.25, Math.min(4, rate || 1)) * 100) / 100;
+  return ttsVoiceName() + '|' + speed + '|' + text;
+}
+
+function putTtsCache(key, url) {
+  if (ttsCache.size >= 240) {
+    const oldest = ttsCache.keys().next().value;
+    const oldUrl = ttsCache.get(oldest);
+    if (oldUrl) { try { URL.revokeObjectURL(oldUrl); } catch (e) { /* noop */ } }
+    ttsCache.delete(oldest);
+  }
+  ttsCache.set(key, url);
+}
+
+async function fetchOpenAiAudio(text, rate, key) {
+  const speed = Math.round(Math.max(0.25, Math.min(4, rate || 1)) * 100) / 100;
+  let res;
+  try {
+    res = await fetch('https://api.openai.com/v1/audio/speech', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + state.settings.key
+      },
+      body: JSON.stringify({
+        model: 'tts-1',
+        input: text,
+        voice: ttsVoiceName(),
+        speed: speed,
+        response_format: 'mp3'
+      })
+    });
+  } catch (e) {
+    throw new Error('שגיאת רשת או CORS בעת הפנייה ל־OpenAI');
+  }
+
+  if (!res.ok) {
+    let detail = '';
+    try {
+      const raw = await res.text();
+      try {
+        const j = JSON.parse(raw);
+        detail = (j && j.error && (j.error.message || j.error.code)) ? (j.error.message || j.error.code) : raw;
+      } catch (e2) { detail = raw; }
+    } catch (e2) { /* noop */ }
+    detail = String(detail || '').replace(/\s+/g, ' ').slice(0, 200);
+    const hint = res.status === 401 ? 'מפתח OpenAI שגוי או חסר הרשאה'
+      : res.status === 429 ? 'חריגה ממכסת השימוש או חוסר יתרה בחשבון OpenAI'
+        : res.status === 403 ? 'אין הרשאה לשירות ה־TTS בחשבון'
+          : res.status >= 500 ? 'תקלה זמנית בשרתי OpenAI'
+            : '';
+    throw new Error('שגיאה ' + res.status + (hint ? ' — ' + hint : '') + (detail ? ' (' + detail + ')' : ''));
+  }
+
+  const blob = await res.blob();
+  if (!blob || !blob.size) throw new Error('התקבל קובץ שמע ריק מ־OpenAI');
+  const url = URL.createObjectURL(blob);
+  putTtsCache(key, url);
+  return url;
+}
+
+function getOpenAiAudio(text, rate) {
+  const key = ttsKey(text, rate);
+  const cached = ttsCache.get(key);
+  if (cached) return Promise.resolve(cached);
+  if (ttsPending.has(key)) return ttsPending.get(key);
+  const job = fetchOpenAiAudio(text, rate, key).finally(() => ttsPending.delete(key));
+  ttsPending.set(key, job);
+  return job;
+}
+
+function playUrl(url) {
+  return new Promise((resolve) => {
+    const audio = ttsAudio;
+    unlockClipActive = false;
+    let settled = false;
+    const finish = (ok) => {
+      if (settled) return;
+      settled = true;
+      if (currentAudio === audio) currentAudio = null;
+      audioResolve = null;
+      audio.onended = null;
+      audio.onerror = null;
+      resolve(ok);
+    };
+    currentAudio = audio;
+    audioResolve = () => finish(true);
+    audio.onended = () => finish(true);
+    audio.onerror = () => finish(false);
+    try {
+      audio.pause();
+      audio.src = url;
+      audio.currentTime = 0;
+      audio.volume = 1;
+    } catch (e) { finish(false); return; }
+    const p = audio.play();
+    if (p && typeof p.catch === 'function') p.catch(() => finish(false));
+  });
+}
+
+function stopAudio() {
+  const a = currentAudio;
+  const r = audioResolve;
+  currentAudio = null;
+  audioResolve = null;
+  if (a) { try { a.pause(); } catch (e) { /* noop */ } }
+  if (r) { try { r(); } catch (e) { /* noop */ } }
+}
+
+let lastTtsErrorAt = 0;
+function notifyTtsError(err) {
+  const now = Date.now();
+  if (now - lastTtsErrorAt < 12000) return;
+  lastTtsErrorAt = now;
+  const msg = (err && err.message) ? err.message : 'שגיאה לא ידועה';
+  toast('🔴 הקראה באיכות OpenAI נכשלה — ' + msg + '. עוברים לקול הדפדפן.', 'error');
+}
+
+let lastAudioBlockedAt = 0;
+let warnedNoVoice = false;
+function notifyAudioBlocked() {
+  const now = Date.now();
+  if (now - lastAudioBlockedAt < 15000) return;
+  lastAudioBlockedAt = now;
+  toast('🔇 הדפדפן חסם ניגון אודיו. לחצו שוב על הכפתור, בדקו שעוצמת השמע פתוחה, או נסו ללחוץ על הדף לפני ההקראה.', 'error');
+}
+
+function updateTtsMode() {
+  const el = $('#ttsMode');
+  if (el) {
+    el.textContent = useOpenAiTts()
+      ? `OpenAI TTS · מודל tts-1 · קול ${ttsVoiceName()}`
+      : 'הקראה מובנית של הדפדפן';
+  }
+  const hint = $('#voiceHint');
+  if (hint) {
+    if (useOpenAiTts()) {
+      hint.textContent = `הקראה: OpenAI TTS (קול ${ttsVoiceName()}) — עם גיבוי אוטומטי לקול הדפדפן.`;
+    } else if (!synth) {
+      hint.textContent = 'אין מנוע הקראה בדפדפן. הוסיפו מפתח OpenAI בהגדרות להקראה באיכות גבוהה.';
+    } else {
+      const v = greekVoice();
+      hint.textContent = v ? `קול הקראה: ${v.name}` : 'טיפ: להתקנת קול יווני — הגדרות המערכת ← שפה ודיבור ← הוספת יוונית.';
+    }
+  }
+}
+
+function refreshVoices() {
+  if (!synth) {
+    const vi = $('#voiceInfo');
+    if (vi) vi.textContent = 'הדפדפן הזה לא תומך בהקראה קולית.';
+    updateTtsMode();
+    return;
+  }
+  voices = synth.getVoices() || [];
+  const v = greekVoice();
+  const info = $('#voiceInfo');
+  if (info) info.textContent = v ? `נמצא קול יווני: ${v.name} (${v.lang})` : 'לא נמצא קול יווני מותקן — ההקראה תנסה קול ברירת מחדל.';
+  updateTtsMode();
+}
+
+async function speak(text, opts = {}) {
+  const clean = String(text || '').trim();
+  if (!clean) return;
+  const my = speakToken;
+  const rate = Math.max(0.3, Math.min(1.6, opts.rate || state.rate || 1));
+
+  if (useOpenAiTts() && Date.now() >= ttsFailUntil) {
+    try {
+      const url = await waitWithCancel(getOpenAiAudio(clean, rate));
+      if (my !== speakToken || !url) return;
+      const played = await playUrl(url);
+      if (my !== speakToken) return;
+      if (played) return;
+      notifyAudioBlocked();
+    } catch (e) {
+      ttsFailUntil = Date.now() + 30000;
+      notifyTtsError(e);
+      if (my !== speakToken) return;
+    }
+  }
+  if (my !== speakToken) return;
+  await speakBrowser(clean, { rate: rate, lang: opts.lang });
+}
+
+function speakBrowser(text, opts = {}) {
+  return new Promise((resolve) => {
+    if (!synth || !text) { resolve(); return; }
+    const rate = Math.max(0.3, Math.min(1.6, opts.rate || state.rate || 1));
+    const lang = opts.lang || 'el-GR';
+    const voice = greekVoice();
+    const clean = String(text);
+
+    let done = false;
+    let started = false;
+    let retried = false;
+    let u = null;
+    let startTimer = null;
+    let endTimer = null;
+
+    const finish = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(startTimer);
+      clearTimeout(endTimer);
+      resolve();
+    };
+
+    const build = () => {
+      const utt = new SpeechSynthesisUtterance(clean);
+      utt.lang = lang;
+      utt.rate = rate;
+      utt.pitch = 1;
+      if (voice) utt.voice = voice;
+      utt.onstart = () => {
+        started = true;
+        clearTimeout(startTimer);
+      };
+      utt.onend = () => {
+        // ב-Chrome קורה ש-onend נורה בלי שההקראה בכלל התחילה (קול שעוד לא נטען)
+        if (!started) {
+          if (!retried) {
+            retried = true;
+            setTimeout(() => {
+              if (done) return;
+              try { synth.resume(); synth.speak(utt); } catch (e) { finish(); }
+            }, 220);
+            return;
+          }
+          setTimeout(finish, 250);
+          return;
+        }
+        finish();
+      };
+      utt.onerror = (ev) => {
+        if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) {
+          setTimeout(finish, 200);
+        } else {
+          finish();
+        }
+      };
+      return utt;
+    };
+
+    // לבטל רק אם משהו באמת מדבר כרגע — cancel מיותר הוא שגורם ל-Chrome "לדלג"
+    try {
+      if (synth.speaking || synth.pending) synth.cancel();
+      if (synth.paused) synth.resume();
+    } catch (e) { /* noop */ }
+
+    // גיבוי ל-onend שלא נורה: מנסים שוב פעם אחת, ואז ממשיכים
+    startTimer = setTimeout(() => {
+      if (done || started) return;
+      if (!retried) {
+        retried = true;
+        try { synth.cancel(); synth.resume(); } catch (e) { /* noop */ }
+        setTimeout(() => {
+          if (done) return;
+          try { synth.speak(u || (u = build())); } catch (e) { finish(); }
+        }, 150);
+      } else {
+        finish();
+      }
+    }, 1800);
+
+    endTimer = setTimeout(finish, Math.max(3500, (clean.length * 120) / rate + 3000));
+
+    setTimeout(() => {
+      if (done) return;
+      try {
+        u = build();
+        if (synth.paused) synth.resume();
+        synth.speak(u);
+      } catch (e) { finish(); }
+    }, 80);
+  });
+}
+
+function cancelAllSpeech() {
+  speakToken++;
+  cancelTtsWaiters();
+  stopAudio();
+  try { if (synth) synth.cancel(); } catch (e) { /* noop */ }
+  setPlaying(false);
+  highlight(-1);
+}
+
+function setPlaying(on) {
+  speaking = on;
+  const read = $('#btnRead');
+  if (read) read.innerHTML = on ? '<span class="ico">⏸</span> מקריא…' : '<span class="ico">▶</span> הקרא סיפור';
+  const stop = $('#btnStop');
+  if (stop) stop.disabled = !on;
+}
+
+function highlight(i) {
+  $$('#sentences .sentence').forEach((el) => {
+    el.classList.toggle('is-active', Number(el.dataset.i) === i);
+  });
+  if (i >= 0) {
+    const el = $('#sentences .sentence[data-i="' + i + '"]');
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+}
+
+async function readStory(rate) {
+  if (!state.story) return;
+  if (!synth && !useOpenAiTts()) { toast('אין מנוע הקראה זמין בדפדפן הזה.', 'error'); return; }
+  if (!useOpenAiTts() && synth && !greekVoice() && !warnedNoVoice) {
+    warnedNoVoice = true;
+    toast('לא נמצא קול יווני בדפדפן. להתקנה: הגדרות המערכת ← שפה ודיבור. לחלופין הוסיפו מפתח OpenAI בהגדרות.', 'error');
+  }
+  cancelAllSpeech();
+  const my = ++speakToken;
+  const r = rate || state.rate;
+  setPlaying(true);
+  await sleep(120);
+  const list = state.story.sentences;
+  for (let i = 0; i < list.length; i++) {
+    if (my !== speakToken) return;
+    highlight(i);
+    await speak(list[i].el, { rate: r });
+  }
+  if (my === speakToken) { highlight(-1); setPlaying(false); }
+}
+
+async function speakSentence(i) {
+  const sn = state.story && state.story.sentences[i];
+  if (!sn) return;
+  cancelAllSpeech();
+  const my = ++speakToken;
+  highlight(i);
+  await speak(sn.el, { rate: state.rate });
+  if (my === speakToken) highlight(-1);
+}
+
+/* =========================================================
+   rendering
+   ========================================================= */
+function wordsHTML(text, si) {
+  return tokenize(text).map((t) => t.type === 'word'
+    ? `<span class="w" data-s="${si}" data-w="${esc(t.text)}">${esc(t.text)}</span>`
+    : esc(t.text)).join('');
+}
+
+function sentenceHTML(sn, i) {
+  return `<li class="sentence" data-i="${i}">
+    <button class="idx" type="button" aria-label="הקרא משפט ${i + 1}">${i + 1}</button>
+    <div class="stext">
+      <div class="el">${wordsHTML(sn.el, i)}</div>
+      ${sn.he ? `<div class="he">${esc(sn.he)}</div>` : ''}
+    </div>
+  </li>`;
+}
+
+function renderStory() {
+  const s = state.story;
+  $('#storyTopic').textContent = s.custom ? 'סיפור אישי' : 'מהמאגר · ' + topicLabel(s);
+  $('#storyTitleEl').textContent = s.titleEl;
+  $('#storyTitleHe').textContent = s.titleHe || '';
+  const tags = [
+    `<span class="tag">${esc(s.level || 'A1')}</span>`,
+    `<span class="tag">${s.sentences.length} משפטים</span>`,
+    `<span class="tag">${state.allWords.length} מילים</span>`,
+    `<span class="tag">${(s.questions || []).length} שאלות</span>`
+  ];
+  $('#storyMeta').innerHTML = tags.join('');
+  $('#sentences').innerHTML = s.sentences.map(sentenceHTML).join('');
+  $('#sentences').classList.toggle('hide-he', !state.showHe);
+}
+
+function updateScore() {
+  const total = (state.story && state.story.questions) ? state.story.questions.length : 0;
+  const ok = state.quiz.results.filter((r) => r && r.ok).length;
+  const score = $('#qScore');
+  if (score) score.textContent = `${ok} מתוך ${total}`;
+}
+
+function renderTopics() {
+  $('#topics').innerHTML = TOPICS.map((t) =>
+    `<button class="chip ${state.topic === t.id ? 'is-active' : ''}" type="button" data-topic="${t.id}">${esc(t.label)}</button>`
+  ).join('');
+}
+
+function renderLevelFilter() {
+  $$('[data-level]').forEach((b) => {
+    b.classList.toggle('is-active', b.dataset.level === state.level);
+  });
+  const hint = $('#genLevelHint');
+  if (hint) {
+    hint.textContent = state.level === 'all'
+      ? 'בלי סינון: הסיפור החדש ייווצר ברמת A1 כברירת מחדל.'
+      : `הסיפור החדש ייווצר ברמת ${state.level}.`;
+  }
+}
+
+function updateLibraryCount() {
+  const total = allStories().length;
+  const shown = filteredStories().length;
+  const extra = state.custom.length ? ` ועוד ${state.custom.length} אישיים` : '';
+  $('#libraryCount').textContent = state.level === 'all'
+    ? `${total} סיפורים זמינים — ${STORIES.length} מובנים${extra}.`
+    : `${shown} סיפורים ברמת ${state.level} (מתוך ${total}).`;
+}
+
+/* =========================================================
+   word sheets
+   ========================================================= */
+function openOverlay(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeOverlay(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove('open');
+  if (!$$('.overlay.open').length) document.body.style.overflow = '';
+}
+
+function openWord(word, sentence) {
+  state.wordCtx = { word: word, sentence: sentence || '' };
+  cancelAllSpeech();
+  const entry = lookupWord(word);
+  $('#wWord').textContent = word;
+  $('#wTr').textContent = entry && entry.tr ? entry.tr : '';
+  $('#wHe').textContent = entry && entry.he
+    ? entry.he
+    : 'המילה הזאת עדיין לא במילוןון שלנו. נסו להסיק אותה מההקשר — או הוסיפו מפתח API כדי לקבל תרגום אוטומטי.';
+  if (sentence) {
+    $('#wSentenceWrap').hidden = false;
+    $('#wSentence').textContent = sentence;
+  } else {
+    $('#wSentenceWrap').hidden = true;
+  }
+  openOverlay('wordSheet');
+  speak(word, { rate: 0.85 });
+}
+
+function goStep(n) {
+  n = Number(n);
+  if (![1, 2, 3].includes(n)) return;
+  cancelAllSpeech();
+  state.step = n;
+  $$('.panel').forEach((p) => { p.hidden = p.id !== `panel-${n}`; });
+  $$('#stepper .step').forEach((b) => {
+    const s = Number(b.dataset.step);
+    b.classList.toggle('is-active', s === n);
+    b.classList.toggle('is-done', s < n);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (n === 2) {
+    renderQuiz();
+    if (!state.quiz.done) setTimeout(() => { if (state.step === 2) speakQuestion(); }, 350);
+  }
+  if (n === 3) renderRetell();
+}
+
+/* =========================================================
+   quiz
+   ========================================================= */
+function currentQuestion() {
+  if (!state.story || !state.story.questions) return null;
+  return state.story.questions[state.quiz.i] || null;
+}
+
+function speakQuestion() {
+  const q = currentQuestion();
+  if (!q) return;
+  cancelAllSpeech();
+  speak(q.el, { rate: state.rate });
+}
+
+function renderQuiz() {
+  const qs = (state.story && state.story.questions) || [];
+  const total = qs.length;
+  const body = $('#quizBody');
+  const doneBox = $('#quizDone');
+
+  if (!total) {
+    body.hidden = false;
+    doneBox.hidden = true;
+    $('#quizCounter').textContent = 'אין שאלות';
+    $('#quizEl').textContent = '—';
+    $('#quizHe').textContent = 'לסיפור הזה אין שאלות. אפשר להוסיף סיפור אחר מהמאגר.';
+    $('#quizBar').style.width = '0%';
+    return;
+  }
+
+  if (state.quiz.done || state.quiz.i >= total) { renderQuizDone(); return; }
+
+  body.hidden = false;
+  doneBox.hidden = true;
+  const q = qs[state.quiz.i];
+  $('#quizCounter').textContent = `שאלה ${state.quiz.i + 1} מתוך ${total}`;
+  $('#quizBar').style.width = `${(state.quiz.i / total) * 100}%`;
+  $('#quizEl').textContent = q.el;
+  $('#quizHe').textContent = q.he || '';
+  $('#quizType').textContent = q.type === 'yn' ? 'כן / לא' : 'שאלת הבנה';
+  $('#btnQuizPrev').disabled = state.quiz.i === 0;
+  $('#btnQuizNext').textContent = state.quiz.i === total - 1 ? 'סיום' : 'הבא';
+  $('#transcript').textContent = '';
+  $('#transcript').classList.remove('is-interim');
+  $('#typedAnswer').value = '';
+  const fb = $('#feedback');
+  fb.className = 'feedback';
+  fb.innerHTML = '';
+  $('#micLabel').textContent = micSupported()
+    ? 'לחצו על המיקרופון וענו ביוונית'
+    : 'הדפדפן לא תומך בזיהוי דיבור — הקלידו את התשובה';
+  renderDots();
+  updateScore();
+}
+
+function renderDots() {
+  const qs = (state.story && state.story.questions) || [];
+  $('#quizDots').innerHTML = qs.map((q, i) => {
+    const r = state.quiz.results[i];
+    const cls = r ? (r.ok ? 'ok' : 'bad') : '';
+    const now = i === state.quiz.i ? 'now' : '';
+    return `<button class="dot ${cls} ${now}" type="button" data-dot="${i}" aria-label="שאלה ${i + 1}"></button>`;
+  }).join('');
+}
+
+function renderQuizDone() {
+  const qs = (state.story && state.story.questions) || [];
+  const total = qs.length;
+  const ok = state.quiz.results.filter((r) => r && r.ok).length;
+  const pct = total ? Math.round((ok / total) * 100) : 0;
+  $('#quizBody').hidden = true;
+  const box = $('#quizDone');
+  box.hidden = false;
+  const msg = pct >= 80 ? 'מדהים! אתם מבינים את הסיפור מצוין.'
+    : pct >= 50 ? 'יפה מאוד! עוד קצת תרגול וזה מושלם.'
+      : 'כל הכבוד שהגעתם עד כאן — חזרה על הסיפור תעזור מאוד.';
+  box.innerHTML = `<div class="done-box">
+    <div class="big">${pct >= 80 ? '🏆' : pct >= 50 ? '🎉' : '💪'}</div>
+    <h3>סיימת את השאלות!</h3>
+    <p>ענית נכון על ${ok} מתוך ${total} שאלות (${pct}%).</p>
+    <p>${msg}</p>
+    <div class="row" style="justify-content:center;margin-top:16px">
+      <button class="btn" type="button" id="btnDoneReview">חזור לשאלות</button>
+      <button class="btn primary" type="button" id="btnDoneRetell">המשך לשלב 3 — ספרו את הסיפור</button>
+    </div>
+  </div>`;
+  $('#quizCounter').textContent = 'סיום';
+  $('#quizBar').style.width = '100%';
+  const review = $('#btnDoneReview');
+  if (review) review.addEventListener('click', () => {
+    state.quiz.done = false;
+    state.quiz.i = Math.max(0, total - 1);
+    renderQuiz();
+  });
+  const retellBtn = $('#btnDoneRetell');
+  if (retellBtn) retellBtn.addEventListener('click', () => goStep(3));
+  speak('Μπράβο!', { rate: 0.95 });
+}
+
+function quizGo(d) {
+  const total = (state.story && state.story.questions) ? state.story.questions.length : 0;
+  if (!total) return;
+  cancelAllSpeech();
+  const next = state.quiz.i + d;
+  if (next >= total) { state.quiz.done = true; renderQuiz(); return; }
+  state.quiz.done = false;
+  state.quiz.i = Math.max(0, next);
+  renderQuiz();
+  setTimeout(speakQuestion, 280);
+}
+
+function restartQuiz() {
+  cancelAllSpeech();
+  state.quiz = { i: 0, results: [], done: false };
+  renderQuiz();
+  setTimeout(speakQuestion, 250);
+}
+
+/* ---------- answer evaluation ---------- */
+function evaluateAnswer(q, said) {
+  const s = norm(said);
+  const hasWord = (w) => new RegExp('(^|\\s)' + w + '(\\s|$)').test(s);
+  const yes = hasWord('ναι') || hasWord('μαλιστα') || hasWord('σωστα') || hasWord('φυσικα') || hasWord('βεβαιως');
+  const no = hasWord('οχι') || hasWord('καθολου');
+  const expectYes = /^ναι/i.test(String(q.answer || '').trim());
+
+  if (q.type === 'yn') {
+    if (expectYes && yes && !no) return { ok: true, why: 'yn' };
+    if (!expectYes && no && !yes) return { ok: true, why: 'yn' };
+    if (expectYes && no) return { ok: false, why: 'yn-no' };
+    if (!expectYes && yes) return { ok: false, why: 'yn-yes' };
+  }
+
+  const acc = (q.accept || [])
+    .map(norm)
+    .filter((a) => a && a !== 'ναι' && a !== 'οχι');
+  const hits = acc.filter((a) => s.includes(a));
+  if (hits.length) return { ok: true, why: 'keyword', hits };
+  return { ok: false, why: 'unknown' };
+}
+
+function showFeedback(q, res) {
+  const fb = $('#feedback');
+  const praise = pick(['מעולה!', 'יופי!', 'כל הכבוד!', 'נהדר!', 'מצוין!', 'איזה כיף!']);
+  if (res.ok) {
+    fb.className = 'feedback ok show';
+    fb.innerHTML = `<div class="fb-title">✅ ${praise} הבנת את הסיפור.</div>
+      <div class="ans-line">התשובה המלאה: <span class="el" dir="ltr">${esc(q.answer)}</span></div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn sm" type="button" data-speak="${esc(q.answer)}">🔊 השמע את התשובה</button>
+      </div>`;
+    speak(q.answer, { rate: 0.9 });
+    return;
+  }
+  if (res.why === 'unknown') {
+    fb.className = 'feedback warn show';
+    fb.innerHTML = `<div class="fb-title">🤔 לא הצלחתי לזהות את התשובה.</div>
+      <div>נסו שוב, לאט יותר, או הקלידו את התשובה. תשובה אפשרית: <span class="el" dir="ltr">${esc(q.answer)}</span></div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn sm" type="button" data-speak="${esc(q.answer)}">🔊 השמע</button>
+      </div>`;
+    return;
+  }
+  const hint = q.type === 'yn'
+    ? (res.why === 'yn-yes' ? 'השאלה הזאת מצפה ל־«Όχι» (לא).' : 'השאלה הזאת מצפה ל־«Ναι» (כן).')
+    : 'כמעט! נסו לכלול את המילה המרכזית מהסיפור.';
+  fb.className = 'feedback warn show';
+  fb.innerHTML = `<div class="fb-title">כמעט! 💛</div>
+    <div>${hint} תשובה אפשרית: <span class="el" dir="ltr">${esc(q.answer)}</span></div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn sm" type="button" data-speak="${esc(q.answer)}">🔊 השמע את התשובה</button>
+    </div>`;
+}
+
+function handleAnswer(q, text) {
+  if (!q) return;
+  const said = String(text || '').trim();
+  if (!said) {
+    const fb = $('#feedback');
+    fb.className = 'feedback warn show';
+    fb.innerHTML = '<div class="fb-title">לא שמעתי כלום 🙉</div><div>נסו שוב — דברו לאט וברור, או הקלידו את התשובה.</div>';
+    return;
+  }
+  const res = evaluateAnswer(q, said);
+  state.quiz.results[state.quiz.i] = { ok: res.ok, said };
+  showFeedback(q, res);
+  renderDots();
+  updateScore();
+}
+
+/* =========================================================
+   speech recognition
+   ========================================================= */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recog = null;
+let listening = false;
+let micFinal = '';
+
+function micSupported() { return !!SR; }
+
+function stopMicUI() {
+  listening = false;
+  const btn = $('#btnMic');
+  if (btn) btn.classList.remove('is-listening');
+  const label = $('#micLabel');
+  if (label && micSupported()) label.textContent = 'לחצו על המיקרופון וענו ביוונית';
+  const tr = $('#transcript');
+  if (tr) tr.classList.remove('is-interim');
+}
+
+function toggleMic() {
+  if (!SR) {
+    toast('הדפדפן לא תומך בזיהוי דיבור. אפשר להקליד את התשובה.', 'error');
+    return;
+  }
+  if (listening) {
+    try { recog && recog.stop(); } catch (e) { /* noop */ }
+    return;
+  }
+  if (!currentQuestion()) return;
+
+  cancelAllSpeech();
+  try { if (synth) synth.cancel(); } catch (e) { /* noop */ }
+
+  recog = new SR();
+  recog.lang = 'el-GR';
+  recog.interimResults = true;
+  recog.continuous = false;
+  recog.maxAlternatives = 3;
+  micFinal = '';
+  listening = true;
+
+  const btn = $('#btnMic');
+  btn.classList.add('is-listening');
+  $('#micLabel').textContent = 'מקשיב… דברו יוונית';
+  $('#transcript').textContent = '';
+  $('#transcript').classList.add('is-interim');
+  $('#feedback').className = 'feedback';
+
+  recog.onresult = (ev) => {
+    let interim = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const r = ev.results[i];
+      const txt = r[0] ? r[0].transcript : '';
+      if (r.isFinal) micFinal += ' ' + txt;
+      else interim += ' ' + txt;
+    }
+    const shown = (micFinal + ' ' + interim).trim();
+    if (shown) $('#transcript').textContent = shown;
+    $('#transcript').classList.toggle('is-interim', !!interim);
+    if (micFinal.trim()) {
+      const said = micFinal.trim();
+      stopMicUI();
+      handleAnswer(currentQuestion(), said);
+    }
+  };
+
+  recog.onerror = (ev) => {
+    stopMicUI();
+    if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+      toast('אין הרשאת מיקרופון. אשרו גישה בדפדפן ונסו שוב.', 'error');
+    } else if (ev.error === 'no-speech') {
+      $('#micLabel').textContent = 'לא שמעתי. נסו שוב, קרוב יותר למיקרופון.';
+    } else if (ev.error === 'network') {
+      toast('זיהוי הדיבור דורש חיבור לאינטרנט.', 'error');
+    } else {
+      $('#micLabel').textContent = 'ההקלטה נעצרה. נסו שוב.';
+    }
+  };
+
+  recog.onend = () => { stopMicUI(); };
+
+  try { recog.start(); } catch (e) {
+    stopMicUI();
+    toast('לא הצלחתי להפעיל את המיקרופון.', 'error');
+  }
+}
+
+
+
+/* =========================================================
+   retelling (step 3)
+   ========================================================= */
+let retellRecog = null;
+let retellListening = false;
+
+function resetRetell() {
+  state.retell = { text: '', resultHtml: '' };
+  const ta = $('#retellText');
+  if (ta) ta.value = '';
+  const tr = $('#retellTranscript');
+  if (tr) { tr.textContent = ''; tr.classList.remove('is-interim'); }
+  const res = $('#retellResult');
+  if (res) res.innerHTML = '';
+  stopRetellMicUI();
+}
+
+function renderRetell() {
+  const ta = $('#retellText');
+  if (ta && ta.value !== state.retell.text) ta.value = state.retell.text;
+  const res = $('#retellResult');
+  if (res && res.innerHTML !== state.retell.resultHtml) res.innerHTML = state.retell.resultHtml;
+}
+
+function stopRetellMicUI() {
+  retellListening = false;
+  const btn = $('#btnRetellMic');
+  if (btn) btn.classList.remove('is-listening');
+  const lbl = $('#retellMicLabel');
+  if (lbl) {
+    lbl.textContent = micSupported()
+      ? 'לחצו על המיקרופון וספרו את הסיפור — אפשר כמה משפטים ברצף'
+      : 'הדפדפן לא תומך בזיהוי דיבור — הקלידו את הסיפור';
+  }
+  const tr = $('#retellTranscript');
+  if (tr) tr.classList.remove('is-interim');
+}
+
+function appendRetell(txt) {
+  const t = String(txt || '').trim();
+  if (!t) return;
+  state.retell.text = (state.retell.text ? state.retell.text + ' ' : '') + t;
+  const ta = $('#retellText');
+  if (ta) ta.value = state.retell.text;
+}
+
+function toggleRetellMic() {
+  if (!SR) {
+    toast('הדפדפן לא תומך בזיהוי דיבור. אפשר להקליד את הסיפור.', 'error');
+    return;
+  }
+  if (retellListening) {
+    try { retellRecog && retellRecog.stop(); } catch (e) { /* noop */ }
+    return;
+  }
+  cancelAllSpeech();
+  try { if (synth) synth.cancel(); } catch (e) { /* noop */ }
+
+  retellRecog = new SR();
+  retellRecog.lang = 'el-GR';
+  retellRecog.interimResults = true;
+  retellRecog.continuous = true;
+  retellRecog.maxAlternatives = 1;
+  retellListening = true;
+
+  const btn = $('#btnRetellMic');
+  if (btn) btn.classList.add('is-listening');
+  const lbl = $('#retellMicLabel');
+  if (lbl) lbl.textContent = 'מקשיב… ספרו את הסיפור, ואז עצרו';
+  const tr = $('#retellTranscript');
+  if (tr) { tr.textContent = ''; tr.classList.add('is-interim'); }
+
+  retellRecog.onresult = (ev) => {
+    let interim = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const r = ev.results[i];
+      const txt = r[0] ? r[0].transcript : '';
+      if (r.isFinal) appendRetell(txt);
+      else interim += ' ' + txt;
+    }
+    if (tr) {
+      tr.textContent = interim.trim();
+      tr.classList.toggle('is-interim', !!interim.trim());
+    }
+  };
+  retellRecog.onerror = (ev) => {
+    stopRetellMicUI();
+    if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+      toast('אין הרשאת מיקרופון. אשרו גישה בדפדפן ונסו שוב.', 'error');
+    } else if (ev.error === 'no-speech') {
+      const l = $('#retellMicLabel');
+      if (l) l.textContent = 'לא שמעתי. נסו שוב, קרוב יותר למיקרופון.';
+    } else if (ev.error === 'network') {
+      toast('זיהוי הדיבור דורש חיבור לאינטרנט.', 'error');
+    }
+  };
+  retellRecog.onend = () => { stopRetellMicUI(); };
+  try { retellRecog.start(); } catch (e) {
+    stopRetellMicUI();
+    toast('לא הצלחתי להפעיל את המיקרופון.', 'error');
+  }
+}
+
+function clearRetell() {
+  if (retellListening) { try { retellRecog && retellRecog.stop(); } catch (e) { /* noop */ } }
+  resetRetell();
+  toast('הסיפור נוקה.');
+}
+
+/* ---------- local evaluation (no API key) ---------- */
+function isVerbForm(word) {
+  const k = norm(word);
+  return /(ω|εις|ει|ουμε|ετε|ουν|ουνε|αω|αει|αμε|ατε|ανε|ησε|ησαν|ηκε|ηκαν|ομαι|εσαι|εται|ονται)$/.test(k);
+}
+
+function retellKeyPoints(story) {
+  const points = [];
+  const seen = new Set();
+  (story.sentences || []).forEach((sn) => {
+    const words = tokenize(sn.el)
+      .filter((t) => t.type === 'word')
+      .map((t) => t.text)
+      .filter((w) => {
+        const k = norm(w);
+        return k && !STOPWORDS.has(k) && !!lookupWord(w);
+      });
+    const fresh = [];
+    words.forEach((w) => {
+      const k = norm(w);
+      if (!seen.has(k)) { seen.add(k); fresh.push(w); }
+    });
+    fresh.sort((a, b) => b.length - a.length);
+    fresh.slice(0, 2).forEach((w) => {
+      const e = lookupWord(w);
+      points.push({ el: w, key: norm(w), he: e ? e.he : '', verb: isVerbForm(w) });
+    });
+  });
+  return points;
+}
+
+function retellHit(userTokens, key) {
+  return userTokens.some((u) => {
+    if (!u) return false;
+    if (u === key) return true;
+    if (u.length >= 5 && key.length >= 5 && u.slice(0, 5) === key.slice(0, 5)) return true;
+    if (key.length >= 5 && u.startsWith(key.slice(0, Math.max(4, key.length - 1)))) return true;
+    return false;
+  });
+}
+
+function evaluateRetellLocal(text) {
+  const story = state.story;
+  const pts = retellKeyPoints(story);
+  const userTokens = tokenize(text).filter((t) => t.type === 'word').map((t) => norm(t.text)).filter(Boolean);
+  const hits = pts.map((p) => ({ ...p, hit: retellHit(userTokens, p.key) }));
+  const total = pts.length || 1;
+  const ok = hits.filter((p) => p.hit).length;
+  const pct = Math.round((ok / total) * 100);
+  const verbs = hits.filter((p) => p.verb);
+  const vOk = verbs.filter((p) => p.hit).length;
+  const remembered = hits.filter((p) => p.hit);
+  const missed = hits.filter((p) => !p.hit);
+  const chip = (p, cls) => `<span class="k ${cls}" title="${esc(p.he || '')}">${esc(p.el)}</span>`;
+
+  const html = `
+    <div class="feedback ok show">
+      <div class="fb-title">✅ כיסוי העלילה: ${pct}%</div>
+      <div>זיהינו ${ok} מתוך ${total} נקודות מפתח, ו-${vOk} מתוך ${verbs.length} פעלים מרכזיים. זו השוואה מקומית — שום דבר לא נשלח החוצה.</div>
+    </div>
+    <div class="retell-stats">
+      <div class="stat"><b>${pct}%</b><span>כיסוי העלילה</span></div>
+      <div class="stat"><b>${ok}/${total}</b><span>נקודות מפתח</span></div>
+      <div class="stat"><b>${vOk}/${verbs.length}</b><span>פעלים מרכזיים</span></div>
+    </div>
+    <div class="fb-title">נקודות שזכרת</div>
+    <div class="keylist">${remembered.length ? remembered.map((p) => chip(p, 'ok')).join('') : '<span class="muted-sm">עוד לא זוהו מילות מפתח. נסו לספר שוב עם השמות והפעלים מהסיפור.</span>'}</div>
+    <div class="fb-title" style="margin-top:12px">נקודות שחסרו</div>
+    <div class="keylist">${missed.length ? missed.slice(0, 14).map((p) => chip(p, 'miss')).join('') : '<span class="muted-sm">זכרת הכול — כל הכבוד!</span>'}</div>
+    <div class="cmp">
+      <div class="fb-title">הסיפור המקורי</div>
+      <div class="el" dir="ltr">${story.sentences.map((sn) => esc(sn.el)).join(' ')}</div>
+      <div class="fb-title" style="margin-top:10px">הגרסה שלך</div>
+      <div class="el" dir="ltr">${esc(text)}</div>
+    </div>
+    <p class="hint">רוצים ביקורת מפורטת על דקדוק, זמנים ואוצר מילים? הוסיפו מפתח API בהגדרות ונסו שוב.</p>`;
+  state.retell.resultHtml = html;
+  const box = $('#retellResult');
+  if (box) box.innerHTML = html;
+}
+
+/* ---------- AI evaluation ---------- */
+function buildRetellPrompt(story, userText) {
+  const original = (story.sentences || []).map((s) => s.el).join(' ');
+  return `You are a warm, encouraging Greek teacher for Hebrew-speaking beginners (A1/A2).
+
+The original story the student read:
+"""
+${original}
+"""
+
+The student retold the story in Greek:
+"""
+${userText}
+"""
+
+Write feedback in HEBREW, short and friendly (max ~200 words), with these sections and no markdown symbols:
+1. מה טוב — 1-2 specific things they did well.
+2. דקדוק — for each clear error quote the incorrect form, give the correct form and a one-line explanation. If there are no clear errors, say so explicitly.
+3. זמנים — comment on present/past/future usage (the original is mostly present tense).
+4. אוצר מילים — 2-3 more natural Greek words or phrases from the story they could use.
+5. משפטים לשיפור — rewrite 2 of their sentences in natural Greek.
+
+Be gentle: do not invent mistakes. If the retelling is very short, encourage them to add details (who, where, what happened).`;
+}
+
+async function callAIText(prompt) {
+  const { provider, key, model } = state.settings;
+  if (!key) throw new Error('חסר מפתח API');
+  if (provider === 'gemini') {
+    const m = model || 'gemini-2.0-flash';
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(key)}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.6 }
+      })
+    });
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      throw new Error(`Gemini ${res.status}${errText ? ': ' + errText.slice(0, 200) : ''}`);
+    }
+    const data = await res.json();
+    const cand = data && data.candidates && data.candidates[0];
+    const parts = cand && cand.content ? cand.content.parts : null;
+    return Array.isArray(parts) ? parts.map((p) => p.text || '').join('').trim() : '';
+  }
+  const res = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+    body: JSON.stringify({
+      model: model || 'gpt-4o-mini',
+      temperature: 0.6,
+      messages: [
+        { role: 'system', content: 'You are a warm Greek teacher who gives short, practical feedback in Hebrew.' },
+        { role: 'user', content: prompt }
+      ]
+    })
+  });
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(`OpenAI ${res.status}${errText ? ': ' + errText.slice(0, 200) : ''}`);
+  }
+  const data = await res.json();
+  return (data && data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : '').trim();
+}
+
+async function evaluateRetellAI(text) {
+  const box = $('#retellResult');
+  const btn = $('#btnRetellEval');
+  if (btn) { btn.disabled = true; btn.textContent = 'בודק את הסיפור…'; }
+  if (box) box.innerHTML = '<div class="feedback warn show"><div class="fb-title">⏳ שולח את הסיפור לבדיקה…</div></div>';
+  try {
+    const out = await callAIText(buildRetellPrompt(state.story, text));
+    const html = `<div class="feedback ok show">
+        <div class="fb-title">🧑‍🏫 ביקורת על הסיפור שלך</div>
+        <div style="white-space:pre-wrap">${esc(out)}</div>
+      </div>
+      <div class="cmp">
+        <div class="fb-title">הסיפור המקורי</div>
+        <div class="el" dir="ltr">${state.story.sentences.map((sn) => esc(sn.el)).join(' ')}</div>
+        <div class="fb-title" style="margin-top:10px">הגרסה שלך</div>
+        <div class="el" dir="ltr">${esc(text)}</div>
+      </div>`;
+    state.retell.resultHtml = html;
+    if (box) box.innerHTML = html;
+  } catch (err) {
+    toast('הביקורת עם AI לא הצליחה — מציג השוואה מקומית.', 'error');
+    evaluateRetellLocal(text);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '🧪 הערך את הסיפור שלי'; }
+  }
+}
+
+async function evaluateRetell() {
+  const ta = $('#retellText');
+  const text = (ta && ta.value ? ta.value : '').trim();
+  if (!text) { toast('ספרו או הקלידו קודם את הסיפור שלכם.', 'error'); return; }
+  state.retell.text = text;
+  if (state.settings.key) { await evaluateRetellAI(text); return; }
+  evaluateRetellLocal(text);
+}
+
+/* =========================================================
+   AI story generation
+   ========================================================= */
+function buildPrompt(topic, level) {
+  const lvl = ['A0', 'A2'].includes(level) ? level : 'A1';
+  const grammar = lvl === 'A2'
+    ? 'Mix the present tense with the simple past (Αόριστος) and the future (Μέλλοντας with θα), and add clear time markers such as χθες, πέρσι, αύριο, μετά, όταν. Every verb form must be correct.'
+    : lvl === 'A0'
+      ? 'Use ONLY the present tense (είναι, έχει, θέλει, πηγαίνει) and the most basic everyday words. No past tense and no future tense.'
+      : 'Use the present tense (plus basic είναι/έχει). Avoid past and future tenses except in one or two fixed everyday expressions.';
+  const storySpec = lvl === 'A0'
+    ? `- 8 to 10 very short sentences, never fewer than 8. Maximum 6 words per sentence.
+- One character, one simple everyday situation, no dialogues.
+- Repeat the key words naturally so they are easy to learn.`
+    : `- 12 to 15 sentences, never fewer than 12. Keep each sentence short and clear (maximum 12 words).
+- A clear beginning, middle and end, one main character, and a small everyday problem or pleasant surprise.
+- Include at least TWO short, natural everyday dialogues (2-4 exchanges each), written with « » quotation marks and the Greek question mark ";".
+- Use natural linking words such as: και, αλλά, γιατί, επειδή, όταν, μετά, πριν, γι' αυτό, ενώ, τελικά, όμως.`;
+  const glossary = lvl === 'A0' ? '8-12' : '14-20';
+  const qCount = lvl === 'A0' ? 'EXACTLY 6' : 'EXACTLY 10';
+  const qMix = lvl === 'A0'
+    ? '4 yes/no questions and 2 who/what/where questions'
+    : '6 yes/no questions and 4 who/what/where questions';
+
+  return `You are an experienced Greek teacher who writes TPRS (Teaching Proficiency through Reading and Storytelling) stories for Hebrew-speaking learners.
+
+Write ONE story in simple Modern Greek about the topic: "${topic}", at CEFR level ${lvl}.
+
+Story requirements:
+${storySpec}
+- ${grammar}
+- Vocabulary must fit ${lvl}; at A2 you may add a few new words, but keep everything understandable from context.
+
+Then:
+- Build a glossary of ${glossary} important content words from the story.
+- Write ${qCount} comprehension questions in TPRS circling style: ${qMix}. Every question must be answerable from the story.
+
+Return ONLY valid JSON (no markdown, no commentary) with exactly this shape:
+{
+  "titleEl": "short Greek title",
+  "titleHe": "Hebrew title",
+  "level": "${lvl}",
+  "sentences": [{"el": "Greek sentence", "he": "Hebrew translation"}],
+  "words": [{"el": "Greek word as it appears", "he": "Hebrew meaning", "tr": "phonetic transliteration written in HEBREW letters"}],
+  "questions": [{"el": "Greek question", "he": "Hebrew translation", "answer": "short Greek model answer", "accept": ["2-4 lowercase Greek keywords without accents that a correct answer would contain"], "type": "yn" or "wh"}]
+}
+
+Rules for the fields: "accept" keywords must be lowercase Greek without accents. "tr" must use Hebrew letters only (for example קָפֶס). Question types: "yn" for yes/no questions, "wh" for who/what/where/when questions.`;
+}
+
+function buildEnrichPrompt(text, title) {
+  return `You are an experienced Greek teacher preparing TPRS material for absolute beginners (CEFR A1) whose native language is Hebrew.
+
+Here is a Greek story that a student pasted:
+"""${text}"""
+${title ? `The student's title for it: "${title}".` : ''}
+
+Do NOT rewrite or reorder the Greek story. Keep every Greek sentence exactly as the student wrote it (same order, same wording). You may merge or split lines only if the original line breaks are clearly wrong.
+
+Produce:
+1. "sentences": each original Greek sentence with a Hebrew translation.
+2. "words": a glossary of 10-16 important content words from the story with Hebrew meaning and phonetic transliteration in HEBREW letters.
+3. "questions": 6-8 comprehension questions (TPRS circling): a mix of yes/no and who/what/where, all answerable from the story.
+
+Return ONLY valid JSON (no markdown, no commentary) with exactly this shape:
+{
+  "titleEl": "the Greek title (use the student's title if it is in Greek, otherwise invent a short Greek title)",
+  "titleHe": "Hebrew title",
+  "sentences": [{"el": "Greek sentence", "he": "Hebrew translation"}],
+  "words": [{"el": "Greek word as it appears", "he": "Hebrew meaning", "tr": "phonetic transliteration in HEBREW letters"}],
+  "questions": [{"el": "Greek question", "he": "Hebrew translation", "answer": "short Greek model answer", "accept": ["2-4 lowercase Greek keywords without accents"], "type": "yn" or "wh"}]
+}`;
+}
+
+function extractJson(text) {
+  let t = String(text || '').trim();
+  t = t.replace(/^```(?:json)?/i, '').replace(/```\s*$/i, '').trim();
+  const a = t.indexOf('{');
+  const b = t.lastIndexOf('}');
+  if (a < 0 || b <= a) throw new Error('המודל לא החזיר JSON תקין');
+  return JSON.parse(t.slice(a, b + 1));
+}
+
+async function callOpenAI(prompt, key, model, level) {
+  const res = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+    body: JSON.stringify({
+      model: model || 'gpt-4o-mini',
+      temperature: 0.8,
+      response_format: { type: 'json_object' },
+      messages: [
+        { role: 'system', content: 'You write Greek TPRS stories for Hebrew-speaking beginners. You always reply with strict JSON only.' },
+        { role: 'user', content: prompt }
+      ]
+    })
+  });
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(`OpenAI ${res.status}${errText ? ': ' + errText.slice(0, 200) : ''}`);
+  }
+  const data = await res.json();
+  const content = data && data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : '';
+  return normalizeStory(extractJson(content), null, level);
+}
+
+async function callGemini(prompt, key, model, level) {
+  const m = model || 'gemini-2.0-flash';
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(key)}`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig: { temperature: 0.8, responseMimeType: 'application/json' }
+    })
+  });
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(`Gemini ${res.status}${errText ? ': ' + errText.slice(0, 200) : ''}`);
+  }
+  const data = await res.json();
+  const cand = data && data.candidates && data.candidates[0];
+  const parts = cand && cand.content ? cand.content.parts : null;
+  const content = Array.isArray(parts) ? parts.map((p) => p.text || '').join('') : '';
+  return normalizeStory(extractJson(content), null, level);
+}
+
+function callAI(prompt, level) {
+  const { provider, key, model } = state.settings;
+  if (!key) throw new Error('חסר מפתח API');
+  return provider === 'gemini' ? callGemini(prompt, key, model, level) : callOpenAI(prompt, key, model, level);
+}
+
+function normalizeStory(raw, fallbackTitle, level) {
+  if (!raw || typeof raw !== 'object') throw new Error('התשובה מהמודל אינה תקינה');
+
+  const sentences = (Array.isArray(raw.sentences) ? raw.sentences : [])
+    .map((s) => (typeof s === 'string'
+      ? { el: s.trim(), he: '' }
+      : { el: String(s && s.el ? s.el : '').trim(), he: String(s && s.he ? s.he : '').trim() }))
+    .filter((s) => s.el);
+  if (!sentences.length) throw new Error('המודל לא החזיר משפטים');
+
+  const words = (Array.isArray(raw.words) ? raw.words : [])
+    .map((w) => (typeof w === 'string'
+      ? { el: w.trim(), he: '', tr: '' }
+      : { el: String(w && w.el ? w.el : '').trim(), he: String(w && w.he ? w.he : '').trim(), tr: String(w && w.tr ? w.tr : '').trim() }))
+    .filter((w) => w.el && w.he);
+
+  let questions = (Array.isArray(raw.questions) ? raw.questions : [])
+    .map((q) => ({
+      el: String(q && q.el ? q.el : '').trim(),
+      he: String(q && q.he ? q.he : '').trim(),
+      answer: String(q && q.answer ? q.answer : '').trim(),
+      accept: (Array.isArray(q && q.accept) ? q.accept : (q && q.accept ? [q.accept] : []))
+        .map((x) => norm(String(x))).filter(Boolean),
+      type: (q && q.type === 'yn') ? 'yn' : ((q && q.type === 'wh') ? 'wh' : (/^ναι/i.test(String(q && q.answer ? q.answer : '')) ? 'yn' : 'wh'))
+    }))
+    .filter((q) => q.el);
+
+  questions = questions.map((q) => {
+    if (!q.accept.length && q.answer) {
+      q.accept = q.answer.split(/\s+/).map(norm)
+        .filter((w) => w && w.length > 2 && !STOPWORDS.has(w) && w !== 'ναι' && w !== 'οχι')
+        .slice(0, 3);
+    }
+    if (!q.answer) q.answer = q.type === 'yn' ? 'Ναι.' : '—';
+    return q;
+  });
+
+  const story = {
+    id: 'ai-' + Date.now(),
+    topic: fallbackTitle || 'AI',
+    level: level || (['A0', 'A2'].includes(raw.level) ? raw.level : 'A1'),
+    titleEl: String(raw.titleEl || 'Μια ιστορία').trim(),
+    titleHe: String(raw.titleHe || fallbackTitle || 'סיפור חדש').trim(),
+    sentences,
+    words,
+    questions,
+    custom: true
+  };
+  if (!story.questions.length) story.questions = buildFallbackQuestions(story);
+  return story;
+}
+
+function generateStory(topic, level) {
+  return callAI(buildPrompt(topic, level), level);
+}
+
+function enrichStory(text, title) {
+  return callAI(buildEnrichPrompt(text, title));
+}
+
+/* =========================================================
+   fallback questions for pasted stories
+   ========================================================= */
+function buildFallbackQuestions(story) {
+  const sents = story.sentences || [];
+  const pool = [];
+  sents.forEach((sn) => tokenize(sn.el).forEach((t) => {
+    if (t.type !== 'word') return;
+    const k = norm(t.text);
+    if (!k || STOPWORDS.has(k)) return;
+    if (pool.indexOf(t.text) === -1) pool.push(t.text);
+  }));
+
+  const qs = [];
+  sents.slice(0, 6).forEach((sn, idx) => {
+    qs.push({
+      el: `Ισχύει ότι: ${sn.el}`,
+      he: 'האם זה נכון לפי הסיפור?',
+      answer: 'Ναι, ισχύει.',
+      accept: ['ναι'],
+      type: 'yn'
+    });
+    if (idx % 2 === 1 && pool.length > 1) {
+      const content = tokenize(sn.el).filter((t) => t.type === 'word' && !STOPWORDS.has(norm(t.text)));
+      if (content.length) {
+        const target = content[content.length - 1].text;
+        const other = pool.find((p) => norm(p) !== norm(target));
+        if (other) {
+          qs.push({
+            el: `Ισχύει ότι: ${sn.el.split(target).join(other)}`,
+            he: 'האם זה נכון לפי הסיפור?',
+            answer: 'Όχι, δεν ισχύει.',
+            accept: ['οχι'],
+            type: 'yn'
+          });
+        }
+      }
+    }
+  });
+  return qs.slice(0, 10);
+}
+
+/* =========================================================
+   loading stories
+   ========================================================= */
+function loadStory(story, opts = {}) {
+  if (!story) return;
+  cancelAllSpeech();
+  state.story = story;
+  state.gloss = storyGloss(story);
+  state.allWords = collectWords(story);
+  state.quiz = { i: 0, results: [], done: false };
+  if (story.custom && !state.custom.some((s) => s.id === story.id)) {
+    state.custom.unshift(story);
+    if (state.custom.length > 60) state.custom = state.custom.slice(0, 60);
+    updateLibraryCount();
+  }
+  renderStory();
+  renderQuiz();
+  resetRetell();
+  if (!opts.silent) saveStore();
+}
+
+async function newStory() {
+  const btn = $('#btnNewStory');
+  const genLevel = ['A0', 'A1', 'A2'].includes(state.level) ? state.level : 'A1';
+  if (state.settings.key) {
+    const old = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = 'יוצר סיפור…';
+    try {
+      const story = await generateStory(topicLabel({ topic: state.topic }), genLevel);
+      loadStory(story);
+      toast('סיפור חדש מוכן! 🎉');
+      goStep(1);
+    } catch (err) {
+      toast('לא הצלחתי ליצור סיפור: ' + (err && err.message ? err.message : 'שגיאה לא ידועה'), 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = old;
+    }
+    return;
+  }
+  const pool = STORIES.filter((s) => s.topic === state.topic && levelMatches(s));
+  const list = pool.length ? pool : STORIES.filter(levelMatches);
+  if (!list.length) {
+    toast('אין סיפור מובנה ברמת ' + (state.level === 'all' ? 'A1' : state.level) + '. הוסיפו מפתח API כדי ליצור סיפור חדש ברמה הזו.', 'error');
+    openSettings();
+    return;
+  }
+  let others = list.filter((s) => !state.story || s.id !== state.story.id);
+  if (!others.length) others = list;
+  loadStory(pick(others));
+  toast('נבחר סיפור מהמאגר. הוסיפו מפתח API כדי ליצור סיפורים ללא הגבלה.');
+  goStep(1);
+}
+
+function randomStory() {
+  const list = filteredStories();
+  if (!list.length) {
+    toast('אין סיפורים ברמה הזו עדיין. צרו סיפור חדש עם AI.', 'error');
+    return;
+  }
+  const others = list.filter((s) => !state.story || s.id !== state.story.id);
+  loadStory(pick(others.length ? others : list));
+  toast('נטען סיפור אקראי 🎲');
+  goStep(1);
+}
+
+function loadPasted() {
+  const text = $('#pasteText').value.trim();
+  const title = $('#pasteTitle').value.trim();
+  if (!text) { toast('הדביקו קודם טקסט ביוונית.', 'error'); return; }
+  const sents = splitSentences(text);
+  if (sents.length < 2) { toast('לא זיהיתי משפטים ביוונית. נסו שוב עם 5–8 משפטים.', 'error'); return; }
+  const story = {
+    id: 'paste-' + Date.now(),
+    topic: 'custom',
+    level: 'A1',
+    titleEl: title || 'Η ιστορία μου',
+    titleHe: title || 'הסיפור שלי',
+    sentences: sents.slice(0, 12).map((el) => ({ el, he: '' })),
+    words: [],
+    questions: [],
+    custom: true
+  };
+  story.questions = buildFallbackQuestions(story);
+  loadStory(story);
+  toast('הסיפור נטען. לחיצה על מילה תפתח פירוש מהמילוןון.');
+  goStep(1);
+}
+
+async function enrichPasted() {
+  const text = $('#pasteText').value.trim();
+  if (!text) { toast('הדביקו קודם טקסט ביוונית.', 'error'); return; }
+  if (!state.settings.key) {
+    toast('כדי להשתמש ב־AI צריך מפתח API בהגדרות.', 'error');
+    openSettings();
+    return;
+  }
+  const btn = $('#btnAiEnrich');
+  const old = btn.innerHTML;
+  btn.disabled = true;
+  btn.textContent = 'מעשיר את הסיפור…';
+  try {
+    const story = await enrichStory(text, $('#pasteTitle').value.trim());
+    loadStory(story);
+    toast('הסיפור הועשר בתרגום, במילוןון ובשאלות ✨');
+    goStep(1);
+  } catch (err) {
+    toast('שגיאה: ' + (err && err.message ? err.message : 'לא ידועה'), 'error');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = old;
+  }
+}
+
+/* =========================================================
+   library
+   ========================================================= */
+function renderLibrary() {
+  const list = filteredStories();
+  if (!list.length) {
+    $('#libraryList').innerHTML = `<p class="muted-sm" style="text-align:center;padding:14px 0">אין עדיין סיפורים ברמת ${esc(state.level === 'all' ? 'A1' : state.level)}. סגרו את החלון ולחצו "צור סיפור חדש" — עם מפתח API ניצור סיפור חדש ברמה הזו.</p>`;
+    return;
+  }
+  $('#libraryList').innerHTML = list.map((s) => {
+    const isCustom = !STORIES.some((b) => b.id === s.id);
+    return `<div class="lib-item">
+      <div>
+        <div class="t el" dir="ltr">${esc(s.titleEl)}</div>
+        <div class="s">${esc(s.titleHe || '')} · ${esc(s.level || 'A1')} · ${s.sentences.length} משפטים · ${esc(topicLabel(s))}${isCustom ? ' · אישי' : ''}</div>
+      </div>
+      <div class="acts">
+        <button class="btn sm primary" type="button" data-load="${esc(s.id)}">טען</button>
+        ${isCustom ? `<button class="btn sm" type="button" data-del="${esc(s.id)}" aria-label="מחיקת הסיפור">🗑</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* =========================================================
+   settings
+   ========================================================= */
+function openSettings() {
+  $('#setProvider').value = state.settings.provider || 'openai';
+  $('#setKey').value = state.settings.key || '';
+  $('#setModel').value = state.settings.model || '';
+  $('#setTtsVoice').value = state.settings.ttsVoice || 'nova';
+  refreshVoices();
+  openOverlay('settingsModal');
+}
+
+function saveSettings() {
+  state.settings.provider = $('#setProvider').value;
+  state.settings.key = $('#setKey').value.trim();
+  state.settings.model = $('#setModel').value.trim();
+  state.settings.ttsVoice = $('#setTtsVoice').value || 'nova';
+  ttsFailUntil = 0;
+  saveStore();
+  refreshVoices();
+  updateTtsMode();
+  toast('ההגדרות נשמרו.');
+  closeOverlay('settingsModal');
+}
+
+function clearKey() {
+  state.settings.key = '';
+  $('#setKey').value = '';
+  saveStore();
+  updateTtsMode();
+  toast('המפתח נמחק מהדפדפן.');
+}
+
+/* =========================================================
+   toast
+   ========================================================= */
+let toastTimer = null;
+function toast(msg, type) {
+  const t = $('#toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.className = 'toast show' + (type === 'error' ? ' error' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    t.className = 'toast' + (type === 'error' ? ' error' : '');
+  }, type === 'error' ? 9000 : 4600);
+}
+
+/* =========================================================
+   misc actions
+   ========================================================= */
+function applyRateUI() {
+  $$('.seg-btn').forEach((b) => {
+    b.classList.toggle('is-active', Number(b.dataset.rate) === Number(state.rate));
+  });
+}
+
+function revealAnswer() {
+  const q = currentQuestion();
+  if (!q) return;
+  cancelAllSpeech();
+  const fb = $('#feedback');
+  fb.className = 'feedback ok show';
+  fb.innerHTML = `<div class="fb-title">התשובה האפשרית:</div>
+    <div class="ans-line el" dir="ltr">${esc(q.answer)}</div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn sm" type="button" data-speak="${esc(q.answer)}">🔊 השמע</button>
+    </div>`;
+  speak(q.answer, { rate: 0.9 });
+}
+
+function checkTyped() {
+  const v = $('#typedAnswer').value.trim();
+  if (!v) { toast('הקלידו תשובה ביוונית, או השתמשו במיקרופון.', 'error'); return; }
+  $('#transcript').textContent = v;
+  handleAnswer(currentQuestion(), v);
+}
+
+
+
+/* =========================================================
+   library + events
+   ========================================================= */
+function openLibrary() {
+  renderLibrary();
+  openOverlay('libraryModal');
+}
+
+function onGlobalClick(e) {
+  const speakEl = e.target.closest('[data-speak]');
+  if (speakEl) {
+    e.preventDefault();
+    cancelAllSpeech();
+    speak(speakEl.getAttribute('data-speak'), { rate: 0.9 });
+    return;
+  }
+
+  const w = e.target.closest('.w');
+  if (w) {
+    const si = w.dataset.s !== undefined ? Number(w.dataset.s) : -1;
+    const sentence = (si >= 0 && state.story && state.story.sentences[si]) ? state.story.sentences[si].el : '';
+    openWord(w.dataset.w || w.textContent, sentence);
+    return;
+  }
+
+  const idx = e.target.closest('.sentence .idx');
+  if (idx) {
+    speakSentence(Number(idx.closest('.sentence').dataset.i));
+    return;
+  }
+
+  const topic = e.target.closest('[data-topic]');
+  if (topic) {
+    state.topic = topic.dataset.topic;
+    renderTopics();
+    return;
+  }
+
+  const levelBtn = e.target.closest('[data-level]');
+  if (levelBtn) {
+    state.level = levelBtn.dataset.level;
+    renderLevelFilter();
+    updateLibraryCount();
+    if ($('#libraryModal').classList.contains('open')) renderLibrary();
+    saveStore();
+    return;
+  }
+
+  const go = e.target.closest('[data-goto]');
+  if (go) { goStep(go.dataset.goto); return; }
+
+  const step = e.target.closest('.step[data-step]');
+  if (step) { goStep(step.dataset.step); return; }
+
+  const dot = e.target.closest('[data-dot]');
+  if (dot) {
+    state.quiz.done = false;
+    state.quiz.i = Number(dot.dataset.dot);
+    renderQuiz();
+    return;
+  }
+
+  const load = e.target.closest('[data-load]');
+  if (load) {
+    const story = allStories().find((s) => s.id === load.dataset.load);
+    if (story) {
+      loadStory(story);
+      closeOverlay('libraryModal');
+      goStep(1);
+    }
+    return;
+  }
+
+  const del = e.target.closest('[data-del]');
+  if (del) {
+    state.custom = state.custom.filter((s) => s.id !== del.dataset.del);
+    saveStore();
+    renderLibrary();
+    updateLibraryCount();
+    toast('הסיפור נמחק מהמאגר.');
+  }
+}
+
+function bindEvents() {
+  $('#btnRead').addEventListener('click', () => {
+    if (speaking) cancelAllSpeech();
+    else readStory();
+  });
+  $('#btnStop').addEventListener('click', () => cancelAllSpeech());
+
+  $$('.seg-btn').forEach((b) => b.addEventListener('click', () => {
+    state.rate = Number(b.dataset.rate) || 1;
+    applyRateUI();
+    saveStore();
+    if (speaking) readStory(state.rate);
+  }));
+
+  $('#toggleHe').addEventListener('change', (e) => {
+    state.showHe = e.target.checked;
+    $('#sentences').classList.toggle('hide-he', !state.showHe);
+    saveStore();
+  });
+
+  $('#btnNewStory').addEventListener('click', newStory);
+  $('#btnRandom').addEventListener('click', randomStory);
+  $('#btnLibrary').addEventListener('click', openLibrary);
+  $('#btnLibraryTop').addEventListener('click', openLibrary);
+  $('#btnSettings').addEventListener('click', openSettings);
+
+  $('#btnRetellMic').addEventListener('click', toggleRetellMic);
+  $('#btnRetellEval').addEventListener('click', evaluateRetell);
+  $('#btnRetellClear').addEventListener('click', clearRetell);
+  $('#retellText').addEventListener('input', (e) => { state.retell.text = e.target.value; });
+
+  $('#btnQuizRead').addEventListener('click', speakQuestion);
+  $('#btnQuizReveal').addEventListener('click', revealAnswer);
+  $('#btnMic').addEventListener('click', toggleMic);
+  $('#btnCheckTyped').addEventListener('click', checkTyped);
+  $('#typedAnswer').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); checkTyped(); }
+  });
+  $('#btnQuizPrev').addEventListener('click', () => quizGo(-1));
+  $('#btnQuizNext').addEventListener('click', () => quizGo(1));
+  $('#btnRestartQuiz').addEventListener('click', restartQuiz);
+
+  $('#wClose').addEventListener('click', () => closeOverlay('wordSheet'));
+  $('#btnWSpeak').addEventListener('click', () => speak(state.wordCtx.word, { rate: 0.85 }));
+  $('#btnWSpeakSentence').addEventListener('click', () => speak(state.wordCtx.sentence, { rate: 0.85 }));
+
+  $('#settingsClose').addEventListener('click', () => closeOverlay('settingsModal'));
+  $('#saveSettings').addEventListener('click', saveSettings);
+  $('#clearKey').addEventListener('click', clearKey);
+  $('#btnRefreshVoices').addEventListener('click', refreshVoices);
+
+  $('#libraryClose').addEventListener('click', () => closeOverlay('libraryModal'));
+
+  $('#btnLoadPaste').addEventListener('click', loadPasted);
+  $('#btnAiEnrich').addEventListener('click', enrichPasted);
+
+  $$('.overlay').forEach((ov) => ov.addEventListener('click', (e) => {
+    if (e.target === ov) closeOverlay(ov.id);
+  }));
+
+  // עקיפת חסימת autoplay של Chrome: "מחממים" את אלמנט האודיו בתוך אירוע המשתמש עצמו
+  document.addEventListener('pointerdown', unlockAudio, true);
+  document.addEventListener('keydown', unlockAudio, true);
+  document.addEventListener('touchstart', unlockAudio, { capture: true, passive: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const open = $$('.overlay.open');
+      if (open.length) closeOverlay(open[open.length - 1].id);
+    }
+  });
+
+  document.addEventListener('click', onGlobalClick);
+}
+
+/* =========================================================
+   boot
+   ========================================================= */
+function init() {
+  loadStore();
+  renderTopics();
+  renderLevelFilter();
+  updateLibraryCount();
+  bindEvents();
+  applyRateUI();
+
+  $('#toggleHe').checked = state.showHe;
+  const start = allStories().find((s) => s.id === state.storyId) || STORIES[0];
+  loadStory(start, { silent: true });
+  goStep(1);
+
+  if (!micSupported()) {
+    const mic = $('#btnMic');
+    mic.disabled = true;
+    mic.style.opacity = '.5';
+    $('#micLabel').textContent = 'הדפדפן לא תומך בזיהוי דיבור — הקלידו את התשובה';
+    const rmic = $('#btnRetellMic');
+    if (rmic) { rmic.disabled = true; rmic.style.opacity = '.5'; }
+    const rlbl = $('#retellMicLabel');
+    if (rlbl) rlbl.textContent = 'הדפדפן לא תומך בזיהוי דיבור — הקלידו את הסיפור';
+  }
+  if (synth) {
+    try { synth.onvoiceschanged = refreshVoices; } catch (e) { /* noop */ }
+    try { synth.addEventListener('voiceschanged', refreshVoices); } catch (e) { /* noop */ }
+    try { synth.getVoices(); } catch (e) { /* noop */ }
+    refreshVoices();
+    setTimeout(refreshVoices, 700);
+    setTimeout(refreshVoices, 2000);
+  } else {
+    refreshVoices();
+  }
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</body>
+</html>
+
