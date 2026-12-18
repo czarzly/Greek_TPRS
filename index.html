@@ -253,6 +253,9 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
 .toast.error{background:#8f3a2c}
 .foot{padding:10px 0 42px;text-align:center;color:var(--muted);font-size:.78rem;line-height:1.8}
 
+/* ---------- step nav ---------- */
+.nav-next{margin:0 0 18px}
+
 /* ---------- retelling ---------- */
 .retell-result{margin-top:16px}
 .retell-stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
@@ -362,6 +365,7 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
           <button class="seg-btn is-active" type="button" data-rate="1">1x</button>
           <button class="seg-btn" type="button" data-rate="0.75">0.75x</button>
           <button class="seg-btn" type="button" data-rate="0.6">0.6x</button>
+          <button class="seg-btn" type="button" data-rate="0.5">0.5x</button>
         </div>
         <label class="switch"><input type="checkbox" id="toggleHe" checked><span>תרגום לעברית</span></label>
       </div>
@@ -369,6 +373,10 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
       <ol class="sentences" id="sentences"></ol>
       <p class="hint">טיפ: לחיצה על מספר המשפט מקריאה רק אותו משפט. לחיצה על מילה פותחת פירוש, תעתיק והשמעה.</p>
       <p class="hint" id="voiceHint"></p>
+    </div>
+
+    <div class="row nav-row nav-next">
+      <button class="btn primary" type="button" data-goto="2">המשך לשלב 2 — שאלות ותשובות</button>
     </div>
 
     <div class="grid-2">
@@ -405,10 +413,6 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
         <p class="hint">אפשר להדביק 5–8 משפטים פשוטים. מילים מוכרות יקבלו פירוש מהמאגר המקומי; עם מפתח API אפשר להעשיר את הכול אוטומטית.</p>
       </div>
     </details>
-
-    <div class="row nav-row">
-      <button class="btn primary" type="button" data-goto="2">המשך לשלב 2 — שאלות ותשובות</button>
-    </div>
   </section>
 
   <!-- ================= STEP 2: questions + answers ================= -->
@@ -2458,7 +2462,9 @@ function renderTopics() {
 
 function renderLevelFilter() {
   $$('[data-level]').forEach((b) => {
-    b.classList.toggle('is-active', b.dataset.level === state.level);
+    const on = b.dataset.level === state.level;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
   const hint = $('#genLevelHint');
   if (hint) {
@@ -3605,8 +3611,14 @@ function onGlobalClick(e) {
     state.level = levelBtn.dataset.level;
     renderLevelFilter();
     updateLibraryCount();
-    if ($('#libraryModal').classList.contains('open')) renderLibrary();
     saveStore();
+    if ($('#libraryModal').classList.contains('open')) {
+      renderLibrary();
+    } else {
+      openLibrary();
+      const n = filteredStories().length;
+      if (n) toast(state.level === 'all' ? `מציג את כל ${n} הסיפורים` : `מציג ${n} סיפורים ברמת ${state.level}`);
+    }
     return;
   }
 
