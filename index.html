@@ -253,6 +253,14 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
 .toast.error{background:#8f3a2c}
 .foot{padding:10px 0 42px;text-align:center;color:var(--muted);font-size:.78rem;line-height:1.8}
 
+/* ---------- language switch ---------- */
+.lang-switch{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;background:#fff;padding:2px}
+.lang-btn{border:none;background:transparent;border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:800;color:var(--muted);cursor:pointer;font-family:inherit}
+.lang-btn.is-active{background:var(--brand);color:#fff}
+html[lang="en"] .transcript:empty::before{content:"What you say will appear here…";direction:ltr;text-align:left}
+html[lang="en"] .transcript{text-align:left}
+html[lang="en"] .word-tr,html[lang="en"] .word-he{direction:ltr;text-align:left}
+
 /* ---------- step nav ---------- */
 .nav-next{margin:0 0 18px}
 
@@ -274,6 +282,9 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
 @media (max-width:760px){
   .grid-2{grid-template-columns:1fr}
   .hero-emoji{display:none}
+  .brand-text p{display:none}
+  .topbar-actions{flex-wrap:wrap;justify-content:flex-end}
+  .lang-btn{padding:4px 9px;font-size:.74rem}
 }
 @media (max-width:600px){
   .brand-text p{display:none}
@@ -298,20 +309,24 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">דלג לתוכן</a>
+<a class="skip" href="#main" data-i18n="skip">דלג לתוכן</a>
 
 <header class="topbar">
   <div class="wrap topbar-in">
     <div class="brand">
       <div class="logo" aria-hidden="true">ΕΛ</div>
       <div class="brand-text">
-        <h1>יוונית בקלות</h1>
-        <p>לימוד יוונית בשיטת TPRS — סיפור, הבנה, דיבור</p>
+        <h1 data-i18n="appTitle">יוונית בקלות</h1>
+        <p data-i18n="appSubtitle">לימוד יוונית בשיטת TPRS — סיפור, הבנה, דיבור</p>
       </div>
     </div>
     <div class="topbar-actions">
-      <button class="btn ghost sm" id="btnLibraryTop" type="button">📚 מאגר</button>
-      <button class="btn ghost sm" id="btnSettings" type="button">⚙️ הגדרות</button>
+      <div class="lang-switch" role="group" aria-label="Language / שפה">
+        <button class="lang-btn is-active" type="button" data-lang="he">עברית</button>
+        <button class="lang-btn" type="button" data-lang="en">English</button>
+      </div>
+      <button class="btn ghost sm" id="btnLibraryTop" type="button" data-i18n-html="libraryBtn">📚 מאגר</button>
+      <button class="btn ghost sm" id="btnSettings" type="button" data-i18n-html="settingsBtn">⚙️ הגדרות</button>
     </div>
   </div>
 </header>
@@ -319,9 +334,9 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
 <nav class="stepper-wrap" aria-label="שלבי השיעור">
   <div class="wrap">
     <ol class="stepper" id="stepper">
-      <li><button class="step is-active" type="button" data-step="1"><span class="num">1</span><span class="lbl">סיפור והקראה</span></button></li>
-      <li><button class="step" type="button" data-step="2"><span class="num">2</span><span class="lbl">שאלות ותשובות</span></button></li>
-      <li><button class="step" type="button" data-step="3"><span class="num">3</span><span class="lbl">ספרו את הסיפור</span></button></li>
+      <li><button class="step is-active" type="button" data-step="1"><span class="num">1</span><span class="lbl" data-i18n="step1">סיפור והקראה</span></button></li>
+      <li><button class="step" type="button" data-step="2"><span class="num">2</span><span class="lbl" data-i18n="step2">שאלות ותשובות</span></button></li>
+      <li><button class="step" type="button" data-step="3"><span class="num">3</span><span class="lbl" data-i18n="step3">ספרו את הסיפור</span></button></li>
     </ol>
   </div>
 </nav>
@@ -332,9 +347,9 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
   <section class="panel" id="panel-1" aria-labelledby="h-step1">
     <div class="hero card">
       <div>
-        <span class="eyebrow">שלב 1 מתוך 3</span>
-        <h2 id="h-step1">קוראים סיפור ביוונית — ומבינים הכול</h2>
-        <p>בשיטת TPRS מתחילים מסיפור קצר ופשוט. הקשיבו להקראה, עקבו אחרי המשפט המסומן, ולחצו על כל מילה כדי לגלות את המשמעות שלה.</p>
+        <span class="eyebrow" data-i18n="step1Of3">שלב 1 מתוך 3</span>
+        <h2 id="h-step1" data-i18n="s1Title">קוראים סיפור ביוונית — ומבינים הכול</h2>
+        <p data-i18n="s1Desc">בשיטת TPRS מתחילים מסיפור קצר ופשוט. הקשיבו להקראה, עקבו אחרי המשפט המסומן, ולחצו על כל מילה כדי לגלות את המשמעות שלה.</p>
       </div>
       <div class="hero-emoji" aria-hidden="true">📖</div>
     </div>
@@ -351,66 +366,66 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
 
       <div class="level-filter" role="group" aria-label="סינון לפי רמת קושי">
         <span class="seg-label">רמת קושי</span>
-        <button class="chip is-active" type="button" data-level="all">הכל</button>
-        <button class="chip" type="button" data-level="A0">A0 · צעד ראשון</button>
-        <button class="chip" type="button" data-level="A1">A1 · מתחילים</button>
-        <button class="chip" type="button" data-level="A2">A2 · מתקדמים</button>
+        <button class="chip is-active" type="button" data-level="all" data-i18n="levelAll">הכל</button>
+        <button class="chip" type="button" data-level="A0" data-i18n="levelA0">A0 · צעד ראשון</button>
+        <button class="chip" type="button" data-level="A1" data-i18n="levelA1">A1 · מתחילים</button>
+        <button class="chip" type="button" data-level="A2" data-i18n="levelA2">A2 · מתקדמים</button>
       </div>
 
       <div class="toolbar">
-        <button class="btn primary" id="btnRead" type="button"><span class="ico">▶</span> הקרא סיפור</button>
-        <button class="btn" id="btnStop" type="button" disabled><span class="ico">■</span> עצור</button>
+        <button class="btn primary" id="btnRead" type="button" data-i18n-html="readBtn"><span class="ico">▶</span> הקרא סיפור</button>
+        <button class="btn" id="btnStop" type="button" disabled data-i18n-html="stopBtn"><span class="ico">■</span> עצור</button>
         <div class="seg" role="group" aria-label="קצב הקראה">
-          <span class="seg-label">קצב</span>
+          <span class="seg-label" data-i18n="rateLabel">קצב</span>
           <button class="seg-btn is-active" type="button" data-rate="1">1x</button>
           <button class="seg-btn" type="button" data-rate="0.75">0.75x</button>
           <button class="seg-btn" type="button" data-rate="0.6">0.6x</button>
           <button class="seg-btn" type="button" data-rate="0.5">0.5x</button>
         </div>
-        <label class="switch"><input type="checkbox" id="toggleHe" checked><span>תרגום לעברית</span></label>
+        <label class="switch"><input type="checkbox" id="toggleHe" checked><span data-i18n="showTranslation">תרגום לעברית</span></label>
       </div>
 
       <ol class="sentences" id="sentences"></ol>
-      <p class="hint">טיפ: לחיצה על מספר המשפט מקריאה רק אותו משפט. לחיצה על מילה פותחת פירוש, תעתיק והשמעה.</p>
+      <p class="hint" data-i18n="tipSentences">טיפ: לחיצה על מספר המשפט מקריאה רק אותו משפט. לחיצה על מילה פותחת פירוש, תעתיק והשמעה.</p>
       <p class="hint" id="voiceHint"></p>
     </div>
 
     <div class="row nav-row nav-next">
-      <button class="btn primary" type="button" data-goto="2">המשך לשלב 2 — שאלות ותשובות</button>
+      <button class="btn primary" type="button" data-goto="2" data-i18n="nextToQuestions">המשך לשלב 2 — שאלות ותשובות</button>
     </div>
 
     <div class="grid-2">
       <div class="card">
-        <h3>✨ סיפור חדש</h3>
-        <p class="muted-sm">בחרו נושא וניצור סיפור. בלי מפתח API נבחר סיפור מהמאגר; עם מפתח — ניצור סיפור חדש לגמרי.</p>
+        <h3 data-i18n="newStoryTitle">✨ סיפור חדש</h3>
+        <p class="muted-sm" data-i18n="newStoryDesc">בחרו נושא וניצור סיפור. בלי מפתח API נבחר סיפור מהמאגר; עם מפתח — ניצור סיפור חדש לגמרי.</p>
         <div class="chips" id="topics"></div>
         <p class="hint" id="genLevelHint"></p>
-        <button class="btn primary block" id="btnNewStory" type="button">צור סיפור חדש</button>
+        <button class="btn primary block" id="btnNewStory" type="button" data-i18n="newStoryBtn">צור סיפור חדש</button>
       </div>
       <div class="card">
-        <h3>📚 מאגר הסיפורים</h3>
+        <h3 data-i18n="libraryTitleShort">📚 מאגר הסיפורים</h3>
         <p class="muted-sm" id="libraryCount">טוען…</p>
-        <button class="btn block" id="btnLibrary" type="button">פתח את המאגר</button>
-        <button class="btn block" id="btnRandom" type="button">🎲 סיפור אקראי</button>
+        <button class="btn block" id="btnLibrary" type="button" data-i18n="openLibraryBtn">פתח את המאגר</button>
+        <button class="btn block" id="btnRandom" type="button" data-i18n-html="randomBtn">🎲 סיפור אקראי</button>
       </div>
     </div>
 
     <details class="card paste">
-      <summary><span>📝 הדבקת סיפור משלך</span><span class="chev" aria-hidden="true">▾</span></summary>
+      <summary><span data-i18n="pasteSummary">📝 הדבקת סיפור משלך</span><span class="chev" aria-hidden="true">▾</span></summary>
       <div class="paste-body">
         <label class="field">
-          <span>כותרת (לא חובה)</span>
-          <input id="pasteTitle" type="text" placeholder="לדוגמה: הסיפור שלי על טיול" autocomplete="off">
+          <span data-i18n="pasteTitleLabel">כותרת (לא חובה)</span>
+          <input id="pasteTitle" type="text" placeholder="לדוגמה: הסיפור שלי על טיול" data-i18n-ph="pasteTitlePh" autocomplete="off">
         </label>
         <label class="field">
-          <span>טקסט ביוונית</span>
-          <textarea id="pasteText" rows="6" dir="ltr" placeholder="Γράφω μια μικρή ιστορία…"></textarea>
+          <span data-i18n="pasteTextLabel">טקסט ביוונית</span>
+          <textarea id="pasteText" rows="6" dir="ltr" placeholder="Γράφω μια μικρή ιστορία…" data-i18n-ph="pasteTextPh"></textarea>
         </label>
         <div class="row">
-          <button class="btn primary" id="btnLoadPaste" type="button">טען את הסיפור</button>
-          <button class="btn" id="btnAiEnrich" type="button">✨ הוסף תרגום ושאלות עם AI</button>
+          <button class="btn primary" id="btnLoadPaste" type="button" data-i18n="loadPasteBtn">טען את הסיפור</button>
+          <button class="btn" id="btnAiEnrich" type="button" data-i18n-html="aiEnrichBtn">✨ הוסף תרגום ושאלות עם AI</button>
         </div>
-        <p class="hint">אפשר להדביק 5–8 משפטים פשוטים. מילים מוכרות יקבלו פירוש מהמאגר המקומי; עם מפתח API אפשר להעשיר את הכול אוטומטית.</p>
+        <p class="hint" data-i18n="pasteHint">אפשר להדביק 5–8 משפטים פשוטים. מילים מוכרות יקבלו פירוש מהמאגר המקומי; עם מפתח API אפשר להעשיר את הכול אוטומטית.</p>
       </div>
     </details>
   </section>
@@ -419,9 +434,9 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
   <section class="panel" id="panel-2" aria-labelledby="h-step2" hidden>
     <div class="hero card">
       <div>
-        <span class="eyebrow">שלב 2 מתוך 3</span>
-        <h2 id="h-step2">שאלות הבנה — עונים כאן, מיד</h2>
-        <p>שאלה אחת בכל פעם. הקשיבו לשאלה ביוונית, ענו בקול או בהקלדה — וקבלו משוב מיד. אפשר לחזור אחורה, לדלג קדימה ולחזור על השאלות.</p>
+        <span class="eyebrow" data-i18n="step2Of3">שלב 2 מתוך 3</span>
+        <h2 id="h-step2" data-i18n="s2Title">שאלות הבנה — עונים כאן, מיד</h2>
+        <p data-i18n="s2Desc">שאלה אחת בכל פעם. הקשיבו לשאלה ביוונית, ענו בקול או בהקלדה — וקבלו משוב מיד. אפשר לחזור אחורה, לדלג קדימה ולחזור על השאלות.</p>
       </div>
       <div class="hero-emoji" aria-hidden="true">🎤</div>
     </div>
@@ -438,8 +453,8 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
         <div class="quiz-he" id="quizHe"></div>
         <div class="quiz-actions">
           <span class="qtype" id="quizType">כן/לא</span>
-          <button class="btn sm" id="btnQuizRead" type="button">🔊 השמע שאלה</button>
-          <button class="btn sm" id="btnQuizReveal" type="button">👁 הצג תשובה</button>
+          <button class="btn sm" id="btnQuizRead" type="button" data-i18n-html="speakQuestion">🔊 השמע שאלה</button>
+          <button class="btn sm" id="btnQuizReveal" type="button" data-i18n-html="revealAnswer">👁 הצג תשובה</button>
         </div>
 
         <div class="mic-wrap">
@@ -450,14 +465,14 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
         <div class="transcript" id="transcript" aria-live="polite"></div>
 
         <div class="typing">
-          <input id="typedAnswer" type="text" placeholder="או הקלידו את התשובה ביוונית…" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false">
-          <button class="btn" id="btnCheckTyped" type="button">בדוק תשובה</button>
+          <input id="typedAnswer" type="text" placeholder="או הקלידו את התשובה ביוונית…" data-i18n-ph="typedPh" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button class="btn" id="btnCheckTyped" type="button" data-i18n="checkBtn">בדוק תשובה</button>
         </div>
 
         <div class="feedback" id="feedback" role="status"></div>
 
         <div class="row" style="justify-content:space-between;margin-top:18px">
-          <button class="btn" id="btnQuizPrev" type="button">הקודם</button>
+          <button class="btn" id="btnQuizPrev" type="button" data-i18n="prev">הקודם</button>
           <button class="btn primary" id="btnQuizNext" type="button">הבא</button>
         </div>
         <div class="dots" id="quizDots"></div>
@@ -466,12 +481,12 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
       <div id="quizDone" hidden></div>
 
       <div class="row" style="justify-content:center;margin-top:10px">
-        <button class="btn sm" id="btnRestartQuiz" type="button">התחל את השאלות מחדש</button>
+        <button class="btn sm" id="btnRestartQuiz" type="button" data-i18n="restartQuiz">התחל את השאלות מחדש</button>
       </div>
 
       <div class="row nav-row">
-        <button class="btn" type="button" data-goto="1">חזרה לסיפור</button>
-        <button class="btn primary" type="button" data-goto="3">המשך לשלב 3 — ספרו את הסיפור</button>
+        <button class="btn" type="button" data-goto="1" data-i18n="backToStory">חזרה לסיפור</button>
+        <button class="btn primary" type="button" data-goto="3" data-i18n="nextToRetell">המשך לשלב 3 — ספרו את הסיפור</button>
       </div>
     </div>
   </section>
@@ -480,17 +495,17 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
   <section class="panel" id="panel-3" aria-labelledby="h-step3" hidden>
     <div class="hero card">
       <div>
-        <span class="eyebrow">שלב 3 מתוך 3</span>
-        <h2 id="h-step3">ספרו את הסיפור בעצמכם</h2>
-        <p>ספרו את הסיפור שוב, במילים שלכם וביוונית. אפשר לדבר למיקרופון כמה משפטים ברצף, או להקליד. בסיום נבדוק יחד מה כבר זוכרים ומה אפשר לשפר.</p>
+        <span class="eyebrow" data-i18n="step3Of3">שלב 3 מתוך 3</span>
+        <h2 id="h-step3" data-i18n="s3Title">ספרו את הסיפור בעצמכם</h2>
+        <p data-i18n="s3Desc">ספרו את הסיפור שוב, במילים שלכם וביוונית. אפשר לדבר למיקרופון כמה משפטים ברצף, או להקליד. בסיום נבדוק יחד מה כבר זוכרים ומה אפשר לשפר.</p>
       </div>
       <div class="hero-emoji" aria-hidden="true">🗣️</div>
     </div>
 
     <div class="card">
       <label class="field">
-        <span>הסיפור שלכם ביוונית</span>
-        <textarea id="retellText" rows="6" dir="ltr" placeholder="Ξεκινάω την ιστορία…"></textarea>
+        <span data-i18n="retellLabel">הסיפור שלכם ביוונית</span>
+        <textarea id="retellText" rows="6" dir="ltr" placeholder="Ξεκινάω την ιστορία…" data-i18n-ph="retellPh"></textarea>
       </label>
 
       <div class="mic-wrap">
@@ -501,16 +516,16 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
       <div class="transcript" id="retellTranscript" aria-live="polite"></div>
 
       <div class="row" style="margin-top:12px">
-        <button class="btn primary" id="btnRetellEval" type="button">🧪 הערך את הסיפור שלי</button>
-        <button class="btn" id="btnRetellClear" type="button">נקה</button>
+        <button class="btn primary" id="btnRetellEval" type="button" data-i18n-html="evalBtn">🧪 הערך את הסיפור שלי</button>
+        <button class="btn" id="btnRetellClear" type="button" data-i18n="clearBtn">נקה</button>
       </div>
 
       <div id="retellResult" class="retell-result"></div>
     </div>
 
     <div class="row nav-row">
-      <button class="btn" type="button" data-goto="2">חזרה לשאלות</button>
-      <button class="btn" type="button" data-goto="1">חזרה לסיפור</button>
+      <button class="btn" type="button" data-goto="2" data-i18n="backToQuestions">חזרה לשאלות</button>
+      <button class="btn" type="button" data-goto="1" data-i18n="backToStory">חזרה לסיפור</button>
     </div>
   </section>
 
@@ -524,15 +539,15 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
 <div class="overlay" id="wordSheet" role="dialog" aria-modal="true" aria-labelledby="wWord">
   <div class="sheet">
     <div class="sheet-head">
-      <span class="eyebrow">מילה מהסיפור</span>
-      <button class="icon-btn" id="wClose" type="button" aria-label="סגירה">✕</button>
+      <span class="eyebrow" data-i18n="wordEyebrow">מילה מהסיפור</span>
+      <button class="icon-btn" id="wClose" type="button" aria-label="סגירה" data-i18n-aria="close">✕</button>
     </div>
     <div class="word-big el" id="wWord" dir="ltr">—</div>
     <div class="word-tr" id="wTr"></div>
     <div class="word-he" id="wHe"></div>
     <div class="row" style="margin-top:14px">
-      <button class="btn primary" id="btnWSpeak" type="button">🔊 השמע מילה</button>
-      <button class="btn" id="btnWSpeakSentence" type="button">🔉 השמע את המשפט</button>
+      <button class="btn primary" id="btnWSpeak" type="button" data-i18n-html="speakWord">🔊 השמע מילה</button>
+      <button class="btn" id="btnWSpeakSentence" type="button" data-i18n-html="speakSentenceBtn">🔉 השמע את המשפט</button>
     </div>
     <div class="word-sent" id="wSentenceWrap" hidden>
       <div class="el" id="wSentence" dir="ltr"></div>
@@ -544,51 +559,51 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
 <div class="overlay" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
   <div class="sheet">
     <div class="sheet-head">
-      <h3 id="settingsTitle">⚙️ הגדרות</h3>
-      <button class="icon-btn" id="settingsClose" type="button" aria-label="סגירה">✕</button>
+      <h3 id="settingsTitle" data-i18n-html="settingsTitle">⚙️ הגדרות</h3>
+      <button class="icon-btn" id="settingsClose" type="button" aria-label="סגירה" data-i18n-aria="close">✕</button>
     </div>
-    <p class="muted-sm">האפליקציה עובדת לגמרי גם בלי מפתח. מפתח API פותח יצירת סיפורים חדשים ללא הגבלה (OpenAI או Google Gemini).</p>
+    <p class="muted-sm" data-i18n="settingsDesc">האפליקציה עובדת לגמרי גם בלי מפתח. מפתח API פותח יצירת סיפורים חדשים ללא הגבלה (OpenAI או Google Gemini).</p>
 
     <label class="field">
-      <span>ספק AI</span>
+      <span data-i18n="providerLabel">ספק AI</span>
       <select id="setProvider">
         <option value="openai">OpenAI</option>
         <option value="gemini">Google Gemini</option>
       </select>
     </label>
     <label class="field">
-      <span>מפתח API</span>
-      <input id="setKey" type="password" placeholder="sk-… או AIza…" dir="ltr" autocomplete="off" spellcheck="false">
+      <span data-i18n="keyLabel">מפתח API</span>
+      <input id="setKey" type="password" placeholder="sk-… או AIza…" data-i18n-ph="keyPh" dir="ltr" autocomplete="off" spellcheck="false">
     </label>
     <label class="field">
-      <span>מודל (לא חובה)</span>
+      <span data-i18n="modelLabel">מודל (לא חובה)</span>
       <input id="setModel" type="text" placeholder="gpt-4o-mini / gemini-2.0-flash" dir="ltr" autocomplete="off" spellcheck="false">
     </label>
 
     <label class="field">
-      <span>קול הקראה — OpenAI TTS</span>
+      <span data-i18n="ttsVoiceLabel">קול הקראה — OpenAI TTS</span>
       <select id="setTtsVoice">
-        <option value="nova">nova — נשית, טבעית וחמה</option>
-        <option value="onyx">onyx — גברית, עמוקה</option>
-        <option value="alloy">alloy — ניטרלית, מאוזנת</option>
-        <option value="shimmer">shimmer — נשית, עדינה</option>
-        <option value="echo">echo — גברית, צעירה</option>
-        <option value="fable">fable — ניטרלית, סיפורית</option>
+        <option value="nova" data-i18n="voiceNova">nova — נשית, טבעית וחמה</option>
+        <option value="onyx" data-i18n="voiceOnyx">onyx — גברית, עמוקה</option>
+        <option value="alloy" data-i18n="voiceAlloy">alloy — ניטרלית, מאוזנת</option>
+        <option value="shimmer" data-i18n="voiceShimmer">shimmer — נשית, עדינה</option>
+        <option value="echo" data-i18n="voiceEcho">echo — גברית, צעירה</option>
+        <option value="fable" data-i18n="voiceFable">fable — ניטרלית, סיפורית</option>
       </select>
     </label>
-    <p class="hint">כשספק ה־AI הוא OpenAI ומפתח תקין הוזן, ההקראה משתמשת ב־OpenAI TTS (מודל tts-1) בקול ובקצב שנבחרו. בלי מפתח או בשגיאת רשת — הקראה מובנית של הדפדפן (el-GR).</p>
+    <p class="hint" data-i18n="ttsHint">כשספק ה־AI הוא OpenAI ומפתח תקין הוזן, ההקראה משתמשת ב־OpenAI TTS (מודל tts-1) בקול ובקצב שנבחרו. בלי מפתח או בשגיאת רשת — הקראה מובנית של הדפדפן (el-GR).</p>
 
-    <p class="hint">🔒 המפתח נשמר רק בדפדפן שלכם (localStorage) ונשלח ישירות לספק שבחרתם. אין שרת ביניים.</p>
+    <p class="hint" data-i18n="privacyHint">🔒 המפתח נשמר רק בדפדפן שלכם (localStorage) ונשלח ישירות לספק שבחרתם. אין שרת ביניים.</p>
 
     <div class="voice-box">
-      <b>מצב הקראה:</b> <span id="ttsMode">—</span><br>
-      <b>קול הדפדפן:</b> <span id="voiceInfo">בודק…</span><br>
-      <button class="btn sm" id="btnRefreshVoices" type="button" style="margin-top:8px">רענן רשימת קולות</button>
+      <b data-i18n="ttsModeLabel">מצב הקראה:</b> <span id="ttsMode">—</span><br>
+      <b data-i18n="browserVoiceLabel">קול הדפדפן:</b> <span id="voiceInfo">בודק…</span><br>
+      <button class="btn sm" id="btnRefreshVoices" type="button" style="margin-top:8px" data-i18n="refreshVoices">רענן רשימת קולות</button>
     </div>
 
     <div class="row" style="margin-top:16px">
-      <button class="btn primary" id="saveSettings" type="button">שמירה</button>
-      <button class="btn" id="clearKey" type="button">מחיקת מפתח</button>
+      <button class="btn primary" id="saveSettings" type="button" data-i18n="saveBtn">שמירה</button>
+      <button class="btn" id="clearKey" type="button" data-i18n="clearKeyBtn">מחיקת מפתח</button>
     </div>
   </div>
 </div>
@@ -597,13 +612,13 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
 <div class="overlay" id="libraryModal" role="dialog" aria-modal="true" aria-labelledby="libraryTitle">
   <div class="sheet">
     <div class="sheet-head">
-      <h3 id="libraryTitle">📚 מאגר הסיפורים</h3>
-      <button class="icon-btn" id="libraryClose" type="button" aria-label="סגירה">✕</button>
+      <h3 id="libraryTitle" data-i18n-html="libraryTitle">📚 מאגר הסיפורים</h3>
+      <button class="icon-btn" id="libraryClose" type="button" aria-label="סגירה" data-i18n-aria="close">✕</button>
     </div>
-    <p class="muted-sm">בחרו סיפור כדי להתחיל שיעור חדש. הסיפורים המובנים מסודרים לפי נושא.</p>
+    <p class="muted-sm" data-i18n="libraryDesc">בחרו סיפור כדי להתחיל שיעור חדש. הסיפורים המובנים מסודרים לפי נושא.</p>
     <div class="level-filter" role="group" aria-label="סינון לפי רמת קושי" style="margin:0 0 12px">
-      <span class="seg-label">רמה</span>
-      <button class="chip is-active" type="button" data-level="all">הכל</button>
+      <span class="seg-label" data-i18n="levelShort">רמה</span>
+      <button class="chip is-active" type="button" data-level="all" data-i18n="levelAllShort">הכל</button>
       <button class="chip" type="button" data-level="A0">A0</button>
       <button class="chip" type="button" data-level="A1">A1</button>
       <button class="chip" type="button" data-level="A2">A2</button>
@@ -1290,23 +1305,670 @@ const LEXICON = {
 
 };
 
+/* ---------- English glosses (aligned with LEXICON) ---------- */
+const EN_LEX = {
+  "ο": "the (masc.)",
+  "η": "the (fem.)",
+  "το": "the (neut.)",
+  "οι": "the (pl.)",
+  "τα": "the (neut. pl.)",
+  "τον": "the (masc. acc.)",
+  "την": "the (fem. acc.)",
+  "τη": "the (fem. acc.)",
+  "τους": "the (pl. acc.); their",
+  "τις": "the (fem. pl. acc.)",
+  "ένας": "one / a",
+  "έναν": "one / a (acc.)",
+  "ένα": "one / a (neut.)",
+  "μια": "one / a (fem.)",
+  "και": "and, also",
+  "σε": "in, to, at",
+  "στο": "at/to the",
+  "στη": "at/to the",
+  "στην": "at/to the",
+  "στον": "at/to the",
+  "στις": "at; o'clock",
+  "στους": "at/to the (pl.)",
+  "με": "with",
+  "για": "for, about",
+  "από": "from, by",
+  "πού": "where",
+  "να": "to (before a verb)",
+  "θα": "will (future)",
+  "δεν": "not",
+  "μου": "my, me",
+  "σου": "your, you",
+  "του": "his, him",
+  "της": "her",
+  "μας": "our, us",
+  "σας": "your (pl.), you",
+  "εγώ": "I",
+  "εσύ": "you",
+  "εσένα": "you (acc.)",
+  "αυτό": "this, it",
+  "αυτή": "she, this",
+  "αυτός": "he, this",
+  "αυτοί": "they",
+  "όλοι": "everyone",
+  "όλα": "everything",
+  "πολύ": "very, much",
+  "πολλή": "much (fem.)",
+  "λίγο": "a little",
+  "καλά": "well, okay",
+  "εδώ": "here",
+  "εκεί": "there",
+  "κοντά": "near",
+  "μαζί": "together",
+  "μετά": "after, later",
+  "πριν": "before",
+  "τώρα": "now",
+  "τότε": "then",
+  "σήμερα": "today",
+  "αύριο": "tomorrow",
+  "χθες": "yesterday",
+  "πάντα": "always",
+  "επίσης": "also",
+  "μόνο": "only",
+  "ακόμα": "still, yet",
+  "πρώτα": "first",
+  "γρήγορα": "quickly",
+  "αργά": "slowly",
+  "δυνατά": "loudly",
+  "νωρίς": "early",
+  "τι": "what",
+  "ποιος": "who",
+  "πώς": "how",
+  "πότε": "when",
+  "γιατί": "why",
+  "πόσο": "how much",
+  "αλλά": "but",
+  "ναι": "yes",
+  "όχι": "no",
+  "ευχαριστώ": "thank you",
+  "παρακαλώ": "please; you're welcome",
+  "συγγνώμη": "sorry",
+  "καλημέρα": "good morning",
+  "καλησπέρα": "good evening",
+  "καληνύχτα": "good night",
+  "γεια": "hello, bye",
+  "αντίο": "goodbye",
+  "δύο": "two",
+  "τρεις": "three",
+  "τρία": "three",
+  "τέσσερα": "four",
+  "πέντε": "five",
+  "έξι": "six",
+  "επτά": "seven",
+  "οκτώ": "eight",
+  "εννέα": "nine",
+  "δέκα": "ten",
+  "ώρα": "hour, o'clock",
+  "μέρα": "day",
+  "ημέρα": "day",
+  "χρόνος": "year, time",
+  "φορά": "time (occasion)",
+  "άνθρωπος": "person",
+  "ιστορία": "story, history",
+  "παραμύθι": "fairy tale, story",
+  "όνομα": "name",
+  "βοήθεια": "help",
+  "αγάπη": "love",
+  "ζωή": "life",
+  "χαρά": "joy",
+  "ελληνικά": "Greek (language)",
+  "εβραϊκά": "Hebrew (language)",
+  "είμαι": "I am",
+  "είσαι": "you are",
+  "είναι": "is; he/she/it is",
+  "ήταν": "was",
+  "έχω": "I have",
+  "έχει": "has",
+  "θέλω": "I want",
+  "θέλει": "wants",
+  "θέλεις": "you want",
+  "πηγαίνω": "I go",
+  "πηγαίνει": "goes",
+  "πηγαίνουν": "they go",
+  "πηγαίνουμε": "we go",
+  "έρχομαι": "I come",
+  "κάνω": "I do, make",
+  "λέω": "I say",
+  "λέει": "says",
+  "λένε": "they say; they call",
+  "μιλάω": "I speak",
+  "μιλάει": "speaks",
+  "μιλάνε": "they speak",
+  "ρωτάει": "asks",
+  "απαντάει": "answers",
+  "δουλεύει": "works",
+  "δουλεύω": "I work",
+  "διαβάζει": "reads",
+  "διαβάζω": "I read",
+  "γράφει": "writes",
+  "πίνει": "drinks",
+  "πίνω": "I drink",
+  "τρώει": "eats",
+  "τρώνε": "they eat",
+  "μαγειρεύει": "cooks",
+  "αγοράζει": "buys",
+  "αγοράσει": "will buy",
+  "πληρώνει": "pays",
+  "βάζει": "puts",
+  "παίρνει": "takes",
+  "παίρνουν": "they take",
+  "φτάνουν": "arrive",
+  "γυρίζει": "returns",
+  "γυρίζουν": "they return",
+  "κολυμπάει": "swims",
+  "παίζουν": "they play",
+  "γελούν": "they laugh",
+  "αγαπάει": "loves",
+  "κοιμάται": "sleeps",
+  "ξυπνάει": "wakes up",
+  "βλέπει": "sees",
+  "μένω": "I live, stay",
+  "μένει": "lives",
+  "μένουν": "they live",
+  "συναντά": "meets",
+  "γίνονται": "become",
+  "φτιάχνει": "makes, fixes",
+  "ξέρω": "I know",
+  "καταλαβαίνω": "I understand",
+  "μπορώ": "I can",
+  "πρέπει": "must",
+  "μαθαίνω": "I learn",
+  "δίνει": "gives",
+  "βρίσκει": "finds",
+  "ανοίγει": "opens",
+  "κλείνει": "closes",
+  "περιμένει": "waits",
+  "βοηθάει": "helps",
+  "νερό": "water",
+  "καφές": "coffee",
+  "καφέ": "café; brown",
+  "τσάι": "tea",
+  "ψωμί": "bread",
+  "γάλα": "milk",
+  "μήλο": "apple",
+  "μήλα": "apples",
+  "τυρί": "cheese",
+  "ψάρι": "fish",
+  "σαλάτα": "salad",
+  "κουλούρι": "sesame bun",
+  "σάντουιτς": "sandwich",
+  "φαγητό": "food",
+  "πρωινό": "breakfast",
+  "μεσημέρι": "noon",
+  "απόγευμα": "afternoon",
+  "βράδυ": "evening, night",
+  "πρωί": "morning",
+  "σπίτι": "house, home",
+  "θάλασσα": "sea",
+  "παραλία": "beach",
+  "ήλιος": "sun",
+  "ουρανός": "sky",
+  "καιρός": "weather; time",
+  "ζεστός": "hot",
+  "κρύο": "cold",
+  "ωραίος": "nice, beautiful",
+  "ωραία": "nice, beautiful",
+  "μικρό": "small",
+  "μεγάλο": "big",
+  "μεγάλη": "big (fem.)",
+  "όμορφο": "beautiful",
+  "καθαρή": "clean (fem.)",
+  "γαλάζια": "light blue (fem.)",
+  "φρέσκο": "fresh",
+  "κόκκινα": "red (pl.)",
+  "γλυκά": "sweets; sweet",
+  "νόστιμο": "tasty",
+  "χαρούμενος": "happy",
+  "κουρασμένος": "tired",
+  "κουρασμένοι": "tired (pl.)",
+  "βιβλίο": "book",
+  "δουλειά": "work, job",
+  "γραφείο": "office",
+  "κέντρο": "center",
+  "πόλη": "city",
+  "χωριό": "village",
+  "δρόμος": "street, road",
+  "βουνό": "mountain",
+  "αυτοκίνητο": "car",
+  "λεωφορείο": "bus",
+  "ποδήλατο": "bicycle",
+  "τρένο": "train",
+  "αεροπλάνο": "airplane",
+  "εισιτήριο": "ticket",
+  "ξενοδοχείο": "hotel",
+  "δωμάτιο": "room",
+  "κλειδί": "key",
+  "ταμείο": "cash desk",
+  "ευρώ": "euro",
+  "τσάντα": "bag",
+  "πράγματα": "things",
+  "σούπερ": "supermarket",
+  "μάρκετ": "market",
+  "αγορά": "market, purchase",
+  "ποτήρι": "glass",
+  "χαρτιά": "papers, cards",
+  "τηλεόραση": "television",
+  "καλοκαίρι": "summer",
+  "χειμώνας": "winter",
+  "άνοιξη": "spring",
+  "φθινόπωρο": "autumn",
+  "χιόνι": "snow",
+  "βροχή": "rain",
+  "νύχτα": "night",
+  "οικογένεια": "family",
+  "πατέρας": "father",
+  "μητέρα": "mother",
+  "αδερφός": "brother",
+  "αδερφό": "brother (acc.)",
+  "αδερφή": "sister",
+  "αδέρφια": "siblings",
+  "γιαγιά": "grandmother",
+  "παππούς": "grandfather",
+  "γιος": "son",
+  "κόρη": "daughter",
+  "φίλος": "friend",
+  "φίλοι": "friends",
+  "φίλους": "friends (acc.)",
+  "φίλη": "friend (fem.)",
+  "κοπέλα": "girl",
+  "φοιτητής": "student",
+  "δάσκαλος": "teacher",
+  "γιατρός": "doctor",
+  "κύριος": "mister, sir",
+  "πελάτες": "customers",
+  "Γιώργος": "Giorgos (name)",
+  "Μαρία": "Maria (name)",
+  "Άννα": "Anna (name)",
+  "Νίκος": "Nikos (name)",
+  "Γιάννης": "Giannis (name)",
+  "Γιάννη": "Giannis (voc.)",
+  "Σοφία": "Sofia (name)",
+  "Ελένη": "Eleni (name)",
+  "Πέτρος": "Petros (name)",
+  "Πέτρου": "Petros' (gen.)",
+  "Μάρκος": "Markos (name)",
+  "Αθήνα": "Athens",
+  "Θεσσαλονίκη": "Thessaloniki",
+  "Ελλάδα": "Greece",
+  "Κυριακή": "Sunday",
+  "Δευτέρα": "Monday",
+  "γεμάτο": "full",
+  "γλυκό": "dessert, sweet",
+  "γράμματα": "letters",
+  "γυναίκα": "woman",
+  "εφημερίδα": "newspaper",
+  "Θέλετε": "would you like (polite)",
+  "ιστορίες": "stories",
+  "καθαρό": "clean",
+  "κάθεται": "sits",
+  "κήπο": "garden (acc.)",
+  "λαχανικά": "vegetables",
+  "λουλούδια": "flowers",
+  "μικρή": "small (fem.)",
+  "πολλά": "many",
+  "σακούλα": "bag",
+  "σκύλο": "dog (acc.)",
+  "συναδέλφους": "colleagues (acc.)",
+  "τραγουδάνε": "they sing",
+  "τραπέζι": "table",
+  "φέρνει": "brings",
+  "φωτεινό": "bright",
+  "χρονών": "years old",
+  "γείτονες": "neighbors",
+  "γειτονιά": "neighborhood",
+  "μπανάνες": "bananas",
+  "νέοι": "new, young",
+  "χαρούμενη": "happy (fem.)",
+  "ωραίο": "nice",
+  "γρασίδι": "grass",
+  "δέντρα": "trees",
+  "ήσυχα": "quietly",
+  "ήσυχο": "quiet",
+  "καλό": "good",
+  "κρεβάτι": "bed",
+  "πάρκο": "park",
+  "πουλιά": "birds",
+  "ταινία": "movie",
+  "τραγουδούν": "they sing",
+  "αντηλιακό": "sunscreen",
+  "αρέσει": "to like (μου αρέσει = I like)",
+  "βγάζει": "takes out, takes (photos)",
+  "γαλάζιος": "blue",
+  "γίνεται": "becomes",
+  "Γιώργου": "Giorgos' (gen.)",
+  "δύει": "sets (sun)",
+  "Έξω": "outside",
+  "έρχεται": "comes",
+  "Κάθονται": "they sit down",
+  "καπέλο": "hat",
+  "κόκκινος": "red",
+  "λάμπει": "shines",
+  "μουσείο": "museum",
+  "μπάλα": "ball",
+  "Νίκο": "Niko (voc.)",
+  "παγκάκι": "bench",
+  "παγωτό": "ice cream",
+  "πάει": "goes",
+  "παιδί": "child",
+  "παίζει": "plays",
+  "Πίνουν": "they drink",
+  "ποδόσφαιρο": "football",
+  "σπουδάζεις": "you study",
+  "σπουδάζω": "I study",
+  "φοιτήτρια": "student (fem.)",
+  "φοράει": "wears",
+  "φωτογραφίες": "photos",
+  "χαμογελάει": "smiles",
+  "αναπνέει": "breathes",
+  "αναπνεύστε": "breathe! (imperative)",
+  "αναπνέω": "to breathe",
+  "αριστερά": "left",
+  "βαθιά": "deeply",
+  "γόνατα": "knees",
+  "γυμναστήριο": "gym",
+  "γυμναστικής": "of gymnastics (gen.)",
+  "γυμναστική": "gymnastics, exercise",
+  "γυρίστε": "turn! (imperative)",
+  "γυρίζω": "to turn, to return",
+  "δασκάλα": "teacher (fem.)",
+  "δεξιά": "right",
+  "εβδομάδα": "week",
+  "Είμαστε": "we are",
+  "έρθει": "come (subjunctive)",
+  "έτοιμοι": "ready",
+  "ίσια": "straight",
+  "κεφάλι": "head",
+  "κρατά": "holds",
+  "λυγίζει": "bends",
+  "λυγίζω": "to bend",
+  "Λυγίστε": "bend! (imperative)",
+  "μάθημα": "lesson",
+  "μετράει": "counts",
+  "Νατάσα": "Natasha (name)",
+  "νιώθει": "feels",
+  "πλάτη": "back",
+  "πόδι": "leg",
+  "πόδια": "legs",
+  "σηκώνει": "lifts",
+  "σηκώνω": "to lift",
+  "Σηκώστε": "lift! (imperative)",
+  "σώμα": "body",
+  "τέλος": "end",
+  "τεντώνει": "stretches",
+  "τεντώνω": "to stretch",
+  "Τεντώστε": "stretch! (imperative)",
+  "χαμηλώστε": "lower! (imperative)",
+  "χειροκροτούν": "they clap",
+  "χέρια": "hands",
+  "ψηλά": "up high",
+  "ώμους": "shoulders (acc.)",
+  "ώμοι": "shoulders",
+  "ως": "until, as",
+  "αγγούρια": "cucumbers",
+  "αγόρασε": "bought",
+  "Άλλαξε": "changed",
+  "αμέσως": "immediately",
+  "άμμο": "sand (acc.)",
+  "Αν": "if",
+  "ανησυχείς": "you worry",
+  "άνθρωποι": "people",
+  "άνοιξαν": "opened",
+  "απάντησε": "answered",
+  "αργότερα": "later",
+  "άρεσε": "was liked",
+  "άφησαν": "left (behind)",
+  "βαλίτσες": "suitcases",
+  "βγήκαν": "went out",
+  "βιβλία": "books",
+  "βραδινό": "evening meal, dinner",
+  "βρήκε": "found",
+  "βρύση": "tap",
+  "γέλασαν": "laughed",
+  "γέλασε": "laughed",
+  "γεμάτοι": "full (pl.)",
+  "γέμισε": "filled",
+  "γεμιστά": "stuffed vegetables",
+  "γι": "for (short for για)",
+  "Γιάννενα": "Ioannina (city)",
+  "Γύρισαν": "returned",
+  "Δεκαπέντε": "fifteen",
+  "διάβασαν": "read (past)",
+  "διακοπές": "holidays",
+  "διαρροή": "leak",
+  "δίπλα": "next to",
+  "δοκίμασαν": "tasted",
+  "δοκίμασε": "tasted",
+  "Δοκιμάστε": "taste! (imperative)",
+  "δρόμο": "road (acc.)",
+  "δυνατός": "strong",
+  "έγινε": "became",
+  "έδωσε": "gave",
+  "είκοσι": "twenty",
+  "είπαν": "said",
+  "είπε": "said",
+  "Είστε": "you are (polite/pl.)",
+  "έκαναν": "did",
+  "εκείνη": "she, that one",
+  "εκείνον": "him, that one",
+  "έκλεισε": "closed",
+  "έλαμπαν": "were shining",
+  "ελιές": "olives",
+  "έμπορος": "merchant",
+  "έπαιξαν": "played",
+  "επιστροφής": "of return (gen.)",
+  "επόμενη": "next (fem.)",
+  "επόμενο": "next (neut.)",
+  "εργαλειοθήκη": "toolbox",
+  "έρθετε": "come (subjunctive)",
+  "έσπασε": "broke",
+  "ετοίμασαν": "prepared",
+  "έτρεχε": "was running, was flowing",
+  "ευγενικά": "politely",
+  "ευγενικός": "polite",
+  "ευχαρίστησε": "thanked",
+  "έφαγαν": "ate",
+  "έφτασαν": "arrived",
+  "έφτιαξε": "made, fixed",
+  "έφυγαν": "left",
+  "Έχουμε": "we have",
+  "ζεστό": "hot",
+  "Ήθελε": "wanted",
+  "ηλικιωμένη": "elderly woman",
+  "ήπιαν": "drank",
+  "ήρθατε": "you came",
+  "ησύχασε": "calmed down",
+  "ήσυχη": "quiet (fem.)",
+  "θέα": "view",
+  "ιδιοκτήτη": "owner (acc.)",
+  "ιδιοκτήτης": "owner",
+  "καθαρά": "clean, clear (pl.)",
+  "Κάθισε": "sat down",
+  "καλάθι": "basket",
+  "καλαμαράκια": "squid",
+  "κάλεσε": "invited, called",
+  "καλύτερο": "better, the best",
+  "Καλώς": "welcome (in greetings)",
+  "κάνουν": "do; cost",
+  "κάστρα": "castles",
+  "Κατάλαβε": "understood",
+  "κατέβηκε": "went down",
+  "κιλό": "kilo",
+  "Κοίταξε": "looked",
+  "Κολύμπησαν": "swam",
+  "κόσμος": "people, world",
+  "κοστίσει": "will cost",
+  "κουδούνι": "bell",
+  "κουζίνα": "kitchen",
+  "κουλούρια": "buns",
+  "κρασί": "wine",
+  "κρατάει": "lasts, holds",
+  "κρέας": "meat",
+  "κρεμμύδια": "onions",
+  "ΚΤΕΛ": "intercity bus company",
+  "κυρία": "lady, Mrs",
+  "κύριε": "sir (voc.)",
+  "λάδι": "oil",
+  "λεπτά": "minutes; small",
+  "λίγες": "a few",
+  "λίμνη": "lake",
+  "λογαριασμός": "bill",
+  "μαγείρεψε": "cooked",
+  "μεζέδες": "meze, small dishes",
+  "μείνουμε": "we will stay",
+  "μέλι": "honey",
+  "Μην": "don't (negative imperative)",
+  "μίλησαν": "spoke",
+  "Μιλούσαν": "they were speaking",
+  "Μισή": "half (fem.)",
+  "μισό": "half",
+  "Μοδιάνο": "Modiano (market)",
+  "μοιραστούμε": "to share",
+  "μπάνιο": "bathroom",
+  "μπαχαρικά": "spices",
+  "μπουκάλι": "bottle",
+  "νέα": "new (fem.)",
+  "νερά": "water (pl.)",
+  "ντομάτες": "tomatoes",
+  "ξανά": "again",
+  "ξανάρθουν": "come again",
+  "ξύπνησαν": "woke up",
+  "όλη": "all (fem.)",
+  "όμορφη": "beautiful (fem.)",
+  "όμως": "but, however",
+  "Όταν": "when",
+  "ότι": "that (conjunction)",
+  "πάγκο": "counter, stall (acc.)",
+  "πάγκοι": "stalls",
+  "πάλι": "again",
+  "παλιά": "old, ancient",
+  "Πάμε": "let's go",
+  "παντού": "everywhere",
+  "Παραγγείλαμε": "we ordered",
+  "Παρασκευή": "Friday",
+  "Παρασκευής": "of Friday (gen.)",
+  "πάρετε": "take! (imperative)",
+  "πάρουμε": "we will take",
+  "Παύλος": "Pavlos (name)",
+  "περίπου": "about",
+  "περισσότερο": "more",
+  "Πέτρα": "Petra (name)",
+  "Πηγαίνετε": "you go",
+  "Πήγαν": "they went",
+  "πήγε": "went",
+  "πήραν": "they took",
+  "πήρε": "took",
+  "πιείτε": "drink! (imperative)",
+  "πιο": "more (comparative)",
+  "πλήρωσε": "paid",
+  "πληρώσει": "will pay",
+  "ποικιλία": "variety",
+  "πολλοί": "many",
+  "πολλούς": "many (acc.)",
+  "πρόβλημα": "problem",
+  "προσέχουμε": "we are careful",
+  "πρότεινε": "suggested",
+  "ρίγανη": "oregano",
+  "ρώτησε": "asked",
+  "Σάββατο": "Saturday",
+  "σκυλί": "dog",
+  "σπιτιού": "of the house (gen.)",
+  "στα": "at/to the (pl.)",
+  "Σταμάτησαν": "they stopped",
+  "σταμάτησε": "stopped",
+  "στάση": "stop, station",
+  "στείλω": "I will send",
+  "σωλήνα": "pipe (acc.)",
+  "σωλήνας": "pipe",
+  "ταβέρνα": "taverna",
+  "ταξίδι": "trip",
+  "Τέλεια": "perfect",
+  "τελευταίο": "last",
+  "τζατζίκι": "tzatziki",
+  "τηλέφωνο": "telephone",
+  "τυριά": "cheeses",
+  "των": "of the (pl.)",
+  "υδραυλικό": "plumber (acc.)",
+  "υδραυλικός": "plumber",
+  "υπάρχουν": "there are",
+  "υπήρχε": "there was",
+  "υποδέχτηκε": "welcomed",
+  "υποσχέθηκαν": "promised",
+  "Φέραμε": "we brought",
+  "φέρουμε": "we will bring",
+  "φέτα": "feta",
+  "φιλοδώρημα": "tip",
+  "φρούτα": "fruit",
+  "φώτα": "lights",
+  "Χαιρέτησαν": "greeted, said goodbye",
+  "Χαλκιδική": "Halkidiki (region)",
+  "χαμόγελο": "smile",
+  "χαμογελώντας": "smiling",
+  "χαρούμενοι": "happy (pl.)",
+  "χτύπησε": "rang, knocked",
+  "χωριάτικη": "village-style (salad)",
+  "ψαράδες": "fishermen",
+  "ψαράδων": "of the fishermen (gen.)",
+  "ψάρια": "fish (pl.)",
+  "ώρες": "hours",
+};
+
+/* Greek -> Latin transliteration for English speakers */
+function translitEl(word) {
+  let w = String(word || '').toLowerCase();
+  try { w = w.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) { /* noop */ }
+  const map = { α: 'a', β: 'v', γ: 'g', δ: 'd', ε: 'e', ζ: 'z', η: 'i', θ: 'th', ι: 'i', κ: 'k', λ: 'l', μ: 'm', ν: 'n', ξ: 'x', ο: 'o', π: 'p', ρ: 'r', σ: 's', ς: 's', τ: 't', υ: 'y', φ: 'f', χ: 'ch', ψ: 'ps', ω: 'o' };
+  const digraphs = [['ου', 'ou'], ['μπ', 'b'], ['ντ', 'd'], ['γκ', 'g'], ['γγ', 'ng'], ['τσ', 'ts'], ['τζ', 'tz'], ['αι', 'e'], ['ει', 'i'], ['οι', 'i'], ['υι', 'i']];
+  let out = '';
+  let i = 0;
+  while (i < w.length) {
+    const two = w.slice(i, i + 2);
+    if (two === 'αυ' || two === 'ευ') {
+      const voiceless = 'θκξπστφχψς'.includes(w[i + 2] || '');
+      out += two === 'αυ' ? (voiceless ? 'af' : 'av') : (voiceless ? 'ef' : 'ev');
+      i += 2;
+      continue;
+    }
+    const dg = digraphs.find((d) => d[0] === two);
+    if (dg) { out += dg[1]; i += 2; continue; }
+    const ch = w[i];
+    if (map[ch] !== undefined) {
+      if (ch === 'γ') {
+        const next = w[i + 1] || '';
+        const pair = w.slice(i + 1, i + 3);
+        out += ('εηι'.includes(next) || ['αι', 'ει', 'οι'].includes(pair)) ? 'y' : 'g';
+      } else out += map[ch];
+    } else if (/[a-z0-9]/.test(ch)) out += ch;
+    i += 1;
+  }
+  return out;
+}
+
 const LEX = {};
-Object.keys(LEXICON).forEach((k) => { LEX[norm(k)] = { he: LEXICON[k][0], tr: LEXICON[k][1] }; });
+Object.keys(LEXICON).forEach((k) => {
+  const old = LEXICON[k];
+  LEXICON[k] = { he: old[0], tr: old[1], en: EN_LEX[k] || '', tr_en: translitEl(k) };
+  LEX[norm(k)] = LEXICON[k];
+});
+
 
 
 /* ---------- topics ---------- */
 const TOPICS = [
-  { id: 'cafe', label: 'בית קפה' },
-  { id: 'trip', label: 'טיול' },
-  { id: 'meet', label: 'היכרות' },
-  { id: 'shop', label: 'קניות' },
-  { id: 'family', label: 'משפחה' },
-  { id: 'work', label: 'יום עבודה' },
-  { id: 'market', label: 'שוק' },
-  { id: 'home', label: 'דירה ובית' },
-  { id: 'park', label: 'פארק' },
-  { id: 'taverna', label: 'טברנה' },
-  { id: 'gym', label: 'התעמלות' }
+  { id: 'cafe', label: 'בית קפה', en: 'Café' },
+  { id: 'trip', label: 'טיול', en: 'Trip' },
+  { id: 'meet', label: 'היכרות', en: 'Meeting' },
+  { id: 'shop', label: 'קניות', en: 'Shopping' },
+  { id: 'family', label: 'משפחה', en: 'Family' },
+  { id: 'work', label: 'יום עבודה', en: 'A work day' },
+  { id: 'market', label: 'שוק', en: 'Market' },
+  { id: 'home', label: 'דירה ובית', en: 'Home' },
+  { id: 'park', label: 'פארק', en: 'Park' },
+  { id: 'taverna', label: 'טברנה', en: 'Taverna' },
+  { id: 'gym', label: 'התעמלות', en: 'Exercise' }
 ];
 
 /* ---------- built-in stories (A1) ---------- */
@@ -1828,9 +2490,976 @@ const STORIES = [
   },
 ];
 
+/* ---------- English translations for the built-in stories ---------- */
+const STORY_EN = {
+  "morning": {
+    title: "Morning at home",
+    sentences: [
+      "Nikos wakes up early.",
+      "It is a beautiful morning.",
+      "Nikos wants coffee.",
+      "He drinks hot coffee.",
+      "Maria wants tea.",
+      "She drinks tea with milk.",
+      "They eat bread with cheese.",
+      "The bread is fresh.",
+      "Maria loves breakfast.",
+      "They go to work."
+    ],
+    questions: [
+      "Does Nikos wake up early?",
+      "What does Nikos want?",
+      "What does Maria drink?",
+      "Do they eat bread with cheese?",
+      "Is the bread fresh?",
+      "Do they go to work?"
+    ]
+  },
+  "neighbors": {
+    title: "Two new neighbors",
+    sentences: [
+      "Anna lives here.",
+      "Petros lives here.",
+      "They are new neighbors.",
+      "«Hello! I'm Anna.»",
+      "«Hello! I'm Petros.»",
+      "«Do you live here?» she asks.",
+      "«Yes, I live here.»",
+      "Petros loves the neighborhood.",
+      "Anna wants coffee.",
+      "They drink coffee together."
+    ],
+    questions: [
+      "Does Anna live here?",
+      "Where does Petros live?",
+      "Are they new neighbors?",
+      "What is her name?",
+      "Does Petros love the neighborhood?",
+      "Do they drink coffee together?"
+    ]
+  },
+  "fruits": {
+    title: "Fruit and vegetables",
+    sentences: [
+      "Eleni goes to the market.",
+      "She wants fruit and vegetables.",
+      "She sees red apples.",
+      "The apples are sweet.",
+      "She also wants bananas.",
+      "She takes three bananas.",
+      "She also takes tomatoes.",
+      "The gentleman says: «Good morning!»",
+      "Eleni pays ten euros.",
+      "She goes home happy."
+    ],
+    questions: [
+      "Where does Eleni go?",
+      "What does she want?",
+      "Are the apples sweet?",
+      "Does she take bananas?",
+      "How much does she pay?",
+      "Does she go home happy?"
+    ]
+  },
+  "park": {
+    title: "In the park",
+    sentences: [
+      "The weather is nice.",
+      "Maria goes to the park.",
+      "The park is big.",
+      "It has many trees.",
+      "The sun is shining.",
+      "The birds are singing.",
+      "Maria sits on the grass.",
+      "She reads a book.",
+      "She drinks a little water.",
+      "She is very happy."
+    ],
+    questions: [
+      "Does Maria go to the park?",
+      "How is the weather?",
+      "What does the park have?",
+      "What are the birds doing?",
+      "Where does Maria sit?",
+      "Is Maria happy?"
+    ]
+  },
+  "evening": {
+    title: "A quiet evening",
+    sentences: [
+      "It is a quiet evening.",
+      "Petros is at home.",
+      "He reads a book.",
+      "The book is good.",
+      "Then he watches television.",
+      "The movie is nice.",
+      "He drinks a tea.",
+      "He feels very tired.",
+      "He goes to bed.",
+      "He sleeps quietly now."
+    ],
+    questions: [
+      "Is Petros at home?",
+      "What does he read?",
+      "Is the book good?",
+      "What does he watch afterwards?",
+      "What does he drink?",
+      "Does he go to bed?"
+    ]
+  },
+  "cafe": {
+    title: "At the café",
+    sentences: [
+      "Giorgos goes to the café in the morning.",
+      "The café is small and beautiful.",
+      "Maria works there. She is Giorgos's friend.",
+      "Maria says: «Good morning! What would you like?»",
+      "Giorgos wants a coffee and a sesame bun.",
+      "«Would you like water too?» Maria asks.",
+      "«Yes, thank you,» says Giorgos.",
+      "Giorgos drinks his coffee and reads a book.",
+      "A friend of his, Nikos, comes to the café.",
+      "«Hi, Niko! Are you having coffee with me?» says Giorgos.",
+      "Nikos doesn't want coffee. He drinks a tea and eats a sandwich.",
+      "They talk about work and about football.",
+      "Outside the sun is shining and the weather is warm.",
+      "At noon Giorgos pays and says: «Thank you! Goodbye!»",
+      "Giorgos and Nikos go home happy."
+    ],
+    questions: [
+      "Does Giorgos go to the café in the morning?",
+      "Is the café big?",
+      "Who works at the café?",
+      "What does Giorgos want?",
+      "Does Giorgos want water too?",
+      "What does Giorgos do at the café?",
+      "Who comes to the café?",
+      "What does Nikos drink?",
+      "What do the two friends talk about?",
+      "Do they go home happy?"
+    ]
+  },
+  "trip": {
+    title: "A trip to the sea",
+    sentences: [
+      "Anna and Nikos go to the sea.",
+      "In summer the weather is hot and the sky is blue.",
+      "They take the bus and arrive at the beach.",
+      "The beach is big and has lots of sand.",
+      "The sea is blue and clear.",
+      "Anna puts on sunscreen and wears her hat.",
+      "Anna swims, Nikos reads.",
+      "A child plays with a ball near the water.",
+      "At noon they eat fish and salad.",
+      "They drink cold water and eat an ice cream.",
+      "«The ice cream is very tasty!» says Anna.",
+      "Nikos takes photos with his phone.",
+      "In the afternoon the sun sets and the sky turns red.",
+      "In the evening they return home tired.",
+      "They say: «It was a beautiful day!»"
+    ],
+    questions: [
+      "Do Anna and Nikos go to the sea?",
+      "How is the weather in summer?",
+      "How do they get to the beach?",
+      "Is the sea clear?",
+      "What does Anna do?",
+      "What do they eat at noon?",
+      "What do they eat for dessert?",
+      "What does Nikos do with his phone?",
+      "How does the sky become in the afternoon?",
+      "Do they return home tired?"
+    ]
+  },
+  "meet": {
+    title: "Nice to meet you",
+    sentences: [
+      "Giannis is a student.",
+      "He lives in Athens with two friends.",
+      "Today he meets a girl, Sofia.",
+      "Sofia is a student and is reading a book.",
+      "«Hi! What's your name?» he asks.",
+      "«My name is Sofia. And yours?»",
+      "«My name is Giannis. Where are you from?»",
+      "«I'm from Thessaloniki, but I live here.»",
+      "«What do you study?» asks Giannis.",
+      "«I study history. I like it a lot,» says Sofia.",
+      "«I study history too!» says Giannis happily.",
+      "They sit on a bench and talk about books.",
+      "Sofia wants to go to the museum on Saturday.",
+      "«Shall we go to the museum together?» asks Giannis.",
+      "Sofia says «yes» and smiles."
+    ],
+    questions: [
+      "Is Giannis a student?",
+      "Where does Giannis live?",
+      "How many friends does he live with?",
+      "What is her name?",
+      "Where is Sofia from?",
+      "Does Sofia live in Thessaloniki now?",
+      "What does Sofia study?",
+      "What does Sofia want to do on Saturday?",
+      "Does Giannis go with her?",
+      "Do they become friends?"
+    ]
+  },
+  "shop": {
+    title: "Shopping at the supermarket",
+    sentences: [
+      "Eleni goes to the supermarket.",
+      "She wants to buy bread, milk and apples.",
+      "The supermarket is big and clean.",
+      "It has many fruits, vegetables and cheeses.",
+      "The bread is fresh and the milk is cold.",
+      "The apples are red and sweet.",
+      "Eleni also takes a kilo of tomatoes.",
+      "She also wants a little cheese for dinner.",
+      "At the cash desk she pays ten euros.",
+      "The gentleman at the cash desk says: «Good morning!»",
+      "«Would you like a bag?» asks the gentleman.",
+      "«Yes, thank you,» says Eleni.",
+      "Eleni puts the things in her bag.",
+      "She returns home and cooks.",
+      "In the evening she eats with her family and everyone is happy."
+    ],
+    questions: [
+      "Where does Eleni go?",
+      "What does she want to buy?",
+      "Is the supermarket small?",
+      "What does the supermarket have?",
+      "Is the bread fresh?",
+      "How much does she pay at the cash desk?",
+      "What does the gentleman at the cash desk say?",
+      "What does the gentleman ask?",
+      "Where does Eleni put the things?",
+      "Does she cook at home?"
+    ]
+  },
+  "family": {
+    title: "Petros's family",
+    sentences: [
+      "Petros's family is big.",
+      "He has two siblings, a brother and a sister.",
+      "His brother is ten years old and his sister is small.",
+      "His father is a teacher and his mother is a doctor.",
+      "They live in a house near the sea.",
+      "The house has a small garden with flowers.",
+      "The grandfather sits in the garden and reads the newspaper.",
+      "On Sunday they all eat together.",
+      "The grandmother makes tasty food.",
+      "The table is full of bread, cheese and salad.",
+      "After the meal, they play cards and laugh.",
+      "Petros plays with his dog in the garden.",
+      "The mother brings dessert and coffee.",
+      "Everyone tells stories and sings.",
+      "Petros loves his family."
+    ],
+    questions: [
+      "Is Petros's family big?",
+      "How many siblings does Petros have?",
+      "How old is his brother?",
+      "What does his father do?",
+      "What does his mother do?",
+      "Where do they live?",
+      "What does the garden have?",
+      "Does the grandfather read the newspaper?",
+      "What do they do after the meal?",
+      "Does Petros love his family?"
+    ]
+  },
+  "work": {
+    title: "A work day",
+    sentences: [
+      "Markos wakes up at seven.",
+      "He drinks a glass of water and eats breakfast.",
+      "For breakfast he eats bread with cheese and an apple.",
+      "He goes to work by bicycle.",
+      "He works in an office in the center.",
+      "The office is small but bright.",
+      "At ten he drinks a coffee with his colleagues.",
+      "At two he eats a sandwich.",
+      "After the meal he writes letters and talks on the phone.",
+      "In the afternoon he talks with the customers.",
+      "At six he returns home.",
+      "At home he cooks and eats with his wife.",
+      "After the meal he reads a book.",
+      "In the evening he watches television and goes to sleep early.",
+      "He is tired but happy."
+    ],
+    questions: [
+      "What time does Markos wake up?",
+      "What does he eat for breakfast?",
+      "How does he go to work?",
+      "Where is his office?",
+      "Is the office big?",
+      "What does he drink at ten?",
+      "What does he eat at two?",
+      "Does he talk with the customers in the afternoon?",
+      "What does he do in the evening?",
+      "Is he tired but happy?"
+    ]
+  },
+  "gym": {
+    title: "At the exercise class",
+    sentences: [
+      "Natasha goes to the exercise class.",
+      "The gym is big and bright.",
+      "The teacher says: «Good morning! Are we ready?»",
+      "«Raise your hands high,» says the teacher.",
+      "Natasha raises her hands and breathes slowly.",
+      "«Now turn your head right and left,» she says.",
+      "«Bend your knees and lower your body,» she says.",
+      "Natasha bends her knees and keeps her back straight.",
+      "«Stretch your legs and shoulders,» says the teacher.",
+      "Natasha stretches her legs and feels good.",
+      "Then the teacher says: «Lift one leg.»",
+      "Natasha lifts her leg and counts to ten.",
+      "«Very nice! Now breathe deeply,» says the teacher.",
+      "At the end everyone claps and Natasha smiles.",
+      "Natasha wants to come again next week."
+    ],
+    questions: [
+      "Where does Natasha go?",
+      "Is the gym small?",
+      "What does the teacher say first?",
+      "What does Natasha do with her hands?",
+      "What does Natasha turn?",
+      "Does Natasha bend her knees?",
+      "What does she do with one leg?",
+      "Does she want to come again?"
+    ]
+  },
+  "a2-chalkidiki": {
+    title: "A day in Halkidiki",
+    sentences: [
+      "On Friday evening, Markos and Eleni packed their suitcases.",
+      "On Saturday morning they woke up early and took the car.",
+      "«Shall we go to Halkidiki?» asked Eleni.",
+      "«Yes, but I want a quiet beach,» answered Markos.",
+      "The road was long, but the view was beautiful.",
+      "They stopped in a small village for coffee and buns.",
+      "After two hours they arrived at a beach with sand and clear water.",
+      "There were no people, only two fishermen and a dog.",
+      "«Perfect! We'll stay here all day,» said Markos.",
+      "They swam, played with the dog and read books.",
+      "At noon they opened the basket and ate bread, cheese and tomatoes.",
+      "In the afternoon the sun became stronger, so they left early.",
+      "On the way back they talked about the next trip.",
+      "«Next time we'll bring our friends too,» said Eleni.",
+      "They arrived home late at night, tired but happy."
+    ],
+    questions: [
+      "Where did Markos and Eleni go?",
+      "When did they pack their suitcases?",
+      "Did they take the bus?",
+      "What did Markos want?",
+      "How was the view on the road?",
+      "Did they arrive at a beach with people?",
+      "Who was at the beach?",
+      "What did they do at noon?",
+      "Why did they leave early?",
+      "Will they bring their friends next time?"
+    ]
+  },
+  "a2-modiano": {
+    title: "Saturday at the Modiano market",
+    sentences: [
+      "On Saturday morning Eleni went to the big market of the city.",
+      "She wanted to buy cheeses, olives and spices for dinner.",
+      "In the Modiano market there are many stalls with fruit, fish and meat.",
+      "«Good morning! What will you take?» asked the merchant.",
+      "«I want half a kilo of feta and a few olives,» said Eleni.",
+      "The merchant gave her the cheese and suggested a new variety.",
+      "«Try this cheese with honey,» he told her.",
+      "Eleni tasted it and liked it very much.",
+      "Then she bought tomatoes, cucumbers, onions and oregano.",
+      "At the last stall she found fresh bread and a bottle of oil.",
+      "«How much do they all cost?» she asked.",
+      "«Fifteen euros,» answered the merchant with a smile.",
+      "Eleni paid, thanked him and filled her bag.",
+      "In the evening she cooked for her friends and everyone said the food was tasty.",
+      "«Next time we'll go to the market together,» said Giorgos."
+    ],
+    questions: [
+      "Where did Eleni go on Saturday?",
+      "What did she want to buy?",
+      "Are there stalls with fish at Modiano?",
+      "What did Eleni ask the merchant for?",
+      "Did the merchant suggest something new?",
+      "What did she taste the cheese with?",
+      "What did she buy afterwards?",
+      "How much did she pay for everything?",
+      "Did she cook in the evening?",
+      "What did her friends say about the food?"
+    ]
+  },
+  "a2-plumber": {
+    title: "The plumber comes",
+    sentences: [
+      "Last night the pipe in the bathroom broke.",
+      "The water was running everywhere and the kitchen filled with water.",
+      "Nikos immediately called the owner.",
+      "«Good evening, Mr Giannis. We have a problem with the pipe,» he said.",
+      "«Don't worry, I'll send the plumber right away,» answered the owner.",
+      "Half an hour later the bell rang.",
+      "It was Mr Pavlos, the plumber, with a big toolbox.",
+      "He looked at the pipe and said: «The problem is small.»",
+      "He changed a tap and stopped the leak in twenty minutes.",
+      "«How much will it cost?» asked Nikos.",
+      "«The owner will pay for it,» answered the plumber.",
+      "Nikos thanked him and called the owner again.",
+      "«Everything is fine now. Thank you very much!» he told him.",
+      "«Next time we'll be more careful,» said the owner and laughed.",
+      "In the evening Nikos made a hot tea and calmed down."
+    ],
+    questions: [
+      "What broke in the bathroom?",
+      "Where was the water running?",
+      "Who did Nikos call?",
+      "Will the owner send someone?",
+      "How long passed until the bell rang?",
+      "What did the plumber bring?",
+      "Was the problem big?",
+      "What did the plumber change?",
+      "Who will pay?",
+      "Did Nikos drink tea in the evening?"
+    ]
+  },
+  "a2-taverna": {
+    title: "Evening at the taverna",
+    sentences: [
+      "On Friday evening Markos and Petra went out with friends.",
+      "They went to a taverna next to the sea.",
+      "The owner welcomed them with a big smile.",
+      "«Welcome! What will you drink?» he asked.",
+      "«We'll take a bottle of wine and water,» answered Petra.",
+      "We ordered many meze dishes to share.",
+      "We brought tzatziki, village salad, stuffed vegetables and squid.",
+      "Everyone tasted a little of everything and laughed a lot.",
+      "«This tzatziki is the best in town,» said Giorgos.",
+      "After the meal they drank coffee and talked about their holidays.",
+      "The sea was quiet and the fishermen's lights were shining.",
+      "«Next time we'll bring Anna too,» said Markos.",
+      "The bill was small, so they also left a tip.",
+      "They greeted the owner and promised to come again.",
+      "They returned home late, happy and full."
+    ],
+    questions: [
+      "Who did Markos and Petra go out with?",
+      "Where did they go?",
+      "How did the owner welcome them?",
+      "What will they drink?",
+      "Did we order meze dishes?",
+      "Which dishes did they bring?",
+      "What did Giorgos say about the tzatziki?",
+      "What did they do after the meal?",
+      "Did they leave a tip?",
+      "What did they promise the owner?"
+    ]
+  },
+  "a2-ktel": {
+    title: "The bus to Ioannina",
+    sentences: [
+      "On Sunday morning Petros took the KTEL bus to Ioannina.",
+      "The trip lasts about five hours.",
+      "He sat next to an elderly lady with a basket.",
+      "«Are you going to Ioannina?» he asked her politely.",
+      "«Yes, I'm going to my daughter. She lives there with her family,» she answered.",
+      "«Is it a nice city?» asked Petros.",
+      "«Very nice! It has a big lake and old castles,» she said.",
+      "They talked about the history of the city and about food.",
+      "At a stop the bus stopped for fifteen minutes.",
+      "Petros bought coffee and buns for himself and the lady.",
+      "«Thank you very much! You are very polite,» she told him.",
+      "When they arrived, she gave him her phone number.",
+      "«If you come again, call me,» she said smiling.",
+      "Petros got off the bus and looked at the lake.",
+      "He understood that the trip was short, but the people made it beautiful."
+    ],
+    questions: [
+      "Where did Petros go on Sunday?",
+      "How many hours does the trip last?",
+      "Where did he sit on the bus?",
+      "Did he talk with an elderly lady?",
+      "Where is the lady going?",
+      "What does the city have?",
+      "For how long did the bus stop?",
+      "What did Petros buy at the stop?",
+      "Did the lady give him her phone number?",
+      "How was the trip for Petros?"
+    ]
+  }
+};
+
+Object.keys(STORY_EN).forEach((id) => {
+  const st = STORIES.find((x) => x.id === id);
+  const en = STORY_EN[id];
+  if (!st || !en) return;
+  if (en.title) st.titleEn = en.title;
+  (en.sentences || []).forEach((txt, i) => { if (st.sentences[i] && !st.sentences[i].en) st.sentences[i].en = txt; });
+  (en.questions || []).forEach((txt, i) => { if (st.questions[i] && !st.questions[i].en) st.questions[i].en = txt; });
+});
+
+
 /* =========================================================
    state
    ========================================================= */
+/* =========================================================
+   i18n — interface language (he / en)
+   ========================================================= */
+const UI_STRINGS = {
+  he: {
+    skip: 'דלג לתוכן',
+    appTitle: 'יוונית בקלות',
+    appSubtitle: 'לימוד יוונית בשיטת TPRS — סיפור, הבנה, דיבור',
+    libraryBtn: '📚 מאגר',
+    settingsBtn: '⚙️ הגדרות',
+    step1: 'סיפור והקראה',
+    step2: 'שאלות ותשובות',
+    step3: 'ספרו את הסיפור',
+    step1Of3: 'שלב 1 מתוך 3',
+    step2Of3: 'שלב 2 מתוך 3',
+    step3Of3: 'שלב 3 מתוך 3',
+    s1Title: 'קוראים סיפור ביוונית — ומבינים הכול',
+    s1Desc: 'בשיטת TPRS מתחילים מסיפור קצר ופשוט. הקשיבו להקראה, עקבו אחרי המשפט המסומן, ולחצו על כל מילה כדי לגלות את המשמעות שלה.',
+    s2Title: 'שאלות הבנה — עונים כאן, מיד',
+    s2Desc: 'שאלה אחת בכל פעם. הקשיבו לשאלה ביוונית, ענו בקול או בהקלדה — וקבלו משוב מיד. אפשר לחזור אחורה, לדלג קדימה ולחזור על השאלות.',
+    s3Title: 'ספרו את הסיפור בעצמכם',
+    s3Desc: 'ספרו את הסיפור שוב, במילים שלכם וביוונית. אפשר לדבר למיקרופון כמה משפטים ברצף, או להקליד. בסיום נבדוק יחד מה כבר זוכרים ומה אפשר לשפר.',
+    levelLabel: 'רמת קושי',
+    levelAll: 'הכל',
+    levelA0: 'A0 · צעד ראשון',
+    levelA1: 'A1 · מתחילים',
+    levelA2: 'A2 · מתקדמים',
+    levelShort: 'רמה',
+    levelAllShort: 'הכל',
+    rateLabel: 'קצב',
+    readBtn: '<span class="ico">▶</span> הקרא סיפור',
+    stopBtn: '<span class="ico">■</span> עצור',
+    showTranslation: 'תרגום לעברית',
+    tipSentences: 'טיפ: לחיצה על מספר המשפט מקריאה רק אותו משפט. לחיצה על מילה פותחת פירוש, תעתיק והשמעה.',
+    nextToQuestions: 'המשך לשלב 2 — שאלות ותשובות',
+    newStoryTitle: '✨ סיפור חדש',
+    newStoryDesc: 'בחרו נושא וניצור סיפור. בלי מפתח API נבחר סיפור מהמאגר; עם מפתח — ניצור סיפור חדש לגמרי.',
+    newStoryBtn: 'צור סיפור חדש',
+    libraryTitleShort: '📚 מאגר הסיפורים',
+    openLibraryBtn: 'פתח את המאגר',
+    randomBtn: '🎲 סיפור אקראי',
+    pasteSummary: '📝 הדבקת סיפור משלך',
+    pasteTitleLabel: 'כותרת (לא חובה)',
+    pasteTitlePh: 'לדוגמה: הסיפור שלי על טיול',
+    pasteTextLabel: 'טקסט ביוונית',
+    pasteTextPh: 'Γράφω μια μικρή ιστορία…',
+    loadPasteBtn: 'טען את הסיפור',
+    aiEnrichBtn: '✨ הוסף תרגום ושאלות עם AI',
+    pasteHint: 'אפשר להדביק 5–8 משפטים פשוטים. מילים מוכרות יקבלו פירוש מהמאגר המקומי; עם מפתח API אפשר להעשיר את הכול אוטומטית.',
+    speakQuestion: '🔊 השמע שאלה',
+    revealAnswer: '👁 הצג תשובה',
+    typedPh: 'או הקלידו את התשובה ביוונית…',
+    checkBtn: 'בדוק תשובה',
+    prev: 'הקודם',
+    next: 'הבא',
+    finish: 'סיום',
+    restartQuiz: 'התחל את השאלות מחדש',
+    backToStory: 'חזרה לסיפור',
+    nextToRetell: 'המשך לשלב 3 — ספרו את הסיפור',
+    backToQuestions: 'חזרה לשאלות',
+    questionOf: 'שאלה {i} מתוך {n}',
+    noQuestions: 'אין שאלות',
+    yesNo: 'כן / לא',
+    whQuestion: 'שאלת הבנה',
+    wordEyebrow: 'מילה מהסיפור',
+    speakWord: '🔊 השמע מילה',
+    speakSentenceBtn: '🔉 השמע את המשפט',
+    close: 'סגירה',
+    settingsTitle: '⚙️ הגדרות',
+    settingsDesc: 'האפליקציה עובדת לגמרי גם בלי מפתח. מפתח API פותח יצירת סיפורים חדשים ללא הגבלה (OpenAI או Google Gemini).',
+    providerLabel: 'ספק AI',
+    keyLabel: 'מפתח API',
+    keyPh: 'sk-… או AIza…',
+    modelLabel: 'מודל (לא חובה)',
+    ttsVoiceLabel: 'קול הקראה — OpenAI TTS',
+    voiceNova: 'nova — נשית, טבעית וחמה',
+    voiceOnyx: 'onyx — גברית, עמוקה',
+    voiceAlloy: 'alloy — ניטרלית, מאוזנת',
+    voiceShimmer: 'shimmer — נשית, עדינה',
+    voiceEcho: 'echo — גברית, צעירה',
+    voiceFable: 'fable — ניטרלית, סיפורית',
+    ttsHint: 'כשספק ה־AI הוא OpenAI ומפתח תקין הוזן, ההקראה משתמשת ב־OpenAI TTS (מודל tts-1) בקול ובקצב שנבחרו. בלי מפתח או בשגיאת רשת — הקראה מובנית של הדפדפן (el-GR).',
+    privacyHint: '🔒 המפתח נשמר רק בדפדפן שלכם (localStorage) ונשלח ישירות לספק שבחרתם. אין שרת ביניים.',
+    ttsModeLabel: 'מצב הקראה:',
+    browserVoiceLabel: 'קול הדפדפן:',
+    refreshVoices: 'רענן רשימת קולות',
+    saveBtn: 'שמירה',
+    clearKeyBtn: 'מחיקת מפתח',
+    libraryTitle: '📚 מאגר הסיפורים',
+    libraryDesc: 'בחרו סיפור כדי להתחיל שיעור חדש. הסיפורים המובנים מסודרים לפי נושא.',
+    fromLibrary: 'מהמאגר',
+    customStory: 'סיפור אישי',
+    sentencesUnit: 'משפטים',
+    wordsUnit: 'מילים',
+    questionsUnit: 'שאלות',
+    playSentence: 'הקרא משפט {n}',
+    noQuestionsHint: 'לסיפור הזה אין שאלות. אפשר להוסיף סיפור אחר מהמאגר.',
+    translationPending: 'התרגום לאנגלית יתווסף בקרוב',
+    langSwitchedEn: 'הממשק עבר לאנגלית.',
+    langSwitchedHe: 'הממשק עבר לעברית.',
+    micAnswer: 'לחצו על המיקרופון וענו ביוונית',
+    micRetell: 'לחצו על המיקרופון וספרו את הסיפור — אפשר כמה משפטים ברצף',
+    micTypeInstead: 'הדפדפן לא תומך בזיהוי דיבור — הקלידו את התשובה',
+    micTypeRetell: 'הדפדפן לא תומך בזיהוי דיבור — הקלידו את הסיפור',
+    listening: 'מקשיב… דברו יוונית',
+    listeningStory: 'מקשיב… ספרו את הסיפור, ואז עצרו',
+    micDenied: 'אין הרשאת מיקרופון. אשרו גישה בדפדפן ונסו שוב.',
+    micNoSpeech: 'לא שמעתי. נסו שוב, קרוב יותר למיקרופון.',
+    micNetwork: 'זיהוי הדיבור דורש חיבור לאינטרנט.',
+    micStopped: 'ההקלטה נעצרה. נסו שוב.',
+    micStartFail: 'לא הצלחתי להפעיל את המיקרופון.',
+    micUnsupported: 'הדפדפן לא תומך בזיהוי דיבור. אפשר להקליד את התשובה.',
+    micUnsupportedStory: 'הדפדפן לא תומך בזיהוי דיבור. אפשר להקליד את הסיפור.',
+    praise: ['מעולה!', 'יופי!', 'כל הכבוד!', 'נהדר!', 'מצוין!', 'איזה כיף!'],
+    fbCorrect: 'הבנת את הסיפור.',
+    fbFullAnswer: 'התשובה המלאה:',
+    fbSpeakAnswer: '🔊 השמע את התשובה',
+    fbUnknown: 'לא הצלחתי לזהות את התשובה.',
+    fbUnknownHint: 'נסו שוב, לאט יותר, או הקלידו את התשובה. תשובה אפשרית:',
+    fbSpeak: '🔊 השמע',
+    fbAlmost: 'כמעט! 💛',
+    fbYnYes: 'השאלה הזאת מצפה ל־«כן».',
+    fbYnNo: 'השאלה הזאת מצפה ל־«לא».',
+    fbWhHint: 'כמעט! נסו לכלול את המילה המרכזית מהסיפור.',
+    fbPossible: 'תשובה אפשרית:',
+    fbEmptyTitle: 'לא שמעתי כלום 🙉',
+    fbEmptyBody: 'נסו שוב — דברו לאט וברור, או הקלידו את התשובה.',
+    revealTitle: 'התשובה האפשרית:',
+    typedEmpty: 'הקלידו תשובה ביוונית, או השתמשו במיקרופון.',
+    doneTitle: 'סיימת את השאלות!',
+    doneScore: 'ענית נכון על {ok} מתוך {total} שאלות ({pct}%).',
+    doneGreat: 'מדהים! אתם מבינים את הסיפור מצוין.',
+    doneGood: 'יפה מאוד! עוד קצת תרגול וזה מושלם.',
+    doneOk: 'כל הכבוד שהגעתם עד כאן — חזרה על הסיפור תעזור מאוד.',
+    doneReview: 'חזור לשאלות',
+    doneRetell: 'המשך לשלב 3 — ספרו את הסיפור',
+    retellLabel: 'הסיפור שלכם ביוונית',
+    retellPh: 'Ξεκινάω την ιστορία…',
+    evalBtn: '🧪 הערך את הסיפור שלי',
+    clearBtn: 'נקה',
+    covTitle: '✅ כיסוי העלילה: {pct}%',
+    covBody: 'זיהינו {ok} מתוך {total} נקודות מפתח, ו-{vOk} מתוך {vTotal} פעלים מרכזיים. זו השוואה מקומית — שום דבר לא נשלח החוצה.',
+    statCoverage: 'כיסוי העלילה',
+    statPoints: 'נקודות מפתח',
+    statVerbs: 'פעלים מרכזיים',
+    remembered: 'נקודות שזכרת',
+    missed: 'נקודות שחסרו',
+    rememberedEmpty: 'עוד לא זוהו מילות מפתח. נסו לספר שוב עם השמות והפעלים מהסיפור.',
+    missedEmpty: 'זכרת הכול — כל הכבוד!',
+    originalStory: 'הסיפור המקורי',
+    yourVersion: 'הגרסה שלך',
+    retellHint: 'רוצים ביקורת מפורטת על דקדוק, זמנים ואוצר מילים? הוסיפו מפתח API בהגדרות ונסו שוב.',
+    aiTitle: '🧑‍🏫 ביקורת על הסיפור שלך',
+    aiLoading: '⏳ שולח את הסיפור לבדיקה…',
+    aiChecking: 'בודק את הסיפור…',
+    aiFail: 'הביקורת עם AI לא הצליחה — מציג השוואה מקומית.',
+    retellEmpty: 'ספרו או הקלידו קודם את הסיפור שלכם.',
+    cleared: 'הסיפור נוקה.',
+    libraryEmpty: 'אין עדיין סיפורים ברמת {lvl}. סגרו את החלון ולחצו "צור סיפור חדש" — עם מפתח API ניצור סיפור חדש ברמה הזו.',
+    libLoad: 'טען',
+    libDelete: 'מחיקת הסיפור',
+    libPersonal: 'אישי',
+    libraryCountAll: '{n} סיפורים זמינים — {builtin} מובנים{extra}.',
+    libraryCountLevel: '{n} סיפורים ברמת {lvl} (מתוך {total}).',
+    extraPersonal: ' ועוד {n} אישיים',
+    showingStories: 'מציג {n} סיפורים ברמת {lvl}',
+    showingAll: 'מציג את כל {n} הסיפורים',
+    storyDeleted: 'הסיפור נמחק מהמאגר.',
+    noStoriesLevel: 'אין סיפורים ברמה הזו עדיין. צרו סיפור חדש עם AI.',
+    noBuiltinLevel: 'אין סיפור מובנה ברמת {lvl}. הוסיפו מפתח API כדי ליצור סיפור חדש ברמה הזו.',
+    pickedFromLibrary: 'נבחר סיפור מהמאגר. הוסיפו מפתח API כדי ליצור סיפורים ללא הגבלה.',
+    newStoryReady: 'סיפור חדש מוכן! 🎉',
+    storyGenFail: 'לא הצלחתי ליצור סיפור: {err}',
+    randomLoaded: 'נטען סיפור אקראי 🎲',
+    pasteEmpty: 'הדביקו קודם טקסט ביוונית.',
+    pasteNoSentences: 'לא זיהיתי משפטים ביוונית. נסו שוב עם 5–8 משפטים.',
+    pasteLoaded: 'הסיפור נטען. לחיצה על מילה תפתח פירוש מהמילוןון.',
+    aiKeyNeeded: 'כדי להשתמש ב־AI צריך מפתח API בהגדרות.',
+    enrichDone: 'הסיפור הועשר בתרגום, במילוןון ובשאלות ✨',
+    errorPrefix: 'שגיאה: {msg}',
+    unknownError: 'לא ידועה',
+    loading: 'טוען…',
+    savedToast: 'ההגדרות נשמרו.',
+    keyCleared: 'המפתח נמחק מהדפדפן.',
+    keyMissing: 'הזינו מפתח API.',
+    noKey: 'חסר מפתח API',
+    ttsModeOpenai: 'OpenAI TTS · מודל tts-1 · קול {voice}',
+    ttsModeBrowser: 'הקראה מובנית של הדפדפן',
+    voiceHintOpenai: 'הקראה: OpenAI TTS (קול {voice}) — עם גיבוי אוטומטי לקול הדפדפן.',
+    voiceHintNoSynth: 'אין מנוע הקראה בדפדפן. הוסיפו מפתח OpenAI בהגדרות להקראה באיכות גבוהה.',
+    voiceHintVoice: 'קול הקראה: {name}',
+    voiceHintInstall: 'טיפ: להתקנת קול יווני — הגדרות המערכת ← שפה ודיבור ← הוספת יוונית.',
+    voiceInfoFound: 'נמצא קול יווני: {name} ({lang})',
+    voiceInfoMissing: 'לא נמצא קול יווני מותקן — ההקראה תנסה קול ברירת מחדל.',
+    voiceInfoNoSynth: 'הדפדפן הזה לא תומך בהקראה קולית.',
+    noSpeechSupport: 'אין מנוע הקראה זמין בדפדפן הזה.',
+    noGreekVoiceToast: 'לא נמצא קול יווני בדפדפן. להתקנה: הגדרות המערכת ← שפה ודיבור. לחלופין הוסיפו מפתח OpenAI בהגדרות.',
+    ttsFail: '🔴 הקראה באיכות OpenAI נכשלה — {msg}. עוברים לקול הדפדפן.',
+    audioBlocked: '🔇 הדפדפן חסם ניגון אודיו. לחצו שוב על הכפתור, בדקו שעוצמת השמע פתוחה, או נסו ללחוץ על הדף לפני ההקראה.',
+    wordMissing: 'המילה הזאת עדיין לא במילוןון שלנו. נסו להסיק אותה מההקשר — או הוסיפו מפתח API כדי לקבל תרגום אוטומטי.',
+    genLevelHintAll: 'בלי סינון: הסיפור החדש ייווצר ברמת A1 כברירת מחדל.',
+    genLevelHintLevel: 'הסיפור החדש ייווצר ברמת {lvl}.',
+    subjectGeneral: 'כללי'
+  },
+  en: {
+    skip: 'Skip to content',
+    appTitle: 'Greek, Made Easy',
+    appSubtitle: 'Learn Greek with TPRS — story, understanding, speaking',
+    libraryBtn: '📚 Library',
+    settingsBtn: '⚙️ Settings',
+    step1: 'Story & listening',
+    step2: 'Questions & answers',
+    step3: 'Retell the story',
+    step1Of3: 'Step 1 of 3',
+    step2Of3: 'Step 2 of 3',
+    step3Of3: 'Step 3 of 3',
+    s1Title: 'Read a Greek story — and understand it all',
+    s1Desc: 'In TPRS we start with a short, simple story. Listen to the narration, follow the highlighted sentence, and tap any word to discover what it means.',
+    s2Title: 'Comprehension questions — answer right here',
+    s2Desc: 'One question at a time. Listen to the Greek question, answer by voice or by typing, and get instant feedback. You can go back, skip ahead and repeat the questions.',
+    s3Title: 'Retell the story yourself',
+    s3Desc: 'Tell the story again in your own words, in Greek. You can speak several sentences in a row, or type. Then we will check what you remembered and what can improve.',
+    levelLabel: 'Level',
+    levelAll: 'All',
+    levelA0: 'A0 · First steps',
+    levelA1: 'A1 · Beginner',
+    levelA2: 'A2 · Intermediate',
+    levelShort: 'Level',
+    levelAllShort: 'All',
+    rateLabel: 'Speed',
+    readBtn: '<span class="ico">▶</span> Read the story',
+    stopBtn: '<span class="ico">■</span> Stop',
+    showTranslation: 'Show translation',
+    tipSentences: 'Tip: tap a sentence number to hear just that sentence. Tap a word for its meaning, transliteration and audio.',
+    nextToQuestions: 'Continue to step 2 — questions',
+    newStoryTitle: '✨ New story',
+    newStoryDesc: 'Pick a topic and we will create a story. Without an API key we pick one from the library; with a key we generate a brand-new story.',
+    newStoryBtn: 'Create a new story',
+    libraryTitleShort: '📚 Story library',
+    openLibraryBtn: 'Open the library',
+    randomBtn: '🎲 Random story',
+    pasteSummary: '📝 Paste your own story',
+    pasteTitleLabel: 'Title (optional)',
+    pasteTitlePh: 'For example: my trip story',
+    pasteTextLabel: 'Greek text',
+    pasteTextPh: 'Γράφω μια μικρή ιστορία…',
+    loadPasteBtn: 'Load the story',
+    aiEnrichBtn: '✨ Add translation & questions with AI',
+    pasteHint: 'You can paste 5–8 simple sentences. Known words get a gloss from the local dictionary; with an API key everything can be enriched automatically.',
+    speakQuestion: '🔊 Play the question',
+    revealAnswer: '👁 Show answer',
+    typedPh: 'Or type your answer in Greek…',
+    checkBtn: 'Check answer',
+    prev: 'Previous',
+    next: 'Next',
+    finish: 'Finish',
+    restartQuiz: 'Restart the questions',
+    backToStory: 'Back to the story',
+    nextToRetell: 'Continue to step 3 — retell the story',
+    backToQuestions: 'Back to the questions',
+    questionOf: 'Question {i} of {n}',
+    noQuestions: 'No questions',
+    yesNo: 'Yes / No',
+    whQuestion: 'Comprehension question',
+    wordEyebrow: 'A word from the story',
+    speakWord: '🔊 Play the word',
+    speakSentenceBtn: '🔉 Play the sentence',
+    close: 'Close',
+    settingsTitle: '⚙️ Settings',
+    settingsDesc: 'The app works fully without a key. An API key unlocks unlimited new stories (OpenAI or Google Gemini).',
+    providerLabel: 'AI provider',
+    keyLabel: 'API key',
+    keyPh: 'sk-… or AIza…',
+    modelLabel: 'Model (optional)',
+    ttsVoiceLabel: 'Narration voice — OpenAI TTS',
+    voiceNova: 'nova — female, natural and warm',
+    voiceOnyx: 'onyx — male, deep',
+    voiceAlloy: 'alloy — neutral, balanced',
+    voiceShimmer: 'shimmer — female, soft',
+    voiceEcho: 'echo — male, young',
+    voiceFable: 'fable — neutral, storytelling',
+    ttsHint: 'When the provider is OpenAI and a valid key is set, narration uses OpenAI TTS (model tts-1) with the chosen voice and speed. Without a key or on a network error — the browser built-in Greek voice (el-GR).',
+    privacyHint: '🔒 The key is stored only in your browser (localStorage) and sent directly to the provider you chose. No middle server.',
+    ttsModeLabel: 'Narration mode:',
+    browserVoiceLabel: 'Browser voice:',
+    refreshVoices: 'Refresh voice list',
+    saveBtn: 'Save',
+    clearKeyBtn: 'Delete key',
+    libraryTitle: '📚 Story library',
+    libraryDesc: 'Pick a story to start a new lesson. Built-in stories are grouped by topic.',
+    fromLibrary: 'From the library',
+    customStory: 'Your story',
+    sentencesUnit: 'sentences',
+    wordsUnit: 'words',
+    questionsUnit: 'questions',
+    playSentence: 'Play sentence {n}',
+    noQuestionsHint: 'This story has no questions. You can load another story from the library.',
+    translationPending: 'English translation coming soon',
+    langSwitchedEn: 'The interface is now in English.',
+    langSwitchedHe: 'The interface is now in Hebrew.',
+    micAnswer: 'Tap the mic and answer in Greek',
+    micRetell: 'Tap the mic and tell the story — several sentences in a row',
+    micTypeInstead: 'Your browser does not support speech recognition — type your answer',
+    micTypeRetell: 'Your browser does not support speech recognition — type the story',
+    listening: 'Listening… speak Greek',
+    listeningStory: 'Listening… tell the story, then stop',
+    micDenied: 'Microphone permission denied. Allow access in your browser and try again.',
+    micNoSpeech: 'I did not hear anything. Try again, closer to the microphone.',
+    micNetwork: 'Speech recognition needs an internet connection.',
+    micStopped: 'Recording stopped. Try again.',
+    micStartFail: 'Could not start the microphone.',
+    micUnsupported: 'Your browser does not support speech recognition. You can type your answer.',
+    micUnsupportedStory: 'Your browser does not support speech recognition. You can type the story.',
+    praise: ['Excellent!', 'Great!', 'Well done!', 'Awesome!', 'Perfect!', 'Nice work!'],
+    fbCorrect: 'You understood the story.',
+    fbFullAnswer: 'Full answer:',
+    fbSpeakAnswer: '🔊 Play the answer',
+    fbUnknown: 'I could not recognize an answer.',
+    fbUnknownHint: 'Try again, more slowly, or type your answer. A possible answer:',
+    fbSpeak: '🔊 Play',
+    fbAlmost: 'Almost! 💛',
+    fbYnYes: 'This question expects «Ναι» (yes).',
+    fbYnNo: 'This question expects «Όχι» (no).',
+    fbWhHint: 'Almost! Try to include the key word from the story.',
+    fbPossible: 'Possible answer:',
+    fbEmptyTitle: 'I did not hear anything 🙉',
+    fbEmptyBody: 'Try again — speak slowly and clearly, or type your answer.',
+    revealTitle: 'Possible answer:',
+    typedEmpty: 'Type an answer in Greek, or use the microphone.',
+    doneTitle: 'You finished the questions!',
+    doneScore: 'You answered {ok} of {total} questions correctly ({pct}%).',
+    doneGreat: 'Amazing! You understand the story really well.',
+    doneGood: 'Very good! A little more practice and it is perfect.',
+    doneOk: 'Well done for getting here — re-reading the story will help a lot.',
+    doneReview: 'Back to the questions',
+    doneRetell: 'Continue to step 3 — retell the story',
+    retellLabel: 'Your story in Greek',
+    retellPh: 'Ξεκινάω την ιστορία…',
+    evalBtn: '🧪 Evaluate my story',
+    clearBtn: 'Clear',
+    covTitle: '✅ Story coverage: {pct}%',
+    covBody: 'We found {ok} of {total} key points and {vOk} of {vTotal} key verbs. This is a local comparison — nothing leaves your browser.',
+    statCoverage: 'Story coverage',
+    statPoints: 'Key points',
+    statVerbs: 'Key verbs',
+    remembered: 'Points you remembered',
+    missed: 'Points you missed',
+    rememberedEmpty: 'No key words found yet. Try retelling with the names and verbs from the story.',
+    missedEmpty: 'You remembered everything — well done!',
+    originalStory: 'The original story',
+    yourVersion: 'Your version',
+    retellHint: 'Want detailed feedback on grammar, tenses and vocabulary? Add an API key in Settings and try again.',
+    aiTitle: '🧑‍🏫 Feedback on your story',
+    aiLoading: '⏳ Sending your story for review…',
+    aiChecking: 'Checking your story…',
+    aiFail: 'AI feedback failed — showing the local comparison.',
+    retellEmpty: 'First tell or type your story.',
+    cleared: 'Story cleared.',
+    libraryEmpty: 'No stories at level {lvl} yet. Close this window and tap “Create a new story” — with an API key we can generate one at this level.',
+    libLoad: 'Load',
+    libDelete: 'Delete story',
+    libPersonal: 'personal',
+    libraryCountAll: '{n} stories available — {builtin} built-in{extra}.',
+    libraryCountLevel: '{n} stories at level {lvl} (of {total}).',
+    extraPersonal: ' and {n} personal',
+    showingStories: 'Showing {n} stories at level {lvl}',
+    showingAll: 'Showing all {n} stories',
+    storyDeleted: 'Story deleted from the library.',
+    noStoriesLevel: 'No stories at this level yet. Create a new one with AI.',
+    noBuiltinLevel: 'No built-in story at level {lvl}. Add an API key to create one at this level.',
+    pickedFromLibrary: 'Picked a story from the library. Add an API key to generate unlimited stories.',
+    newStoryReady: 'A new story is ready! 🎉',
+    storyGenFail: 'Could not create a story: {err}',
+    randomLoaded: 'Loaded a random story 🎲',
+    pasteEmpty: 'Paste some Greek text first.',
+    pasteNoSentences: 'I could not find Greek sentences. Try again with 5–8 sentences.',
+    pasteLoaded: 'Story loaded. Tap a word to see its gloss from the dictionary.',
+    aiKeyNeeded: 'To use AI you need an API key in Settings.',
+    enrichDone: 'Story enriched with translation, glossary and questions ✨',
+    errorPrefix: 'Error: {msg}',
+    unknownError: 'unknown',
+    loading: 'Loading…',
+    savedToast: 'Settings saved.',
+    keyCleared: 'The key was deleted from this browser.',
+    keyMissing: 'Enter an API key.',
+    noKey: 'Missing API key',
+    ttsModeOpenai: 'OpenAI TTS · model tts-1 · voice {voice}',
+    ttsModeBrowser: 'Built-in browser narration',
+    voiceHintOpenai: 'Narration: OpenAI TTS (voice {voice}) — with automatic fallback to the browser voice.',
+    voiceHintNoSynth: 'No narration engine in this browser. Add an OpenAI key in Settings for high-quality audio.',
+    voiceHintVoice: 'Narration voice: {name}',
+    voiceHintInstall: 'Tip: to install a Greek voice — system settings → language & speech → add Greek.',
+    voiceInfoFound: 'Greek voice found: {name} ({lang})',
+    voiceInfoMissing: 'No Greek voice installed — narration will try a default voice.',
+    voiceInfoNoSynth: 'This browser does not support speech synthesis.',
+    noSpeechSupport: 'No narration engine is available in this browser.',
+    noGreekVoiceToast: 'No Greek voice found in the browser. To install one: system settings → language & speech. Alternatively add an OpenAI key in Settings.',
+    ttsFail: '🔴 OpenAI narration failed — {msg}. Switching to the browser voice.',
+    audioBlocked: '🔇 The browser blocked audio playback. Tap the button again, check the volume, or tap the page before playing.',
+    wordMissing: 'This word is not in our dictionary yet. Try to infer it from context — or add an API key to get an automatic translation.',
+    genLevelHintAll: 'No filter: new stories are created at level A1 by default.',
+    genLevelHintLevel: 'The new story will be created at level {lvl}.',
+    subjectGeneral: 'General'
+  }
+};
+
+function t(key, vars) {
+  const table = UI_STRINGS[state.lang] || UI_STRINGS.he;
+  let s = table[key];
+  if (s === undefined) s = UI_STRINGS.he[key];
+  if (s === undefined) return key;
+  if (typeof s !== 'string') return s;
+  return vars ? s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m)) : s;
+}
+
+function applyDir() {
+  const en = state.lang === 'en';
+  document.documentElement.lang = en ? 'en' : 'he';
+  document.documentElement.dir = en ? 'ltr' : 'rtl';
+  if (document.body) document.body.dir = en ? 'ltr' : 'rtl';
+  $$('[data-lang]').forEach((b) => {
+    const on = b.dataset.lang === state.lang;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+function applyStaticI18n() {
+  $$('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
+  $$('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+  $$('[data-i18n-ph]').forEach((el) => { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
+  $$('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+}
+
+function setLang(lang, opts = {}) {
+  state.lang = lang === 'en' ? 'en' : 'he';
+  applyDir();
+  applyStaticI18n();
+  renderTopics();
+  renderLevelFilter();
+  updateLibraryCount();
+  if (state.story) {
+    state.quiet = true;
+    state.retell.resultHtml = '';
+    renderStory();
+    renderQuiz();
+    renderRetell();
+    state.quiet = false;
+  }
+  refreshVoices();
+  if (!opts.silent) {
+    saveStore();
+    toast(t(state.lang === 'en' ? 'langSwitchedEn' : 'langSwitchedHe'));
+  }
+}
+
 const STORE_KEY = 'tprs-greek-v1';
 
 const state = {
@@ -1843,6 +3472,8 @@ const state = {
   showHe: true,
   topic: 'cafe',
   level: 'all',
+  lang: 'he',
+  quiet: false,
   wordCtx: { word: '', sentence: '' },
   quiz: { i: 0, results: [], done: false },
   retell: { text: '', resultHtml: '' },
@@ -1869,6 +3500,7 @@ function loadStore() {
     if (d && typeof d.rate === 'number' && d.rate > 0) state.rate = d.rate;
     if (d && typeof d.showHe === 'boolean') state.showHe = d.showHe;
     if (d && ['all', 'A0', 'A1', 'A2'].includes(d.level)) state.level = d.level;
+    if (d && (d.lang === 'en' || d.lang === 'he')) state.lang = d.lang;
     if (d && d.storyId) state.storyId = d.storyId;
   } catch (e) { /* storage unavailable or corrupt */ }
 }
@@ -1881,6 +3513,7 @@ function saveStore() {
       rate: state.rate,
       showHe: state.showHe,
       level: state.level,
+      lang: state.lang,
       storyId: state.story ? state.story.id : null
     }));
   } catch (e) { /* ignore quota errors */ }
@@ -1897,8 +3530,9 @@ function filteredStories() {
 }
 
 function topicLabel(story) {
-  const t = TOPICS.find((x) => x.id === story.topic);
-  return t ? t.label : (story.topic || 'כללי');
+  const tp = TOPICS.find((x) => x.id === story.topic);
+  if (!tp) return story.topic || t('subjectGeneral');
+  return state.lang === 'en' ? (tp.en || tp.label) : tp.label;
 }
 
 /* =========================================================
@@ -1922,7 +3556,7 @@ function storyGloss(story) {
   const g = {};
   (story.words || []).forEach((w) => {
     const k = norm(w.el);
-    if (k && w.he) g[k] = { he: w.he, tr: w.tr || '' };
+    if (k && w.he) g[k] = { he: w.he, tr: w.tr || '', en: w.en || '', tr_en: w.tr_en || translitEl(w.el) };
   });
   return g;
 }
@@ -2191,7 +3825,7 @@ function notifyTtsError(err) {
   if (now - lastTtsErrorAt < 12000) return;
   lastTtsErrorAt = now;
   const msg = (err && err.message) ? err.message : 'שגיאה לא ידועה';
-  toast('🔴 הקראה באיכות OpenAI נכשלה — ' + msg + '. עוברים לקול הדפדפן.', 'error');
+  toast(t('ttsFail', { msg }), 'error');
 }
 
 let lastAudioBlockedAt = 0;
@@ -2200,25 +3834,25 @@ function notifyAudioBlocked() {
   const now = Date.now();
   if (now - lastAudioBlockedAt < 15000) return;
   lastAudioBlockedAt = now;
-  toast('🔇 הדפדפן חסם ניגון אודיו. לחצו שוב על הכפתור, בדקו שעוצמת השמע פתוחה, או נסו ללחוץ על הדף לפני ההקראה.', 'error');
+  toast(t('audioBlocked'), 'error');
 }
 
 function updateTtsMode() {
   const el = $('#ttsMode');
   if (el) {
     el.textContent = useOpenAiTts()
-      ? `OpenAI TTS · מודל tts-1 · קול ${ttsVoiceName()}`
-      : 'הקראה מובנית של הדפדפן';
+      ? t('ttsModeOpenai', { voice: ttsVoiceName() })
+      : t('ttsModeBrowser');
   }
   const hint = $('#voiceHint');
   if (hint) {
     if (useOpenAiTts()) {
-      hint.textContent = `הקראה: OpenAI TTS (קול ${ttsVoiceName()}) — עם גיבוי אוטומטי לקול הדפדפן.`;
+      hint.textContent = t('voiceHintOpenai', { voice: ttsVoiceName() });
     } else if (!synth) {
-      hint.textContent = 'אין מנוע הקראה בדפדפן. הוסיפו מפתח OpenAI בהגדרות להקראה באיכות גבוהה.';
+      hint.textContent = t('voiceHintNoSynth');
     } else {
       const v = greekVoice();
-      hint.textContent = v ? `קול הקראה: ${v.name}` : 'טיפ: להתקנת קול יווני — הגדרות המערכת ← שפה ודיבור ← הוספת יוונית.';
+      hint.textContent = v ? t('voiceHintVoice', { name: v.name }) : t('voiceHintInstall');
     }
   }
 }
@@ -2226,14 +3860,14 @@ function updateTtsMode() {
 function refreshVoices() {
   if (!synth) {
     const vi = $('#voiceInfo');
-    if (vi) vi.textContent = 'הדפדפן הזה לא תומך בהקראה קולית.';
+    if (vi) vi.textContent = t('voiceInfoNoSynth');
     updateTtsMode();
     return;
   }
   voices = synth.getVoices() || [];
   const v = greekVoice();
   const info = $('#voiceInfo');
-  if (info) info.textContent = v ? `נמצא קול יווני: ${v.name} (${v.lang})` : 'לא נמצא קול יווני מותקן — ההקראה תנסה קול ברירת מחדל.';
+  if (info) info.textContent = v ? t('voiceInfoFound', { name: v.name, lang: v.lang }) : t('voiceInfoMissing');
   updateTtsMode();
 }
 
@@ -2383,10 +4017,10 @@ function highlight(i) {
 
 async function readStory(rate) {
   if (!state.story) return;
-  if (!synth && !useOpenAiTts()) { toast('אין מנוע הקראה זמין בדפדפן הזה.', 'error'); return; }
+  if (!synth && !useOpenAiTts()) { toast(t('noSpeechSupport'), 'error'); return; }
   if (!useOpenAiTts() && synth && !greekVoice() && !warnedNoVoice) {
     warnedNoVoice = true;
-    toast('לא נמצא קול יווני בדפדפן. להתקנה: הגדרות המערכת ← שפה ודיבור. לחלופין הוסיפו מפתח OpenAI בהגדרות.', 'error');
+    toast(t('noGreekVoiceToast'), 'error');
   }
   cancelAllSpeech();
   const my = ++speakToken;
@@ -2422,25 +4056,26 @@ function wordsHTML(text, si) {
 }
 
 function sentenceHTML(sn, i) {
+  const tr = state.lang === 'en' ? (sn.en || t('translationPending')) : (sn.he || '');
   return `<li class="sentence" data-i="${i}">
-    <button class="idx" type="button" aria-label="הקרא משפט ${i + 1}">${i + 1}</button>
+    <button class="idx" type="button" aria-label="${esc(t('playSentence', { n: i + 1 }))}">${i + 1}</button>
     <div class="stext">
       <div class="el">${wordsHTML(sn.el, i)}</div>
-      ${sn.he ? `<div class="he">${esc(sn.he)}</div>` : ''}
+      ${tr ? `<div class="he">${esc(tr)}</div>` : ''}
     </div>
   </li>`;
 }
 
 function renderStory() {
   const s = state.story;
-  $('#storyTopic').textContent = s.custom ? 'סיפור אישי' : 'מהמאגר · ' + topicLabel(s);
+  $('#storyTopic').textContent = s.custom ? t('customStory') : t('fromLibrary') + ' · ' + topicLabel(s);
   $('#storyTitleEl').textContent = s.titleEl;
-  $('#storyTitleHe').textContent = s.titleHe || '';
+  $('#storyTitleHe').textContent = state.lang === 'en' ? (s.titleEn || s.titleEl || t('translationPending')) : (s.titleHe || '');
   const tags = [
     `<span class="tag">${esc(s.level || 'A1')}</span>`,
-    `<span class="tag">${s.sentences.length} משפטים</span>`,
-    `<span class="tag">${state.allWords.length} מילים</span>`,
-    `<span class="tag">${(s.questions || []).length} שאלות</span>`
+    `<span class="tag">${s.sentences.length} ${esc(t('sentencesUnit'))}</span>`,
+    `<span class="tag">${state.allWords.length} ${esc(t('wordsUnit'))}</span>`,
+    `<span class="tag">${(s.questions || []).length} ${esc(t('questionsUnit'))}</span>`
   ];
   $('#storyMeta').innerHTML = tags.join('');
   $('#sentences').innerHTML = s.sentences.map(sentenceHTML).join('');
@@ -2455,8 +4090,8 @@ function updateScore() {
 }
 
 function renderTopics() {
-  $('#topics').innerHTML = TOPICS.map((t) =>
-    `<button class="chip ${state.topic === t.id ? 'is-active' : ''}" type="button" data-topic="${t.id}">${esc(t.label)}</button>`
+  $('#topics').innerHTML = TOPICS.map((tp) =>
+    `<button class="chip ${state.topic === tp.id ? 'is-active' : ''}" type="button" data-topic="${tp.id}">${esc(state.lang === 'en' ? (tp.en || tp.label) : tp.label)}</button>`
   ).join('');
 }
 
@@ -2469,18 +4104,18 @@ function renderLevelFilter() {
   const hint = $('#genLevelHint');
   if (hint) {
     hint.textContent = state.level === 'all'
-      ? 'בלי סינון: הסיפור החדש ייווצר ברמת A1 כברירת מחדל.'
-      : `הסיפור החדש ייווצר ברמת ${state.level}.`;
+      ? t('genLevelHintAll')
+      : t('genLevelHintLevel', { lvl: state.level });
   }
 }
 
 function updateLibraryCount() {
   const total = allStories().length;
   const shown = filteredStories().length;
-  const extra = state.custom.length ? ` ועוד ${state.custom.length} אישיים` : '';
+  const extra = state.custom.length ? t('extraPersonal', { n: state.custom.length }) : '';
   $('#libraryCount').textContent = state.level === 'all'
-    ? `${total} סיפורים זמינים — ${STORIES.length} מובנים${extra}.`
-    : `${shown} סיפורים ברמת ${state.level} (מתוך ${total}).`;
+    ? t('libraryCountAll', { n: total, builtin: STORIES.length, extra })
+    : t('libraryCountLevel', { n: shown, lvl: state.level, total });
 }
 
 /* =========================================================
@@ -2505,10 +4140,14 @@ function openWord(word, sentence) {
   cancelAllSpeech();
   const entry = lookupWord(word);
   $('#wWord').textContent = word;
-  $('#wTr').textContent = entry && entry.tr ? entry.tr : '';
-  $('#wHe').textContent = entry && entry.he
-    ? entry.he
-    : 'המילה הזאת עדיין לא במילוןון שלנו. נסו להסיק אותה מההקשר — או הוסיפו מפתח API כדי לקבל תרגום אוטומטי.';
+  $('#wTr').textContent = entry
+    ? (state.lang === 'en' ? (entry.tr_en || entry.tr || '') : (entry.tr || ''))
+    : '';
+  if (entry && (entry.he || entry.en)) {
+    $('#wHe').textContent = state.lang === 'en' ? (entry.en || entry.he) : (entry.he || entry.en);
+  } else {
+    $('#wHe').textContent = t('wordMissing');
+  }
   if (sentence) {
     $('#wSentenceWrap').hidden = false;
     $('#wSentence').textContent = sentence;
@@ -2562,9 +4201,9 @@ function renderQuiz() {
   if (!total) {
     body.hidden = false;
     doneBox.hidden = true;
-    $('#quizCounter').textContent = 'אין שאלות';
+    $('#quizCounter').textContent = t('noQuestions');
     $('#quizEl').textContent = '—';
-    $('#quizHe').textContent = 'לסיפור הזה אין שאלות. אפשר להוסיף סיפור אחר מהמאגר.';
+    $('#quizHe').textContent = t('noQuestionsHint');
     $('#quizBar').style.width = '0%';
     return;
   }
@@ -2574,22 +4213,20 @@ function renderQuiz() {
   body.hidden = false;
   doneBox.hidden = true;
   const q = qs[state.quiz.i];
-  $('#quizCounter').textContent = `שאלה ${state.quiz.i + 1} מתוך ${total}`;
+  $('#quizCounter').textContent = t('questionOf', { i: state.quiz.i + 1, n: total });
   $('#quizBar').style.width = `${(state.quiz.i / total) * 100}%`;
   $('#quizEl').textContent = q.el;
-  $('#quizHe').textContent = q.he || '';
-  $('#quizType').textContent = q.type === 'yn' ? 'כן / לא' : 'שאלת הבנה';
+  $('#quizHe').textContent = state.lang === 'en' ? (q.en || '') : (q.he || '');
+  $('#quizType').textContent = q.type === 'yn' ? t('yesNo') : t('whQuestion');
   $('#btnQuizPrev').disabled = state.quiz.i === 0;
-  $('#btnQuizNext').textContent = state.quiz.i === total - 1 ? 'סיום' : 'הבא';
+  $('#btnQuizNext').textContent = state.quiz.i === total - 1 ? t('finish') : t('next');
   $('#transcript').textContent = '';
   $('#transcript').classList.remove('is-interim');
   $('#typedAnswer').value = '';
   const fb = $('#feedback');
   fb.className = 'feedback';
   fb.innerHTML = '';
-  $('#micLabel').textContent = micSupported()
-    ? 'לחצו על המיקרופון וענו ביוונית'
-    : 'הדפדפן לא תומך בזיהוי דיבור — הקלידו את התשובה';
+  $('#micLabel').textContent = micSupported() ? t('micAnswer') : t('micTypeInstead');
   renderDots();
   updateScore();
 }
@@ -2600,7 +4237,7 @@ function renderDots() {
     const r = state.quiz.results[i];
     const cls = r ? (r.ok ? 'ok' : 'bad') : '';
     const now = i === state.quiz.i ? 'now' : '';
-    return `<button class="dot ${cls} ${now}" type="button" data-dot="${i}" aria-label="שאלה ${i + 1}"></button>`;
+    return `<button class="dot ${cls} ${now}" type="button" data-dot="${i}" aria-label="${esc(t('questionOf', { i: i + 1, n: qs.length }))}"></button>`;
   }).join('');
 }
 
@@ -2612,20 +4249,18 @@ function renderQuizDone() {
   $('#quizBody').hidden = true;
   const box = $('#quizDone');
   box.hidden = false;
-  const msg = pct >= 80 ? 'מדהים! אתם מבינים את הסיפור מצוין.'
-    : pct >= 50 ? 'יפה מאוד! עוד קצת תרגול וזה מושלם.'
-      : 'כל הכבוד שהגעתם עד כאן — חזרה על הסיפור תעזור מאוד.';
+  const msg = pct >= 80 ? t('doneGreat') : pct >= 50 ? t('doneGood') : t('doneOk');
   box.innerHTML = `<div class="done-box">
     <div class="big">${pct >= 80 ? '🏆' : pct >= 50 ? '🎉' : '💪'}</div>
-    <h3>סיימת את השאלות!</h3>
-    <p>ענית נכון על ${ok} מתוך ${total} שאלות (${pct}%).</p>
-    <p>${msg}</p>
+    <h3>${esc(t('doneTitle'))}</h3>
+    <p>${esc(t('doneScore', { ok, total, pct }))}</p>
+    <p>${esc(msg)}</p>
     <div class="row" style="justify-content:center;margin-top:16px">
-      <button class="btn" type="button" id="btnDoneReview">חזור לשאלות</button>
-      <button class="btn primary" type="button" id="btnDoneRetell">המשך לשלב 3 — ספרו את הסיפור</button>
+      <button class="btn" type="button" id="btnDoneReview">${esc(t('doneReview'))}</button>
+      <button class="btn primary" type="button" id="btnDoneRetell">${esc(t('doneRetell'))}</button>
     </div>
   </div>`;
-  $('#quizCounter').textContent = 'סיום';
+  $('#quizCounter').textContent = t('finish');
   $('#quizBar').style.width = '100%';
   const review = $('#btnDoneReview');
   if (review) review.addEventListener('click', () => {
@@ -2635,7 +4270,7 @@ function renderQuizDone() {
   });
   const retellBtn = $('#btnDoneRetell');
   if (retellBtn) retellBtn.addEventListener('click', () => goStep(3));
-  speak('Μπράβο!', { rate: 0.95 });
+  if (!state.quiet) speak('Μπράβο!', { rate: 0.95 });
 }
 
 function quizGo(d) {
@@ -2682,34 +4317,34 @@ function evaluateAnswer(q, said) {
 
 function showFeedback(q, res) {
   const fb = $('#feedback');
-  const praise = pick(['מעולה!', 'יופי!', 'כל הכבוד!', 'נהדר!', 'מצוין!', 'איזה כיף!']);
+  const praise = pick(t('praise'));
   if (res.ok) {
     fb.className = 'feedback ok show';
-    fb.innerHTML = `<div class="fb-title">✅ ${praise} הבנת את הסיפור.</div>
-      <div class="ans-line">התשובה המלאה: <span class="el" dir="ltr">${esc(q.answer)}</span></div>
+    fb.innerHTML = `<div class="fb-title">✅ ${esc(praise)} ${esc(t('fbCorrect'))}</div>
+      <div class="ans-line">${esc(t('fbFullAnswer'))} <span class="el" dir="ltr">${esc(q.answer)}</span></div>
       <div class="row" style="margin-top:8px">
-        <button class="btn sm" type="button" data-speak="${esc(q.answer)}">🔊 השמע את התשובה</button>
+        <button class="btn sm" type="button" data-speak="${esc(q.answer)}">${esc(t('fbSpeakAnswer'))}</button>
       </div>`;
     speak(q.answer, { rate: 0.9 });
     return;
   }
   if (res.why === 'unknown') {
     fb.className = 'feedback warn show';
-    fb.innerHTML = `<div class="fb-title">🤔 לא הצלחתי לזהות את התשובה.</div>
-      <div>נסו שוב, לאט יותר, או הקלידו את התשובה. תשובה אפשרית: <span class="el" dir="ltr">${esc(q.answer)}</span></div>
+    fb.innerHTML = `<div class="fb-title">🤔 ${esc(t('fbUnknown'))}</div>
+      <div>${esc(t('fbUnknownHint'))} <span class="el" dir="ltr">${esc(q.answer)}</span></div>
       <div class="row" style="margin-top:8px">
-        <button class="btn sm" type="button" data-speak="${esc(q.answer)}">🔊 השמע</button>
+        <button class="btn sm" type="button" data-speak="${esc(q.answer)}">${esc(t('fbSpeak'))}</button>
       </div>`;
     return;
   }
   const hint = q.type === 'yn'
-    ? (res.why === 'yn-yes' ? 'השאלה הזאת מצפה ל־«Όχι» (לא).' : 'השאלה הזאת מצפה ל־«Ναι» (כן).')
-    : 'כמעט! נסו לכלול את המילה המרכזית מהסיפור.';
+    ? (res.why === 'yn-yes' ? t('fbYnNo') : t('fbYnYes'))
+    : t('fbWhHint');
   fb.className = 'feedback warn show';
-  fb.innerHTML = `<div class="fb-title">כמעט! 💛</div>
-    <div>${hint} תשובה אפשרית: <span class="el" dir="ltr">${esc(q.answer)}</span></div>
+  fb.innerHTML = `<div class="fb-title">${esc(t('fbAlmost'))}</div>
+    <div>${esc(hint)} ${esc(t('fbPossible'))} <span class="el" dir="ltr">${esc(q.answer)}</span></div>
     <div class="row" style="margin-top:8px">
-      <button class="btn sm" type="button" data-speak="${esc(q.answer)}">🔊 השמע את התשובה</button>
+      <button class="btn sm" type="button" data-speak="${esc(q.answer)}">${esc(t('fbSpeakAnswer'))}</button>
     </div>`;
 }
 
@@ -2719,7 +4354,7 @@ function handleAnswer(q, text) {
   if (!said) {
     const fb = $('#feedback');
     fb.className = 'feedback warn show';
-    fb.innerHTML = '<div class="fb-title">לא שמעתי כלום 🙉</div><div>נסו שוב — דברו לאט וברור, או הקלידו את התשובה.</div>';
+    fb.innerHTML = `<div class="fb-title">${esc(t('fbEmptyTitle'))}</div><div>${esc(t('fbEmptyBody'))}</div>`;
     return;
   }
   const res = evaluateAnswer(q, said);
@@ -2744,14 +4379,14 @@ function stopMicUI() {
   const btn = $('#btnMic');
   if (btn) btn.classList.remove('is-listening');
   const label = $('#micLabel');
-  if (label && micSupported()) label.textContent = 'לחצו על המיקרופון וענו ביוונית';
+  if (label && micSupported()) label.textContent = t('micAnswer');
   const tr = $('#transcript');
   if (tr) tr.classList.remove('is-interim');
 }
 
 function toggleMic() {
   if (!SR) {
-    toast('הדפדפן לא תומך בזיהוי דיבור. אפשר להקליד את התשובה.', 'error');
+    toast(t('micUnsupported'), 'error');
     return;
   }
   if (listening) {
@@ -2773,7 +4408,7 @@ function toggleMic() {
 
   const btn = $('#btnMic');
   btn.classList.add('is-listening');
-  $('#micLabel').textContent = 'מקשיב… דברו יוונית';
+  $('#micLabel').textContent = t('listening');
   $('#transcript').textContent = '';
   $('#transcript').classList.add('is-interim');
   $('#feedback').className = 'feedback';
@@ -2799,13 +4434,13 @@ function toggleMic() {
   recog.onerror = (ev) => {
     stopMicUI();
     if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
-      toast('אין הרשאת מיקרופון. אשרו גישה בדפדפן ונסו שוב.', 'error');
+      toast(t('micDenied'), 'error');
     } else if (ev.error === 'no-speech') {
-      $('#micLabel').textContent = 'לא שמעתי. נסו שוב, קרוב יותר למיקרופון.';
+      $('#micLabel').textContent = t('micNoSpeech');
     } else if (ev.error === 'network') {
-      toast('זיהוי הדיבור דורש חיבור לאינטרנט.', 'error');
+      toast(t('micNetwork'), 'error');
     } else {
-      $('#micLabel').textContent = 'ההקלטה נעצרה. נסו שוב.';
+      $('#micLabel').textContent = t('micStopped');
     }
   };
 
@@ -2813,7 +4448,7 @@ function toggleMic() {
 
   try { recog.start(); } catch (e) {
     stopMicUI();
-    toast('לא הצלחתי להפעיל את המיקרופון.', 'error');
+    toast(t('micStartFail'), 'error');
   }
 }
 
@@ -2849,9 +4484,7 @@ function stopRetellMicUI() {
   if (btn) btn.classList.remove('is-listening');
   const lbl = $('#retellMicLabel');
   if (lbl) {
-    lbl.textContent = micSupported()
-      ? 'לחצו על המיקרופון וספרו את הסיפור — אפשר כמה משפטים ברצף'
-      : 'הדפדפן לא תומך בזיהוי דיבור — הקלידו את הסיפור';
+    lbl.textContent = micSupported() ? t('micRetell') : t('micTypeRetell');
   }
   const tr = $('#retellTranscript');
   if (tr) tr.classList.remove('is-interim');
@@ -2867,7 +4500,7 @@ function appendRetell(txt) {
 
 function toggleRetellMic() {
   if (!SR) {
-    toast('הדפדפן לא תומך בזיהוי דיבור. אפשר להקליד את הסיפור.', 'error');
+    toast(t('micUnsupportedStory'), 'error');
     return;
   }
   if (retellListening) {
@@ -2887,7 +4520,7 @@ function toggleRetellMic() {
   const btn = $('#btnRetellMic');
   if (btn) btn.classList.add('is-listening');
   const lbl = $('#retellMicLabel');
-  if (lbl) lbl.textContent = 'מקשיב… ספרו את הסיפור, ואז עצרו';
+  if (lbl) lbl.textContent = t('listeningStory');
   const tr = $('#retellTranscript');
   if (tr) { tr.textContent = ''; tr.classList.add('is-interim'); }
 
@@ -2907,25 +4540,25 @@ function toggleRetellMic() {
   retellRecog.onerror = (ev) => {
     stopRetellMicUI();
     if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
-      toast('אין הרשאת מיקרופון. אשרו גישה בדפדפן ונסו שוב.', 'error');
+      toast(t('micDenied'), 'error');
     } else if (ev.error === 'no-speech') {
       const l = $('#retellMicLabel');
-      if (l) l.textContent = 'לא שמעתי. נסו שוב, קרוב יותר למיקרופון.';
+      if (l) l.textContent = t('micNoSpeech');
     } else if (ev.error === 'network') {
-      toast('זיהוי הדיבור דורש חיבור לאינטרנט.', 'error');
+      toast(t('micNetwork'), 'error');
     }
   };
   retellRecog.onend = () => { stopRetellMicUI(); };
   try { retellRecog.start(); } catch (e) {
     stopRetellMicUI();
-    toast('לא הצלחתי להפעיל את המיקרופון.', 'error');
+    toast(t('micStartFail'), 'error');
   }
 }
 
 function clearRetell() {
   if (retellListening) { try { retellRecog && retellRecog.stop(); } catch (e) { /* noop */ } }
   resetRetell();
-  toast('הסיפור נוקה.');
+  toast(t('cleared'));
 }
 
 /* ---------- local evaluation (no API key) ---------- */
@@ -2953,7 +4586,7 @@ function retellKeyPoints(story) {
     fresh.sort((a, b) => b.length - a.length);
     fresh.slice(0, 2).forEach((w) => {
       const e = lookupWord(w);
-      points.push({ el: w, key: norm(w), he: e ? e.he : '', verb: isVerbForm(w) });
+      points.push({ el: w, key: norm(w), he: e ? e.he : '', en: e ? (e.en || '') : '', verb: isVerbForm(w) });
     });
   });
   return points;
@@ -2981,29 +4614,29 @@ function evaluateRetellLocal(text) {
   const vOk = verbs.filter((p) => p.hit).length;
   const remembered = hits.filter((p) => p.hit);
   const missed = hits.filter((p) => !p.hit);
-  const chip = (p, cls) => `<span class="k ${cls}" title="${esc(p.he || '')}">${esc(p.el)}</span>`;
+  const chip = (p, cls) => `<span class="k ${cls}" title="${esc(state.lang === 'en' ? (p.en || p.he || '') : (p.he || ''))}">${esc(p.el)}</span>`;
 
   const html = `
     <div class="feedback ok show">
-      <div class="fb-title">✅ כיסוי העלילה: ${pct}%</div>
-      <div>זיהינו ${ok} מתוך ${total} נקודות מפתח, ו-${vOk} מתוך ${verbs.length} פעלים מרכזיים. זו השוואה מקומית — שום דבר לא נשלח החוצה.</div>
+      <div class="fb-title">${esc(t('covTitle', { pct }))}</div>
+      <div>${esc(t('covBody', { ok, total, vOk, vTotal: verbs.length }))}</div>
     </div>
     <div class="retell-stats">
-      <div class="stat"><b>${pct}%</b><span>כיסוי העלילה</span></div>
-      <div class="stat"><b>${ok}/${total}</b><span>נקודות מפתח</span></div>
-      <div class="stat"><b>${vOk}/${verbs.length}</b><span>פעלים מרכזיים</span></div>
+      <div class="stat"><b>${pct}%</b><span>${esc(t('statCoverage'))}</span></div>
+      <div class="stat"><b>${ok}/${total}</b><span>${esc(t('statPoints'))}</span></div>
+      <div class="stat"><b>${vOk}/${verbs.length}</b><span>${esc(t('statVerbs'))}</span></div>
     </div>
-    <div class="fb-title">נקודות שזכרת</div>
-    <div class="keylist">${remembered.length ? remembered.map((p) => chip(p, 'ok')).join('') : '<span class="muted-sm">עוד לא זוהו מילות מפתח. נסו לספר שוב עם השמות והפעלים מהסיפור.</span>'}</div>
-    <div class="fb-title" style="margin-top:12px">נקודות שחסרו</div>
-    <div class="keylist">${missed.length ? missed.slice(0, 14).map((p) => chip(p, 'miss')).join('') : '<span class="muted-sm">זכרת הכול — כל הכבוד!</span>'}</div>
+    <div class="fb-title">${esc(t('remembered'))}</div>
+    <div class="keylist">${remembered.length ? remembered.map((p) => chip(p, 'ok')).join('') : `<span class="muted-sm">${esc(t('rememberedEmpty'))}</span>`}</div>
+    <div class="fb-title" style="margin-top:12px">${esc(t('missed'))}</div>
+    <div class="keylist">${missed.length ? missed.slice(0, 14).map((p) => chip(p, 'miss')).join('') : `<span class="muted-sm">${esc(t('missedEmpty'))}</span>`}</div>
     <div class="cmp">
-      <div class="fb-title">הסיפור המקורי</div>
+      <div class="fb-title">${esc(t('originalStory'))}</div>
       <div class="el" dir="ltr">${story.sentences.map((sn) => esc(sn.el)).join(' ')}</div>
-      <div class="fb-title" style="margin-top:10px">הגרסה שלך</div>
+      <div class="fb-title" style="margin-top:10px">${esc(t('yourVersion'))}</div>
       <div class="el" dir="ltr">${esc(text)}</div>
     </div>
-    <p class="hint">רוצים ביקורת מפורטת על דקדוק, זמנים ואוצר מילים? הוסיפו מפתח API בהגדרות ונסו שוב.</p>`;
+    <p class="hint">${esc(t('retellHint'))}</p>`;
   state.retell.resultHtml = html;
   const box = $('#retellResult');
   if (box) box.innerHTML = html;
@@ -3012,7 +4645,19 @@ function evaluateRetellLocal(text) {
 /* ---------- AI evaluation ---------- */
 function buildRetellPrompt(story, userText) {
   const original = (story.sentences || []).map((s) => s.el).join(' ');
-  return `You are a warm, encouraging Greek teacher for Hebrew-speaking beginners (A1/A2).
+  const he = state.lang !== 'en';
+  const sections = he
+    ? `1. מה טוב — 1-2 specific things they did well.
+2. דקדוק — for each clear error quote the incorrect form, give the correct form and a one-line explanation. If there are no clear errors, say so explicitly.
+3. זמנים — comment on present/past/future usage (the original is mostly present tense).
+4. אוצר מילים — 2-3 more natural Greek words or phrases from the story they could use.
+5. משפטים לשיפור — rewrite 2 of their sentences in natural Greek.`
+    : `1. What went well — 1-2 specific things they did well.
+2. Grammar — for each clear error quote the incorrect form, give the correct form and a one-line explanation. If there are no clear errors, say so explicitly.
+3. Tenses — comment on present/past/future usage (the original is mostly present tense).
+4. Vocabulary — 2-3 more natural Greek words or phrases from the story they could use.
+5. Sentences to improve — rewrite 2 of their sentences in natural Greek.`;
+  return `You are a warm, encouraging Greek teacher for ${he ? 'Hebrew' : 'English'}-speaking beginners (A1/A2).
 
 The original story the student read:
 """
@@ -3024,19 +4669,15 @@ The student retold the story in Greek:
 ${userText}
 """
 
-Write feedback in HEBREW, short and friendly (max ~200 words), with these sections and no markdown symbols:
-1. מה טוב — 1-2 specific things they did well.
-2. דקדוק — for each clear error quote the incorrect form, give the correct form and a one-line explanation. If there are no clear errors, say so explicitly.
-3. זמנים — comment on present/past/future usage (the original is mostly present tense).
-4. אוצר מילים — 2-3 more natural Greek words or phrases from the story they could use.
-5. משפטים לשיפור — rewrite 2 of their sentences in natural Greek.
+Write feedback in ${he ? 'HEBREW' : 'ENGLISH'}, short and friendly (max ~200 words), with these sections and no markdown symbols:
+${sections}
 
 Be gentle: do not invent mistakes. If the retelling is very short, encourage them to add details (who, where, what happened).`;
 }
 
 async function callAIText(prompt) {
   const { provider, key, model } = state.settings;
-  if (!key) throw new Error('חסר מפתח API');
+  if (!key) throw new Error(t('noKey'));
   if (provider === 'gemini') {
     const m = model || 'gemini-2.0-flash';
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(key)}`;
@@ -3064,7 +4705,7 @@ async function callAIText(prompt) {
       model: model || 'gpt-4o-mini',
       temperature: 0.6,
       messages: [
-        { role: 'system', content: 'You are a warm Greek teacher who gives short, practical feedback in Hebrew.' },
+        { role: 'system', content: 'You are a warm Greek teacher who gives short, practical feedback in ' + (state.lang === 'en' ? 'English.' : 'Hebrew.') },
         { role: 'user', content: prompt }
       ]
     })
@@ -3080,34 +4721,34 @@ async function callAIText(prompt) {
 async function evaluateRetellAI(text) {
   const box = $('#retellResult');
   const btn = $('#btnRetellEval');
-  if (btn) { btn.disabled = true; btn.textContent = 'בודק את הסיפור…'; }
-  if (box) box.innerHTML = '<div class="feedback warn show"><div class="fb-title">⏳ שולח את הסיפור לבדיקה…</div></div>';
+  if (btn) { btn.disabled = true; btn.textContent = t('aiChecking'); }
+  if (box) box.innerHTML = `<div class="feedback warn show"><div class="fb-title">${esc(t('aiLoading'))}</div></div>`;
   try {
     const out = await callAIText(buildRetellPrompt(state.story, text));
     const html = `<div class="feedback ok show">
-        <div class="fb-title">🧑‍🏫 ביקורת על הסיפור שלך</div>
+        <div class="fb-title">${esc(t('aiTitle'))}</div>
         <div style="white-space:pre-wrap">${esc(out)}</div>
       </div>
       <div class="cmp">
-        <div class="fb-title">הסיפור המקורי</div>
+        <div class="fb-title">${esc(t('originalStory'))}</div>
         <div class="el" dir="ltr">${state.story.sentences.map((sn) => esc(sn.el)).join(' ')}</div>
-        <div class="fb-title" style="margin-top:10px">הגרסה שלך</div>
+        <div class="fb-title" style="margin-top:10px">${esc(t('yourVersion'))}</div>
         <div class="el" dir="ltr">${esc(text)}</div>
       </div>`;
     state.retell.resultHtml = html;
     if (box) box.innerHTML = html;
   } catch (err) {
-    toast('הביקורת עם AI לא הצליחה — מציג השוואה מקומית.', 'error');
+    toast(t('aiFail'), 'error');
     evaluateRetellLocal(text);
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = '🧪 הערך את הסיפור שלי'; }
+    if (btn) { btn.disabled = false; btn.innerHTML = t('evalBtn'); }
   }
 }
 
 async function evaluateRetell() {
   const ta = $('#retellText');
   const text = (ta && ta.value ? ta.value : '').trim();
-  if (!text) { toast('ספרו או הקלידו קודם את הסיפור שלכם.', 'error'); return; }
+  if (!text) { toast(t('retellEmpty'), 'error'); return; }
   state.retell.text = text;
   if (state.settings.key) { await evaluateRetellAI(text); return; }
   evaluateRetellLocal(text);
@@ -3155,12 +4796,12 @@ Return ONLY valid JSON (no markdown, no commentary) with exactly this shape:
   "titleEl": "short Greek title",
   "titleHe": "Hebrew title",
   "level": "${lvl}",
-  "sentences": [{"el": "Greek sentence", "he": "Hebrew translation"}],
-  "words": [{"el": "Greek word as it appears", "he": "Hebrew meaning", "tr": "phonetic transliteration written in HEBREW letters"}],
-  "questions": [{"el": "Greek question", "he": "Hebrew translation", "answer": "short Greek model answer", "accept": ["2-4 lowercase Greek keywords without accents that a correct answer would contain"], "type": "yn" or "wh"}]
+  "sentences": [{"el": "Greek sentence", "he": "Hebrew translation", "en": "English translation"}],
+  "words": [{"el": "Greek word as it appears", "he": "Hebrew meaning", "en": "English meaning", "tr": "phonetic transliteration written in HEBREW letters"}],
+  "questions": [{"el": "Greek question", "he": "Hebrew translation", "en": "English translation", "answer": "short Greek model answer", "accept": ["2-4 lowercase Greek keywords without accents that a correct answer would contain"], "type": "yn" or "wh"}]
 }
 
-Rules for the fields: "accept" keywords must be lowercase Greek without accents. "tr" must use Hebrew letters only (for example קָפֶס). Question types: "yn" for yes/no questions, "wh" for who/what/where/when questions.`;
+Rules for the fields: every sentence and question needs both a Hebrew and an English translation (make the ${state.lang === 'en' ? 'ENGLISH' : 'HEBREW'} one the most natural and complete, since that is the learner's interface language). "accept" keywords must be lowercase Greek without accents. "tr" must use Hebrew letters only (for example קָפֶס). Question types: "yn" for yes/no questions, "wh" for who/what/where/when questions.`;
 }
 
 function buildEnrichPrompt(text, title) {
@@ -3173,17 +4814,17 @@ ${title ? `The student's title for it: "${title}".` : ''}
 Do NOT rewrite or reorder the Greek story. Keep every Greek sentence exactly as the student wrote it (same order, same wording). You may merge or split lines only if the original line breaks are clearly wrong.
 
 Produce:
-1. "sentences": each original Greek sentence with a Hebrew translation.
-2. "words": a glossary of 10-16 important content words from the story with Hebrew meaning and phonetic transliteration in HEBREW letters.
+1. "sentences": each original Greek sentence with a Hebrew translation and an English translation (the ${state.lang === 'en' ? 'ENGLISH' : 'HEBREW'} one must be the most natural and complete, since that is the learner's interface language).
+2. "words": a glossary of 10-16 important content words from the story with Hebrew meaning, English meaning and phonetic transliteration in HEBREW letters.
 3. "questions": 6-8 comprehension questions (TPRS circling): a mix of yes/no and who/what/where, all answerable from the story.
 
 Return ONLY valid JSON (no markdown, no commentary) with exactly this shape:
 {
   "titleEl": "the Greek title (use the student's title if it is in Greek, otherwise invent a short Greek title)",
   "titleHe": "Hebrew title",
-  "sentences": [{"el": "Greek sentence", "he": "Hebrew translation"}],
-  "words": [{"el": "Greek word as it appears", "he": "Hebrew meaning", "tr": "phonetic transliteration in HEBREW letters"}],
-  "questions": [{"el": "Greek question", "he": "Hebrew translation", "answer": "short Greek model answer", "accept": ["2-4 lowercase Greek keywords without accents"], "type": "yn" or "wh"}]
+  "sentences": [{"el": "Greek sentence", "he": "Hebrew translation", "en": "English translation"}],
+  "words": [{"el": "Greek word as it appears", "he": "Hebrew meaning", "en": "English meaning", "tr": "phonetic transliteration in HEBREW letters"}],
+  "questions": [{"el": "Greek question", "he": "Hebrew translation", "en": "English translation", "answer": "short Greek model answer", "accept": ["2-4 lowercase Greek keywords without accents"], "type": "yn" or "wh"}]
 }`;
 }
 
@@ -3243,7 +4884,7 @@ async function callGemini(prompt, key, model, level) {
 
 function callAI(prompt, level) {
   const { provider, key, model } = state.settings;
-  if (!key) throw new Error('חסר מפתח API');
+  if (!key) throw new Error(t('noKey'));
   return provider === 'gemini' ? callGemini(prompt, key, model, level) : callOpenAI(prompt, key, model, level);
 }
 
@@ -3252,21 +4893,22 @@ function normalizeStory(raw, fallbackTitle, level) {
 
   const sentences = (Array.isArray(raw.sentences) ? raw.sentences : [])
     .map((s) => (typeof s === 'string'
-      ? { el: s.trim(), he: '' }
-      : { el: String(s && s.el ? s.el : '').trim(), he: String(s && s.he ? s.he : '').trim() }))
+      ? { el: s.trim(), he: '', en: '' }
+      : { el: String(s && s.el ? s.el : '').trim(), he: String(s && s.he ? s.he : '').trim(), en: String(s && s.en ? s.en : '').trim() }))
     .filter((s) => s.el);
   if (!sentences.length) throw new Error('המודל לא החזיר משפטים');
 
   const words = (Array.isArray(raw.words) ? raw.words : [])
     .map((w) => (typeof w === 'string'
-      ? { el: w.trim(), he: '', tr: '' }
-      : { el: String(w && w.el ? w.el : '').trim(), he: String(w && w.he ? w.he : '').trim(), tr: String(w && w.tr ? w.tr : '').trim() }))
+      ? { el: w.trim(), he: '', en: '', tr: '', tr_en: '' }
+      : { el: String(w && w.el ? w.el : '').trim(), he: String(w && w.he ? w.he : '').trim(), en: String(w && w.en ? w.en : '').trim(), tr: String(w && w.tr ? w.tr : '').trim(), tr_en: String(w && w.tr_en ? w.tr_en : '').trim() }))
     .filter((w) => w.el && w.he);
 
   let questions = (Array.isArray(raw.questions) ? raw.questions : [])
     .map((q) => ({
       el: String(q && q.el ? q.el : '').trim(),
       he: String(q && q.he ? q.he : '').trim(),
+      en: String(q && q.en ? q.en : '').trim(),
       answer: String(q && q.answer ? q.answer : '').trim(),
       accept: (Array.isArray(q && q.accept) ? q.accept : (q && q.accept ? [q.accept] : []))
         .map((x) => norm(String(x))).filter(Boolean),
@@ -3290,6 +4932,7 @@ function normalizeStory(raw, fallbackTitle, level) {
     level: level || (['A0', 'A2'].includes(raw.level) ? raw.level : 'A1'),
     titleEl: String(raw.titleEl || 'Μια ιστορία').trim(),
     titleHe: String(raw.titleHe || fallbackTitle || 'סיפור חדש').trim(),
+    titleEn: String(raw.titleEn || raw.titleEl || '').trim(),
     sentences,
     words,
     questions,
@@ -3376,14 +5019,14 @@ async function newStory() {
   if (state.settings.key) {
     const old = btn.innerHTML;
     btn.disabled = true;
-    btn.textContent = 'יוצר סיפור…';
+    btn.textContent = t('loading');
     try {
       const story = await generateStory(topicLabel({ topic: state.topic }), genLevel);
       loadStory(story);
-      toast('סיפור חדש מוכן! 🎉');
+      toast(t('newStoryReady'));
       goStep(1);
     } catch (err) {
-      toast('לא הצלחתי ליצור סיפור: ' + (err && err.message ? err.message : 'שגיאה לא ידועה'), 'error');
+      toast(t('storyGenFail', { err: (err && err.message ? err.message : t('unknownError')) }), 'error');
     } finally {
       btn.disabled = false;
       btn.innerHTML = old;
@@ -3393,35 +5036,35 @@ async function newStory() {
   const pool = STORIES.filter((s) => s.topic === state.topic && levelMatches(s));
   const list = pool.length ? pool : STORIES.filter(levelMatches);
   if (!list.length) {
-    toast('אין סיפור מובנה ברמת ' + (state.level === 'all' ? 'A1' : state.level) + '. הוסיפו מפתח API כדי ליצור סיפור חדש ברמה הזו.', 'error');
+    toast(t('noBuiltinLevel', { lvl: state.level === 'all' ? 'A1' : state.level }), 'error');
     openSettings();
     return;
   }
   let others = list.filter((s) => !state.story || s.id !== state.story.id);
   if (!others.length) others = list;
   loadStory(pick(others));
-  toast('נבחר סיפור מהמאגר. הוסיפו מפתח API כדי ליצור סיפורים ללא הגבלה.');
+  toast(t('pickedFromLibrary'));
   goStep(1);
 }
 
 function randomStory() {
   const list = filteredStories();
   if (!list.length) {
-    toast('אין סיפורים ברמה הזו עדיין. צרו סיפור חדש עם AI.', 'error');
+    toast(t('noStoriesLevel'), 'error');
     return;
   }
   const others = list.filter((s) => !state.story || s.id !== state.story.id);
   loadStory(pick(others.length ? others : list));
-  toast('נטען סיפור אקראי 🎲');
+  toast(t('randomLoaded'));
   goStep(1);
 }
 
 function loadPasted() {
   const text = $('#pasteText').value.trim();
   const title = $('#pasteTitle').value.trim();
-  if (!text) { toast('הדביקו קודם טקסט ביוונית.', 'error'); return; }
+  if (!text) { toast(t('pasteEmpty'), 'error'); return; }
   const sents = splitSentences(text);
-  if (sents.length < 2) { toast('לא זיהיתי משפטים ביוונית. נסו שוב עם 5–8 משפטים.', 'error'); return; }
+  if (sents.length < 2) { toast(t('pasteNoSentences'), 'error'); return; }
   const story = {
     id: 'paste-' + Date.now(),
     topic: 'custom',
@@ -3435,29 +5078,29 @@ function loadPasted() {
   };
   story.questions = buildFallbackQuestions(story);
   loadStory(story);
-  toast('הסיפור נטען. לחיצה על מילה תפתח פירוש מהמילוןון.');
+  toast(t('pasteLoaded'));
   goStep(1);
 }
 
 async function enrichPasted() {
   const text = $('#pasteText').value.trim();
-  if (!text) { toast('הדביקו קודם טקסט ביוונית.', 'error'); return; }
+  if (!text) { toast(t('pasteEmpty'), 'error'); return; }
   if (!state.settings.key) {
-    toast('כדי להשתמש ב־AI צריך מפתח API בהגדרות.', 'error');
+    toast(t('aiKeyNeeded'), 'error');
     openSettings();
     return;
   }
   const btn = $('#btnAiEnrich');
   const old = btn.innerHTML;
   btn.disabled = true;
-  btn.textContent = 'מעשיר את הסיפור…';
+  btn.textContent = t('loading');
   try {
     const story = await enrichStory(text, $('#pasteTitle').value.trim());
     loadStory(story);
-    toast('הסיפור הועשר בתרגום, במילוןון ובשאלות ✨');
+    toast(t('enrichDone'));
     goStep(1);
   } catch (err) {
-    toast('שגיאה: ' + (err && err.message ? err.message : 'לא ידועה'), 'error');
+    toast(t('errorPrefix', { msg: (err && err.message ? err.message : t('unknownError')) }), 'error');
   } finally {
     btn.disabled = false;
     btn.innerHTML = old;
@@ -3470,19 +5113,20 @@ async function enrichPasted() {
 function renderLibrary() {
   const list = filteredStories();
   if (!list.length) {
-    $('#libraryList').innerHTML = `<p class="muted-sm" style="text-align:center;padding:14px 0">אין עדיין סיפורים ברמת ${esc(state.level === 'all' ? 'A1' : state.level)}. סגרו את החלון ולחצו "צור סיפור חדש" — עם מפתח API ניצור סיפור חדש ברמה הזו.</p>`;
+    $('#libraryList').innerHTML = `<p class="muted-sm" style="text-align:center;padding:14px 0">${esc(t('libraryEmpty', { lvl: state.level === 'all' ? 'A1' : state.level }))}</p>`;
     return;
   }
   $('#libraryList').innerHTML = list.map((s) => {
     const isCustom = !STORIES.some((b) => b.id === s.id);
+    const sub = state.lang === 'en' ? (s.titleEn || t('translationPending')) : (s.titleHe || '');
     return `<div class="lib-item">
       <div>
         <div class="t el" dir="ltr">${esc(s.titleEl)}</div>
-        <div class="s">${esc(s.titleHe || '')} · ${esc(s.level || 'A1')} · ${s.sentences.length} משפטים · ${esc(topicLabel(s))}${isCustom ? ' · אישי' : ''}</div>
+        <div class="s">${esc(sub)} · ${esc(s.level || 'A1')} · ${s.sentences.length} ${esc(t('sentencesUnit'))} · ${esc(topicLabel(s))}${isCustom ? ' · ' + esc(t('libPersonal')) : ''}</div>
       </div>
       <div class="acts">
-        <button class="btn sm primary" type="button" data-load="${esc(s.id)}">טען</button>
-        ${isCustom ? `<button class="btn sm" type="button" data-del="${esc(s.id)}" aria-label="מחיקת הסיפור">🗑</button>` : ''}
+        <button class="btn sm primary" type="button" data-load="${esc(s.id)}">${esc(t('libLoad'))}</button>
+        ${isCustom ? `<button class="btn sm" type="button" data-del="${esc(s.id)}" aria-label="${esc(t('libDelete'))}">🗑</button>` : ''}
       </div>
     </div>`;
   }).join('');
@@ -3509,7 +5153,7 @@ function saveSettings() {
   saveStore();
   refreshVoices();
   updateTtsMode();
-  toast('ההגדרות נשמרו.');
+  toast(t('savedToast'));
   closeOverlay('settingsModal');
 }
 
@@ -3518,7 +5162,7 @@ function clearKey() {
   $('#setKey').value = '';
   saveStore();
   updateTtsMode();
-  toast('המפתח נמחק מהדפדפן.');
+  toast(t('keyCleared'));
 }
 
 /* =========================================================
@@ -3551,17 +5195,17 @@ function revealAnswer() {
   cancelAllSpeech();
   const fb = $('#feedback');
   fb.className = 'feedback ok show';
-  fb.innerHTML = `<div class="fb-title">התשובה האפשרית:</div>
+  fb.innerHTML = `<div class="fb-title">${esc(t('revealTitle'))}</div>
     <div class="ans-line el" dir="ltr">${esc(q.answer)}</div>
     <div class="row" style="margin-top:8px">
-      <button class="btn sm" type="button" data-speak="${esc(q.answer)}">🔊 השמע</button>
+      <button class="btn sm" type="button" data-speak="${esc(q.answer)}">${esc(t('fbSpeak'))}</button>
     </div>`;
   speak(q.answer, { rate: 0.9 });
 }
 
 function checkTyped() {
   const v = $('#typedAnswer').value.trim();
-  if (!v) { toast('הקלידו תשובה ביוונית, או השתמשו במיקרופון.', 'error'); return; }
+  if (!v) { toast(t('typedEmpty'), 'error'); return; }
   $('#transcript').textContent = v;
   handleAnswer(currentQuestion(), v);
 }
@@ -3617,7 +5261,7 @@ function onGlobalClick(e) {
     } else {
       openLibrary();
       const n = filteredStories().length;
-      if (n) toast(state.level === 'all' ? `מציג את כל ${n} הסיפורים` : `מציג ${n} סיפורים ברמת ${state.level}`);
+      if (n) toast(state.level === 'all' ? t('showingAll', { n }) : t('showingStories', { n, lvl: state.level }));
     }
     return;
   }
@@ -3653,11 +5297,13 @@ function onGlobalClick(e) {
     saveStore();
     renderLibrary();
     updateLibraryCount();
-    toast('הסיפור נמחק מהמאגר.');
+    toast(t('storyDeleted'));
   }
 }
 
 function bindEvents() {
+  $$('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
   $('#btnRead').addEventListener('click', () => {
     if (speaking) cancelAllSpeech();
     else readStory();
@@ -3737,6 +5383,8 @@ function bindEvents() {
    ========================================================= */
 function init() {
   loadStore();
+  applyDir();
+  applyStaticI18n();
   renderTopics();
   renderLevelFilter();
   updateLibraryCount();
