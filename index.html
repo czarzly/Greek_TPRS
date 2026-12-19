@@ -278,6 +278,50 @@ html[lang="en"] .word-tr,html[lang="en"] .word-he{direction:ltr;text-align:left}
 .cmp .el{text-align:left;font-size:.95rem;line-height:1.7;color:#243239}
 .retell-result .fb-title{font-weight:800}
 
+/* ---------- main tabs ---------- */
+.main-tabs{background:rgba(248,245,239,.9);border-bottom:1px solid var(--line)}
+.main-tabs .wrap{display:flex;gap:8px;padding:8px 16px;overflow-x:auto;scrollbar-width:none}
+.main-tabs .wrap::-webkit-scrollbar{display:none}
+.main-tab{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:.86rem;font-weight:800;color:var(--muted);transition:.15s}
+.main-tab:hover{color:var(--brand-2);border-color:var(--brand)}
+.main-tab.is-active{background:linear-gradient(150deg,#35836f,#256656);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(47,122,104,.22)}
+
+/* ---------- roleplay ---------- */
+.rp-scenarios{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}
+.rp-scenario{display:flex;gap:10px;align-items:flex-start;text-align:right;border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px;transition:.15s}
+.rp-scenario:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.rp-scenario .emoji{font-size:1.6rem;line-height:1;flex:none}
+.rp-scenario .t{display:block;font-weight:800;color:var(--brand-2);font-size:.94rem}
+.rp-scenario .s{display:block;font-size:.79rem;color:var(--muted);margin-top:2px;line-height:1.45}
+html[lang="en"] .rp-scenario{text-align:left}
+.rp-mode{font-size:.74rem;font-weight:800;color:#8a5620;background:var(--accent-soft);border-radius:999px;padding:4px 10px}
+.rp-mode.ai{color:var(--brand-2);background:var(--brand-soft)}
+.rp-chat-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px}
+.rp-chat{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+.rp-msg{display:flex;gap:9px;align-items:flex-start;animation:fade .25s ease}
+.rp-msg.user{flex-direction:row-reverse}
+.rp-avatar{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);font-size:1.1rem;border:1px solid #cfe5dd}
+.rp-msg.user .rp-avatar{background:#f3efe6;border-color:var(--line)}
+.rp-bubble{max-width:min(600px,88%);background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 13px;box-shadow:var(--shadow-sm)}
+.rp-msg.user .rp-bubble{background:var(--brand-soft);border-color:#cfe5dd}
+.rp-name{font-size:.74rem;font-weight:800;color:var(--muted);margin-bottom:3px}
+.rp-el{font-size:1.13rem;line-height:1.55;color:#17242b;text-align:left}
+.rp-tr{font-size:.82rem;color:var(--accent);font-weight:800;margin-top:2px}
+.rp-he{font-size:.86rem;color:#4d5c64;margin-top:4px;direction:rtl;text-align:right}
+.rp-en{font-size:.82rem;color:var(--muted);margin-top:2px;direction:ltr;text-align:left}
+.rp-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.rp-actions .btn{padding:5px 9px;font-size:.78rem;border-radius:9px}
+.rp-hints{margin-top:9px;display:flex;flex-direction:column;gap:8px}
+.rp-hint{border:1px solid #e3d6bf;background:#fdf8ef;border-radius:13px;padding:9px 11px}
+.rp-hint .rp-el{font-size:1.02rem}
+.rp-correction{margin-top:9px;font-size:.83rem;background:#fdf2e4;border:1px solid #f0d5b3;color:#8a5620;border-radius:12px;padding:8px 10px;line-height:1.55}
+.rp-input{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.rp-input input{flex:1;min-width:170px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:.98rem;direction:ltr}
+.mic.sm{width:54px;height:54px;font-size:1.35rem}
+.rp-transcript{min-height:22px;font-size:.92rem;color:var(--muted);direction:ltr;text-align:left;padding:4px 2px}
+.rp-transcript.is-interim{color:#8a969c}
+.rp-done{margin-top:14px;border:1px solid #cfe5dd;background:var(--brand-soft);border-radius:14px;padding:12px 14px;font-size:.92rem;color:#1c5346;font-weight:700}
+
 /* ---------- responsive ---------- */
 @media (max-width:760px){
   .grid-2{grid-template-columns:1fr}
@@ -331,7 +375,14 @@ html[lang="en"] .word-tr,html[lang="en"] .word-he{direction:ltr;text-align:left}
   </div>
 </header>
 
-<nav class="stepper-wrap" aria-label="שלבי השיעור">
+<nav class="main-tabs" aria-label="Main views / מסכים ראשיים">
+  <div class="wrap" role="tablist">
+    <button class="main-tab is-active" type="button" role="tab" aria-selected="true" data-view-tab="stories" data-i18n-html="mainTabStories">📖 לימוד סיפורים</button>
+    <button class="main-tab" type="button" role="tab" aria-selected="false" data-view-tab="roleplay" data-i18n-html="mainTabRoleplay">🗣️ סימולטור שיחות (Roleplay)</button>
+  </div>
+</nav>
+
+<nav class="stepper-wrap" id="stepperWrap" aria-label="שלבי השיעור">
   <div class="wrap">
     <ol class="stepper" id="stepper">
       <li><button class="step is-active" type="button" data-step="1"><span class="num">1</span><span class="lbl" data-i18n="step1">סיפור והקראה</span></button></li>
@@ -526,6 +577,58 @@ html[lang="en"] .word-tr,html[lang="en"] .word-he{direction:ltr;text-align:left}
     <div class="row nav-row">
       <button class="btn" type="button" data-goto="2" data-i18n="backToQuestions">חזרה לשאלות</button>
       <button class="btn" type="button" data-goto="1" data-i18n="backToStory">חזרה לסיפור</button>
+    </div>
+  </section>
+
+  <!-- ================= ROLEPLAY ================= -->
+  <section class="panel" id="panel-roleplay" aria-labelledby="h-roleplay" hidden>
+    <div class="hero card">
+      <div>
+        <span class="eyebrow" data-i18n="rpEyebrow">תרגול דיבור</span>
+        <h2 id="h-roleplay" data-i18n="rpTitle">סימולטור שיחות — יוונית מהחיים</h2>
+        <p data-i18n="rpDesc">בוחרים תרחיש מחיי היום־יום ביוון, והדמות פותחת שיחה קצרה ביוונית. ענו בקול או בהקלדה, בקשו רמז כשנתקעים — והשיחה מתקדמת עד סיומה הטבעי.</p>
+      </div>
+      <div class="hero-emoji" aria-hidden="true">🗣️</div>
+    </div>
+
+    <div class="card" id="rpPickerCard">
+      <h3 data-i18n="rpPickTitle">בחרו תרחיש</h3>
+      <p class="muted-sm" data-i18n="rpPickDesc">שישה תרחישים מוכנים, או תרחיש משלכם. בלי מפתח API הדמות תנהל שיחה מובנית; עם מפתח — שיחה חופשית עם AI ותיקון עדין.</p>
+      <div class="rp-scenarios" id="rpScenarios"></div>
+      <label class="field" style="margin-top:16px">
+        <span data-i18n="rpCustomLabel">או כתבו תרחיש משלכם</span>
+        <textarea id="rpCustom" rows="2" data-i18n-ph="rpCustomPh" placeholder="לדוגמה: אני מנסה לשכור אופניים בחנות קטנה ליד החוף…"></textarea>
+      </label>
+      <div class="row">
+        <button class="btn primary" id="rpStartCustom" type="button" data-i18n-html="rpStartCustom">▶ התחל תרחיש מותאם</button>
+        <span class="rp-mode" id="rpModeBadge">—</span>
+      </div>
+    </div>
+
+    <div class="card" id="rpChatCard" hidden>
+      <div class="rp-chat-head">
+        <div>
+          <span class="eyebrow" id="rpScenarioTag">—</span>
+          <h3 id="rpScenarioTitle">—</h3>
+        </div>
+        <div class="row">
+          <span class="rp-mode" id="rpModeBadge2">—</span>
+          <button class="btn sm" id="rpRestart" type="button" data-i18n-html="rpRestart">↺ התחל מחדש</button>
+          <button class="btn sm" id="rpChange" type="button" data-i18n="rpBackToScenarios">בחירת תרחיש אחר</button>
+        </div>
+      </div>
+
+      <div class="rp-chat" id="rpChat" aria-live="polite"></div>
+
+      <div class="rp-done" id="rpDone" hidden></div>
+
+      <div class="rp-input">
+        <button class="mic sm" id="rpMicBtn" type="button" aria-label="לחצו ודברו ביוונית">🎤</button>
+        <input id="rpInput" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-ph="rpTypePh" placeholder="כתבו או אמרו את התגובה ביוונית…">
+        <button class="btn primary" id="rpSend" type="button" data-i18n-html="rpSend">שלח</button>
+      </div>
+      <div class="rp-transcript" id="rpTranscript" aria-live="polite"></div>
+      <p class="hint" data-i18n="rpMicHint">אפשר לענות בקול עם המיקרופון (זיהוי דיבור בעברית־יוונית, ללא כפילות מילים) או להקליד. לחיצה על אחת ההצעות ברמז ממלאת את התיבה.</p>
     </div>
   </section>
 
@@ -3206,7 +3309,45 @@ const UI_STRINGS = {
     wordMissing: 'המילה הזאת עדיין לא במילוןון שלנו. נסו להסיק אותה מההקשר — או הוסיפו מפתח API כדי לקבל תרגום אוטומטי.',
     genLevelHintAll: 'בלי סינון: הסיפור החדש ייווצר ברמת A1 כברירת מחדל.',
     genLevelHintLevel: 'הסיפור החדש ייווצר ברמת {lvl}.',
-    subjectGeneral: 'כללי'
+    subjectGeneral: 'כללי',
+    mainTabStories: '📖 לימוד סיפורים',
+    mainTabRoleplay: '🗣️ סימולטור שיחות (Roleplay)',
+    rpEyebrow: 'תרגול דיבור',
+    rpTitle: 'סימולטור שיחות — יוונית מהחיים',
+    rpDesc: 'בוחרים תרחיש מחיי היום־יום ביוון, והדמות פותחת שיחה קצרה ביוונית. ענו בקול או בהקלדה, בקשו רמז כשנתקעים — והשיחה מתקדמת עד סיומה הטבעי.',
+    rpPickTitle: 'בחרו תרחיש',
+    rpPickDesc: 'שישה תרחישים מוכנים, או תרחיש משלכם. בלי מפתח API הדמות תנהל שיחה מובנית; עם מפתח — שיחה חופשית עם AI ותיקון עדין.',
+    rpCustomLabel: 'או כתבו תרחיש משלכם',
+    rpCustomPh: 'לדוגמה: אני מנסה לשכור אופניים בחנות קטנה ליד החוף…',
+    rpStartCustom: '▶ התחל תרחיש מותאם',
+    rpBackToScenarios: 'בחירת תרחיש אחר',
+    rpRestart: '↺ התחל מחדש',
+    rpYou: 'אתם',
+    rpReplay: '🔊 השמעה חוזרת',
+    rpSlow: '🐢 האטה',
+    rpTranslate: '👁 תרגום',
+    rpHideTranslate: '🙈 הסתר תרגום',
+    rpHint: '💡 תן לי רמז לתגובה',
+    rpHintTitle: 'אפשרויות לתגובה:',
+    rpUseHint: 'השתמש',
+    rpTypePh: 'כתבו או אמרו את התגובה ביוונית…',
+    rpSend: 'שלח',
+    rpMicHint: 'אפשר לענות בקול עם המיקרופון (זיהוי דיבור ביוונית, ללא כפילות מילים) או להקליד. לחיצה על אחת ההצעות ברמז ממלאת את התיבה.',
+    rpMicAria: 'לחצו ודברו ביוונית',
+    rpListening: 'מקשיב… דברו עכשיו',
+    rpThinking: 'הדמות חושבת…',
+    rpEndTitle: 'השיחה הסתיימה',
+    rpEndBody: 'יפה מאוד! אפשר להתחיל שיחה חדשה או לבחור תרחיש אחר.',
+    rpModeFree: 'מצב מובנה — ללא מפתח API',
+    rpModeAI: 'מצב AI — שיחה חופשית',
+    rpAIFail: 'לא התקבלה תשובה מה־AI — ממשיכים במסלול המובנה.',
+    rpCorrection: 'תיקון עדין',
+    rpCustomEmpty: 'כתבו תרחיש כדי להתחיל.',
+    rpCustomTitle: 'תרחיש אישי',
+    rpCustomTag: 'תרחיש מותאם',
+    rpCustomScriptNote: 'ללא מפתח API התרחיש המותאם מנהל שיחה כללית. הוסיפו מפתח בהגדרות לשיחה חופשית.',
+    rpMicUnsupported: 'הדפדפן לא תומך בזיהוי דיבור — אפשר להקליד.',
+    rpNoHints: 'בתרחיש הזה אין רמזים מוכנים.'
   },
   en: {
     skip: 'Skip to content',
@@ -3406,7 +3547,45 @@ const UI_STRINGS = {
     wordMissing: 'This word is not in our dictionary yet. Try to infer it from context — or add an API key to get an automatic translation.',
     genLevelHintAll: 'No filter: new stories are created at level A1 by default.',
     genLevelHintLevel: 'The new story will be created at level {lvl}.',
-    subjectGeneral: 'General'
+    subjectGeneral: 'General',
+    mainTabStories: '📖 Story learning',
+    mainTabRoleplay: '🗣️ Roleplay simulator',
+    rpEyebrow: 'Speaking practice',
+    rpTitle: 'Conversation simulator — everyday Greek',
+    rpDesc: 'Pick an everyday situation in Greece and the character opens with a short Greek line. Answer by voice or typing, ask for a hint when you get stuck — and the conversation moves to its natural end.',
+    rpPickTitle: 'Choose a scenario',
+    rpPickDesc: 'Six ready-made scenarios, or your own. Without an API key the character follows a built-in script; with a key — a free AI conversation with gentle corrections.',
+    rpCustomLabel: 'Or write your own scenario',
+    rpCustomPh: 'For example: I am trying to rent a bicycle at a small shop near the beach…',
+    rpStartCustom: '▶ Start custom scenario',
+    rpBackToScenarios: 'Choose another scenario',
+    rpRestart: '↺ Start over',
+    rpYou: 'You',
+    rpReplay: '🔊 Replay',
+    rpSlow: '🐢 Slow',
+    rpTranslate: '👁 Translation',
+    rpHideTranslate: '🙈 Hide translation',
+    rpHint: '💡 Give me a hint',
+    rpHintTitle: 'Reply options:',
+    rpUseHint: 'Use',
+    rpTypePh: 'Type or say your reply in Greek…',
+    rpSend: 'Send',
+    rpMicHint: 'Answer by voice with the microphone (Greek speech recognition, without duplicated words) or type. Tapping a hint suggestion fills the box.',
+    rpMicAria: 'Tap and speak Greek',
+    rpListening: 'Listening… speak now',
+    rpThinking: 'The character is thinking…',
+    rpEndTitle: 'The conversation has ended',
+    rpEndBody: 'Well done! Start a new conversation or pick another scenario.',
+    rpModeFree: 'Built-in mode — no API key',
+    rpModeAI: 'AI mode — free conversation',
+    rpAIFail: 'No response from the AI — continuing with the built-in script.',
+    rpCorrection: 'Gentle correction',
+    rpCustomEmpty: 'Write a scenario to start.',
+    rpCustomTitle: 'Custom scenario',
+    rpCustomTag: 'Custom',
+    rpCustomScriptNote: 'Without an API key a custom scenario follows a general script. Add a key in Settings for a free conversation.',
+    rpMicUnsupported: 'This browser does not support speech recognition — you can type.',
+    rpNoHints: 'No prepared hints in this scenario.'
   }
 };
 
@@ -3445,6 +3624,7 @@ function setLang(lang, opts = {}) {
   renderTopics();
   renderLevelFilter();
   updateLibraryCount();
+  renderRoleplay();
   if (state.story) {
     state.quiet = true;
     state.retell.resultHtml = '';
@@ -3468,6 +3648,7 @@ const state = {
   gloss: {},
   allWords: [],
   step: 1,
+  view: 'stories',
   rate: 1,
   showHe: true,
   topic: 'cafe',
@@ -3478,7 +3659,8 @@ const state = {
   quiz: { i: 0, results: [], done: false },
   retell: { text: '', resultHtml: '' },
   settings: { provider: 'openai', key: '', model: '', ttsVoice: 'nova' },
-  custom: []
+  custom: [],
+  roleplay: { scenario: null, idx: 0, messages: [], busy: false, done: false, history: [] }
 };
 
 const STOPWORDS = new Set(['ο', 'η', 'το', 'οι', 'τα', 'τον', 'την', 'τη', 'τους', 'τις', 'ενα', 'εναν', 'μια', 'και', 'σε', 'στο', 'στη', 'στην', 'στον', 'στις', 'στους', 'με', 'για', 'απο', 'να', 'θα', 'δεν', 'μου', 'σου', 'του', 'της', 'μας', 'σας', 'ειναι', 'ειμαι', 'εισαι', 'εχει', 'εχω', 'αυτο', 'αυτη', 'αυτος', 'ολα', 'ολοι']);
@@ -4512,14 +4694,15 @@ function normRetell(s) {
   return v.replace(/[.,!;·«»"'’]/g, '').replace(/\s+/g, ' ').trim();
 }
 
-/* Keeps only final sentences in committed text; ignores repeats Chrome sends again. */
-function commitRetellFinal(txt) {
+/* Appends newly recognized speech to an existing transcript while dropping
+   words that mobile speech recognition repeats for the same utterance. */
+function mergeTranscript(prevRaw, txt) {
   const clean = String(txt || '').replace(/\s+/g, ' ').trim();
   const cNorm = normRetell(clean);
-  if (!cNorm) return;
-  const prev = retellCommitted.trim();
+  if (!cNorm) return null;
+  const prev = String(prevRaw || '').trim();
   const pNorm = normRetell(prev);
-  if (pNorm && pNorm.endsWith(cNorm)) return;
+  if (pNorm && pNorm.endsWith(cNorm)) return null;
 
   const prevWords = prev ? prev.split(/\s+/).map(normRetell).filter(Boolean) : [];
   const newWords = clean.split(/\s+/).filter(Boolean);
@@ -4529,9 +4712,15 @@ function commitRetellFinal(txt) {
     if (prevWords.slice(-k).join(' ') === newWords.slice(0, k).map(normRetell).join(' ')) { overlap = k; break; }
   }
   const addition = newWords.slice(overlap).join(' ');
-  if (!addition) return;
+  if (!addition) return null;
+  return prev ? prev + ' ' + addition : addition;
+}
 
-  retellCommitted = prev ? prev + ' ' + addition : addition;
+/* Keeps only final sentences in committed text; ignores repeats Chrome sends again. */
+function commitRetellFinal(txt) {
+  const merged = mergeTranscript(retellCommitted, txt);
+  if (merged === null) return;
+  retellCommitted = merged;
   state.retell.text = retellCommitted;
   const ta = $('#retellText');
   if (ta) ta.value = retellCommitted;
@@ -5219,6 +5408,7 @@ function saveSettings() {
   saveStore();
   refreshVoices();
   updateTtsMode();
+  rpUpdateModeBadges();
   toast(t('savedToast'));
   closeOverlay('settingsModal');
 }
@@ -5228,6 +5418,7 @@ function clearKey() {
   $('#setKey').value = '';
   saveStore();
   updateTtsMode();
+  rpUpdateModeBadges();
   toast(t('keyCleared'));
 }
 
@@ -5370,6 +5561,21 @@ function onGlobalClick(e) {
 function bindEvents() {
   $$('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
+  $$('[data-view-tab]').forEach((b) => b.addEventListener('click', () => showView(b.dataset.viewTab)));
+  const rpPanel = $('#panel-roleplay');
+  if (rpPanel) rpPanel.addEventListener('click', onRoleplayClick);
+  $('#rpStartCustom').addEventListener('click', rpStartCustom);
+  $('#rpSend').addEventListener('click', () => rpSend());
+  $('#rpMicBtn').addEventListener('click', toggleRoleplayMic);
+  $('#rpRestart').addEventListener('click', rpRestartChat);
+  $('#rpChange').addEventListener('click', rpChangeScenario);
+  $('#rpInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      rpSend();
+    }
+  });
+
   $('#btnRead').addEventListener('click', () => {
     if (speaking) cancelAllSpeech();
     else readStory();
@@ -5445,6 +5651,824 @@ function bindEvents() {
 }
 
 /* =========================================================
+   roleplay simulator
+   ========================================================= */
+const RP_FIELDS = ['el', 'tr', 'he', 'en'];
+
+/* Each line is [Greek, transliteration, Hebrew, English]. */
+const RP_SCENARIOS = [
+  {
+    id: 'cafe',
+    emoji: '☕',
+    char: ['Μαρία', 'Maria'],
+    title: ['הזמנת קפה פרדו וקרואסון', 'Ordering a freddo and a croissant'],
+    sub: ['בית קפה שכונתי באתונה', 'A neighbourhood café in Athens'],
+    opening: ['Καλημέρα σας! Τι θα πάρετε σήμερα;', 'kaliméra sas! ti tha párete símera?', 'בוקר טוב! מה תיקחו היום?', 'Good morning! What will you have today?'],
+    hints: [
+      ['Έναν freddo espresso παρακαλώ.', 'énan frédo espreso parakaló', 'פרדו אספרסו, בבקשה.', 'A freddo espresso, please.'],
+      ['Θα ήθελα έναν καφέ και ένα κρουασάν.', 'tha íthela énan kafé ke éna krouasán', 'הייתי רוצה קפה וקרואסון.', 'I would like a coffee and a croissant.'],
+      ['Τι μου προτείνετε;', 'ti mou protínete?', 'מה אתם ממליצים?', 'What do you recommend?']
+    ],
+    steps: [
+      {
+        char: ['Βεβαίως. Με ζάχαρη ή χωρίς;', 'vevéos. me záchari i chorís?', 'בטח. עם סוכר או בלי?', 'Certainly. With sugar or without?'],
+        alt: [{ kw: ['κρουασάν', 'κρουασαν'], char: ['Ωραία επιλογή! Το κρουασάν είναι φρέσκο σήμερα.', 'oréa epilojí! to krouasán íne frésko símera', 'בחירה טובה! הקרואסון טרי היום.', 'Great choice! The croissant is fresh today.'] }],
+        hints: [
+          ['Χωρίς ζάχαρη, ευχαριστώ.', 'chorís záchari, efcharistó', 'בלי סוכר, תודה.', 'Without sugar, thanks.'],
+          ['Με λίγη ζάχαρη παρακαλώ.', 'me lígi záchari parakaló', 'עם קצת סוכר בבקשה.', 'With a little sugar, please.'],
+          ['Ό,τι προτείνετε εσείς.', 'óti protínete esís', 'מה שאתם ממליצים.', 'Whatever you suggest.']
+        ]
+      },
+      {
+        char: ['Θέλετε και κάτι να φάτε; Το κρουασάν είναι φρέσκο.', 'thélete ke káti na fáte? to krouasán íne frésko', 'תרצו גם משהו לאכול? הקרואסון טרי.', 'Would you like something to eat too? The croissant is fresh.'],
+        hints: [
+          ['Ναι, ένα κρουασάν με βούτυρο.', 'ne, éna krouasán me voútiro', 'כן, קרואסון עם חמאה.', 'Yes, a croissant with butter.'],
+          ['Όχι, μόνο τον καφέ. Ευχαριστώ.', 'óchi, móno ton kafé. efcharistó', 'לא, רק את הקפה. תודה.', 'No, just the coffee. Thanks.'],
+          ['Έχετε κάτι χωρίς γλουτένη;', 'échete káti chorís glouténi?', 'יש משהו בלי גלוטן?', 'Do you have anything gluten-free?']
+        ]
+      },
+      {
+        char: ['Τίποτα άλλο; Να σας φέρω λίγο νερό;', 'típota állo? na sas féro lígo neró?', 'משהו נוסף? להביא לכם קצת מים?', 'Anything else? Shall I bring you some water?'],
+        hints: [
+          ['Ναι, ένα ποτήρι νερό, ευχαριστώ.', 'ne, éna potíri neró, efcharistó', 'כן, כוס מים, תודה.', 'Yes, a glass of water, thanks.'],
+          ['Όχι, ευχαριστώ. Πόσο κάνει;', 'óchi, efcharistó. póso káni?', 'לא, תודה. כמה זה עולה?', 'No, thanks. How much is it?']
+        ]
+      },
+      {
+        char: ['Τρία ευρώ και πενήντα. Θα πληρώσετε εδώ ή στο ταμείο;', 'tría evró ke penínda. tha plirósete edó i sto tamío?', 'שלושה אירו וחמישים. תשלמו כאן או בקופה?', 'Three fifty. Will you pay here or at the counter?'],
+        hints: [
+          ['Εδώ, με κάρτα αν γίνεται.', 'edó, me kárta an gínete', 'כאן, בכרטיס אם אפשר.', 'Here, by card if possible.'],
+          ['Στο ταμείο. Ευχαριστώ πολύ!', 'sto tamío. efcharistó polí!', 'בקופה. תודה רבה!', 'At the counter. Thank you very much!'],
+          ['Κρατήστε τα ρέστα.', 'kratíste ta résta', 'שמרו את העודף.', 'Keep the change.']
+        ]
+      }
+    ],
+    closing: ['Ευχαριστούμε πολύ! Καλή μέρα και καλή όρεξη!', 'efcharistoúme polí! kalí méra ke kalí órexi!', 'תודה רבה! יום טוב ובתאבון!', 'Thank you very much! Have a good day and enjoy!']
+  },
+  {
+    id: 'market',
+    emoji: '🍅',
+    char: ['Κυρία Ελένη', 'Mrs. Eleni'],
+    title: ['קנייה בשוק השכונתי (Λαϊκή)', 'Shopping at the local market (Λαϊκή)'],
+    sub: ['ירקות, פירות וזיתים', 'Vegetables, fruit and olives'],
+    opening: ['Ελάτε, ελάτε! Ντομάτες φρέσκες, αγγούρια, ό,τι θέλετε!', 'eláte, eláte! domátes fréskes, angoúria, óti thélete!', 'בואו, בואו! עגבניות טריות, מלפפונים, מה שתרצו!', 'Come, come! Fresh tomatoes, cucumbers, whatever you like!'],
+    hints: [
+      ['Πόσο κάνουν οι ντομάτες;', 'póso kánoun i domátes?', 'כמה עולות העגבניות?', 'How much are the tomatoes?'],
+      ['Θέλω ένα κιλό ντομάτες και δύο αγγούρια.', 'thélo éna kiló domátes ke dío angoúria', 'אני רוצה קילו עגבניות ושני מלפפונים.', 'I want a kilo of tomatoes and two cucumbers.'],
+      ['Έχετε ελιές Καλαμών;', 'échete eliés Kalamón?', 'יש לכם זיתי קלמטה?', 'Do you have Kalamata olives?']
+    ],
+    steps: [
+      {
+        char: ['Οι ντομάτες δύο ευρώ το κιλό. Πόσα κιλά θέλετε;', 'i domátes dío evró to kiló. pósa kilá thélete?', 'העגבניות שני אירו לקילו. כמה קילו תרצו?', 'Tomatoes are two euros a kilo. How many kilos do you want?'],
+        hints: [
+          ['Ένα κιλό, παρακαλώ.', 'éna kiló, parakaló', 'קילו אחד, בבקשה.', 'One kilo, please.'],
+          ['Δύο κιλά, είναι για σαλάτα.', 'dío kilá, íne gia saláta', 'שני קילו, זה לסלט.', 'Two kilos, it is for salad.'],
+          ['Είναι γλυκές;', 'íne glikés?', 'הן מתוקות?', 'Are they sweet?']
+        ]
+      },
+      {
+        char: ['Πολύ γλυκές! Θέλετε και ελιές; Έχω Καλαμών και πράσινες.', 'polí glikés! thélete ke eliés? écho Kalamón ke prásines', 'מאוד מתוקות! תרצו גם זיתים? יש לי קלמטה וירוקים.', 'Very sweet! Would you like olives too? I have Kalamata and green.'],
+        hints: [
+          ['Ναι, ένα τεταρτάκι Καλαμών.', 'ne, éna tetartáki Kalamón', 'כן, רבע קילו קלמטה.', 'Yes, a quarter kilo of Kalamata.'],
+          ['Πόσο κάνουν οι πράσινες;', 'póso kánoun i prásines?', 'כמה עולות הירוקות?', 'How much are the green ones?'],
+          ['Όχι, ευχαριστώ, μόνο τα λαχανικά.', 'óchi, efcharistó, móno ta lachaniká', 'לא תודה, רק הירקות.', 'No thanks, just the vegetables.']
+        ]
+      },
+      {
+        char: ['Ορίστε. Θέλετε και λίγο μαϊντανό δώρο;', 'oríste. thélete ke lígo maïdanó dóro?', 'בבקשה. תרצו גם קצת פטרוזיליה במתנה?', 'Here you go. Would you like a little parsley as a gift?'],
+        hints: [
+          ['Ναι, ευχαριστώ πολύ!', 'ne, efcharistó polí!', 'כן, תודה רבה!', 'Yes, thank you very much!'],
+          ['Όχι, ευχαριστώ. Πόσα είναι όλα;', 'óchi, efcharistó. pósa íne óla?', 'לא תודה. כמה זה הכול?', 'No thanks. How much is everything?']
+        ]
+      },
+      {
+        char: ['Είναι έξι ευρώ και είκοσι. Μετρητά ή κάρτα;', 'íne éxi evró ke íkosi. metritá i kárta?', 'זה שישה אירו ועשרים. מזומן או כרטיס?', 'That is six twenty. Cash or card?'],
+        hints: [
+          ['Μετρητά, ορίστε δέκα ευρώ.', 'metritá, oríste déka evró', 'מזומן, הנה עשרה אירו.', 'Cash, here are ten euros.'],
+          ['Με κάρτα, παρακαλώ.', 'me kárta, parakaló', 'בכרטיס, בבקשה.', 'By card, please.']
+        ]
+      }
+    ],
+    closing: ['Ευχαριστώ! Να είστε καλά, καλή όρεξη!', 'efcharistó! na íste kalá, kalí órexi!', 'תודה! שיהיה לך טוב, בתאבון!', 'Thanks! Take care, enjoy your meal!']
+  },
+  {
+    id: 'landlord',
+    emoji: '🔧',
+    char: ['κ. Νίκος', 'Mr. Nikos'],
+    title: ['שיחה עם בעל הדירה על תיקון', 'Calling the landlord about a repair'],
+    sub: ['ברז מטפטף או רדיאטור מקולקל', 'A dripping tap or a broken radiator'],
+    opening: ['Παρακαλώ; Νίκος εδώ. Τι συνέβη με το διαμέρισμα;', 'parakaló? Níkos edó. ti synévi me to diamérisma?', 'הלו? כאן ניקוס. מה קרה בדירה?', 'Hello? Nikos here. What happened in the apartment?'],
+    hints: [
+      ['Καλησπέρα κύριε Νίκο. Η βρύση στην κουζίνα στάζει.', 'kalispera kírie Níko. i vrýsi stin kouzína stázi', 'ערב טוב מר ניקוס. הברז במטבח מטפטף.', 'Good evening Mr. Nikos. The kitchen tap is dripping.'],
+      ['Καλησπέρα. Το καλοριφέρ δεν δουλεύει.', 'kalispera. to kalorifér den doulévi', 'ערב טוב. הרדיאטור לא עובד.', 'Good evening. The radiator is not working.'],
+      ['Υπάρχει πρόβλημα με το νερό στο μπάνιο.', 'ypárchi próvlima me to neró sto bánio', 'יש בעיה עם המים באמבטיה.', 'There is a problem with the water in the bathroom.']
+    ],
+    steps: [
+      {
+        char: ['Κατάλαβα. Πότε ξεκίνησε το πρόβλημα;', 'katálava. póte xekínise to próvlima?', 'הבנתי. מתי התחילה הבעיה?', 'I understand. When did the problem start?'],
+        hints: [
+          ['Από χθες το βράδυ.', 'apó chthes to vrádi', 'מאתמול בערב.', 'Since last night.'],
+          ['Εδώ και τρεις μέρες.', 'edó ke tris méres', 'כבר שלושה ימים.', 'For three days now.'],
+          ['Σήμερα το πρωί το κατάλαβα.', 'símera to proí to katálava', 'הבחנתי בזה הבוקר.', 'I noticed it this morning.']
+        ]
+      },
+      {
+        char: ['Μπορώ να στείλω τον τεχνικό αύριο το πρωί, κατά τις δέκα. Είστε σπίτι;', 'boró na stílo ton technikó ávrio to proí, katá tis déka. íste spíti?', 'אני יכול לשלוח טכנאי מחר בבוקר, בסביבות עשר. אתה בבית?', 'I can send a technician tomorrow morning around ten. Will you be home?'],
+        hints: [
+          ['Ναι, θα είμαι σπίτι.', 'ne, tha íme spíti', 'כן, אהיה בבית.', 'Yes, I will be home.'],
+          ['Δυστυχώς δουλεύω. Μπορεί να έρθει το απόγευμα;', 'dystychós doulévo. borí na érthi to apógevma?', 'לצערי אני עובד. הוא יכול לבוא אחר הצהריים?', 'Unfortunately I work. Can he come in the afternoon?'],
+          ['Ναι, αλλά χρειάζομαι ένα τηλέφωνο πριν.', 'ne, allá chriázome éna tiléfono prin', 'כן, אבל אני צריך טלפון לפני.', 'Yes, but I need a phone call first.']
+        ]
+      },
+      {
+        char: ['Εντάξει, θα τον ενημερώσω. Το κόστος το αναλαμβάνω εγώ, μην ανησυχείτε.', 'entáxi, tha ton enimeróso. to kóstos to analamváno egó, min anisychíte', 'בסדר, אעדכן אותו. את העלות אני אקח על עצמי, אל תדאג.', 'Okay, I will inform him. I will cover the cost, do not worry.'],
+        alt: [{ kw: ['ανταλλακτικό', 'πληρών', 'κόστος'], char: ['Το κόστος το αναλαμβάνω εγώ. Αν χρειαστεί ανταλλακτικό, θα το αγοράσω εγώ.', 'to kóstos to analamváno egó. an chriastí antallaktikó, tha to agoráso egó', 'את העלות אני אקח עליי. אם יידרש חלק חילוף, אני אקנה אותו.', 'I will cover the cost. If a spare part is needed, I will buy it.'] }],
+        hints: [
+          ['Ευχαριστώ πολύ, κύριε Νίκο.', 'efcharistó polí, kírie Níko', 'תודה רבה, מר ניקוס.', 'Thank you very much, Mr. Nikos.'],
+          ['Να σας στείλω φωτογραφία;', 'na sas stílo fotografía?', 'לשלוח לך תמונה?', 'Should I send you a photo?'],
+          ['Μπορείτε να έρθετε κι εσείς;', 'boríte na érthete ki esís?', 'תוכל לבוא גם אתה?', 'Can you come too?']
+        ]
+      },
+      {
+        char: ['Ναι, στείλτε μου μια φωτογραφία στο κινητό. Και συγγνώμη για την ταλαιπωρία.', 'ne, stílte mou mia fotografía sto kinitó. ke sygnómi gia tin taleporía', 'כן, שלח לי תמונה לנייד. ומצטער על הטרחה.', 'Yes, send me a photo to my phone. And sorry for the trouble.'],
+        hints: [
+          ['Δεν πειράζει, ευχαριστώ για τη βοήθεια.', 'den pirázi, efcharistó gia ti voíthia', 'לא נורא, תודה על העזרה.', 'It is fine, thanks for the help.'],
+          ['Θα σας στείλω τώρα. Καληνύχτα!', 'tha sas stílo tóra. kalinýchta!', 'אשלח לך עכשיו. לילה טוב!', 'I will send it now. Good night!']
+        ]
+      }
+    ],
+    closing: ['Καληνύχτα και τα λέμε αύριο. Ο τεχνικός θα έρθει οπωσδήποτε.', 'kalinýchta ke ta léme ávrio. o technikós tha érthi oposdípote', 'לילה טוב ונדבר מחר. הטכנאי יגיע בלי ספק.', 'Good night, talk tomorrow. The technician will definitely come.']
+  },
+  {
+    id: 'taverna',
+    emoji: '🐙',
+    char: ['Γιώργος', 'Giorgos'],
+    title: ['הזמנת מנות בטברנה ליד הים', 'Ordering dishes at a seaside taverna'],
+    sub: ['יין, מזטים ודגים', 'Wine, meze and fish'],
+    opening: ['Καλώς ήρθατε! Τραπέζι για δύο δίπλα στη θάλασσα;', 'kalós írthate! trapézi gia dío dípla sti thálassa?', 'ברוכים הבאים! שולחן לשניים ליד הים?', 'Welcome! A table for two by the sea?'],
+    hints: [
+      ['Ναι, για δύο, με θέα στη θάλασσα.', 'ne, gia dío, me théa sti thálassa', 'כן, לשניים, עם נוף לים.', 'Yes, for two, with a sea view.'],
+      ['Για τρία άτομα, παρακαλώ.', 'gia tría átoma, parakaló', 'לשלושה אנשים, בבקשה.', 'For three people, please.'],
+      ['Έχετε τραπέζι στη σκιά;', 'échete trapézi sti skiá?', 'יש שולחן בצל?', 'Do you have a table in the shade?']
+    ],
+    steps: [
+      {
+        char: ['Ασφαλώς. Ορίστε, καθίστε. Τι θα πιείτε;', 'asfalós. oríste, kathíste. ti tha piíte?', 'בוודאי. בבקשה, שבו. מה תשתו?', 'Of course. Here you are, sit down. What will you drink?'],
+        hints: [
+          ['Μισό κιλό κρασί λευκό, παρακαλώ.', 'misó kiló krasí lefkó, parakaló', 'חצי קילו יין לבן, בבקשה.', 'Half a kilo of white wine, please.'],
+          ['Δύο μπύρες και ένα νερό.', 'dío bíres ke éna neró', 'שתי בירות ומים.', 'Two beers and a water.'],
+          ['Τι κρασί έχετε από την περιοχή;', 'ti krasí échete apó tin periochí?', 'איזה יין מקומי יש לכם?', 'What local wine do you have?']
+        ]
+      },
+      {
+        char: ['Έχουμε ένα ωραίο λευκό από την Κρήτη. Θέλετε να φέρω και μεζέδες;', 'échoume éna oréo lefkó apó tin Kríti. thélete na féro ke mezédes?', 'יש לנו לבן טוב מכרתים. להביא גם מזטים?', 'We have a nice white from Crete. Shall I bring some meze too?'],
+        hints: [
+          ['Ναι, χωριάτικη σαλάτα και τζατζίκι.', 'ne, choriátiki saláta ke dzadzíki', 'כן, סלט יווני וצזיקי.', 'Yes, a Greek salad and tzatziki.'],
+          ['Τι θα μας προτείνατε για ψάρι;', 'ti tha mas protínate gia psári?', 'מה תמליץ לנו לדג?', 'What would you recommend for fish?'],
+          ['Φέρτε λίγο ψωμί και ελιές πρώτα.', 'férte lígo psomí ke eliés próta', 'תביאו קודם קצת לחם וזיתים.', 'Bring some bread and olives first.']
+        ]
+      },
+      {
+        char: ['Σήμερα έχουμε φρέσκο χταπόδι στα κάρβουνα και γαρίδες. Τι προτιμάτε;', 'símera échoume frésko chtapódi sta kárvouna ke garídes. ti protimáte?', 'היום יש תמנון טרי על הגריל ושרימפס. מה תעדיפו?', 'Today we have fresh grilled octopus and shrimp. What do you prefer?'],
+        alt: [{ kw: ['ψάρι', 'λαδ', 'ελαφρ'], char: ['Τότε σας προτείνω φρέσκο ψάρι στα κάρβουνα, με λίγο λεμόνι και ελαιόλαδο.', 'tóte sas protíno frésko psári sta kárvouna, me lígo lemóni ke eleólado', 'אז אני ממליץ על דג טרי על הגריל, עם קצת לימון ושמן זית.', 'Then I recommend fresh grilled fish, with a little lemon and olive oil.'] }],
+        hints: [
+          ['Το χταπόδι ακούγεται τέλειο.', 'to chtapódi akoúgete téléio', 'התמנון נשמע מושלם.', 'The octopus sounds perfect.'],
+          ['Θα πάρουμε και τα δύο.', 'tha pároume ke ta dío', 'ניקח את שניהם.', 'We will take both.'],
+          ['Έχει πολλά λάδια; Προτιμώ κάτι ελαφρύ.', 'échi pollá ládia? protimó káti elafrí', 'יש בו הרבה שמן? אני מעדיף משהו קל.', 'Does it have a lot of oil? I prefer something light.']
+        ]
+      },
+      {
+        char: ['Πολύ ωραία. Θέλετε κάτι για επιδόρπιο; Έχουμε γιαούρτι με μέλι.', 'polí oréa. thélete káti gia epidórpio? échoume giaoúrti me méli', 'מצוין. תרצו משהו לקינוח? יש יוגורט עם דבש.', 'Very good. Would you like dessert? We have yoghurt with honey.'],
+        hints: [
+          ['Ναι, δύο γιαούρτια με μέλι.', 'ne, dío giaoúrtia me méli', 'כן, שני יוגורטים עם דבש.', 'Yes, two yoghurts with honey.'],
+          ['Όχι, ευχαριστώ. Τον λογαριασμό, παρακαλώ.', 'óchi, efcharistó. ton logariasmó, parakaló', 'לא תודה. את החשבון, בבקשה.', 'No thanks. The bill, please.']
+        ]
+      }
+    ],
+    closing: ['Ορίστε ο λογαριασμός. Σας ευχόμαστε καλό βράδυ!', 'oríste o logariasmós. sas efchómaste kaló vrádi!', 'הנה החשבון. מאחלים לכם ערב טוב!', 'Here is the bill. We wish you a good evening!']
+  },
+  {
+    id: 'pharmacy',
+    emoji: '💊',
+    char: ['Φαρμακοποιός', 'Pharmacist'],
+    title: ['קניית תרופה בבית מרקחת', 'Buying medicine at a pharmacy'],
+    sub: ['כאב גרון או כאב ראש', 'A sore throat or a headache'],
+    opening: ['Καλημέρα. Πώς μπορώ να σας βοηθήσω;', 'kaliméra. pos boró na sas voithíso?', 'בוקר טוב. איך אפשר לעזור?', 'Good morning. How can I help you?'],
+    hints: [
+      ['Καλημέρα. Έχω πονόλαιμο.', 'kaliméra. écho ponólemo', 'בוקר טוב. כואב לי הגרון.', 'Good morning. I have a sore throat.'],
+      ['Χρειάζομαι κάτι για πονοκέφαλο.', 'chriázome káti gia ponokéfalo', 'אני צריך משהו לכאב ראש.', 'I need something for a headache.'],
+      ['Ψάχνω ένα τεστ για αλλεργία.', 'psáchno éna test gia allérgia', 'אני מחפש בדיקה לאלרגיה.', 'I am looking for an allergy test.']
+    ],
+    steps: [
+      {
+        char: ['Καταλαβαίνω. Έχετε πυρετό ή βήχα;', 'katalavéno. échete pyretó i vícha?', 'אני מבין. יש לך חום או שיעול?', 'I see. Do you have a fever or a cough?'],
+        alt: [{ kw: ['αλλεργ'], char: ['Μάλιστα. Έχετε κάποια γνωστή αλλεργία σε φάρμακα;', 'malista. échete kápia gností allérgia se fármaka?', 'הבנתי. יש לך אלרגיה ידועה לתרופות?', 'I see. Do you have any known allergy to medicines?'] }],
+        hints: [
+          ['Όχι, μόνο πονόλαιμο.', 'óchi, móno ponólemo', 'לא, רק כאב גרון.', 'No, just a sore throat.'],
+          ['Ναι, λίγο βήχα και πυρετό από χθες.', 'ne, lígo vícha ke pyretó apó chthes', 'כן, קצת שיעול וחום מאתמול.', 'Yes, a little cough and fever since yesterday.'],
+          ['Έχω αλλεργία στην πενικιλίνη.', 'écho allérgia stin penikilíni', 'יש לי אלרגיה לפניצילין.', 'I am allergic to penicillin.']
+        ]
+      },
+      {
+        char: ['Θα σας δώσω παστίλιες για τον λαιμό. Να τις παίρνετε τρεις φορές την ημέρα.', 'tha sas dóso pastílies gia ton lemó. na tis pérnete tris forés tin iméra', 'אתן לך פסטיליות לגרון. תיקח אותן שלוש פעמים ביום.', 'I will give you throat lozenges. Take them three times a day.'],
+        hints: [
+          ['Είναι με ζάχαρη; Έχω διαβήτη.', 'íne me záchari? écho diavíti', 'הן עם סוכר? יש לי סוכרת.', 'Are they with sugar? I have diabetes.'],
+          ['Πριν ή μετά το φαγητό;', 'prin i metá to fagitó?', 'לפני או אחרי האוכל?', 'Before or after meals?'],
+          ['Πόσο κάνουν;', 'póso kánoun?', 'כמה זה עולה?', 'How much do they cost?']
+        ]
+      },
+      {
+        char: ['Είναι χωρίς ζάχαρη, μην ανησυχείτε. Μετά το φαγητό. Εφτά ευρώ.', 'íne chorís záchari, min anisychíte. metá to fagitó. eftá evró', 'הן בלי סוכר, אל תדאג. אחרי האוכל. שבעה אירו.', 'They are sugar-free, do not worry. After meals. Seven euros.'],
+        hints: [
+          ['Εντάξει, θα τις πάρω.', 'entáxi, tha tis páro', 'בסדר, אקח אותן.', 'Okay, I will take them.'],
+          ['Χρειάζομαι και κάτι για τον βήχα.', 'chriázome ke káti gia ton vícha', 'אני צריך גם משהו לשיעול.', 'I also need something for the cough.'],
+          ['Δέχεστε κάρτα;', 'décheste kárta?', 'אתם מקבלים כרטיס?', 'Do you accept cards?']
+        ]
+      },
+      {
+        char: ['Βεβαίως. Αν δεν νιώσετε καλύτερα σε τρεις μέρες, πηγαίνετε στον γιατρό. Ορίστε.', 'vevéos. an den niósete kalýtera se tris méres, pigénete ston giatró. oríste', 'בוודאי. אם לא תרגיש טוב יותר בעוד שלושה ימים, לך לרופא. בבקשה.', 'Certainly. If you do not feel better in three days, see a doctor. Here you are.'],
+        hints: [
+          ['Ευχαριστώ πολύ, καλή συνέχεια.', 'efcharistó polí, kalí synécheia', 'תודה רבה, יום טוב.', 'Thank you very much, have a good day.'],
+          ['Θα το θυμάμαι. Γεια σας!', 'tha to thimáme. gia sas!', 'אזכור את זה. שלום!', 'I will remember. Goodbye!']
+        ]
+      }
+    ],
+    closing: ['Περαστικά και καλή ανάρρωση!', 'perastiká ke kalí anárrosi!', 'רפואה שלמה והחלמה מהירה!', 'Get well soon!']
+  },
+  {
+    id: 'neighbor',
+    emoji: '🏘️',
+    char: ['κ. Δημήτρης', 'Mr. Dimitris'],
+    title: ['שיחת היכרות קצרה עם שכן', 'A short chat with a Greek neighbour'],
+    sub: ['בכניסה לבניין', 'In the building entrance'],
+    opening: ['Γεια σας! Είστε ο καινούριος γείτονας; Μένω στο διπλανό διαμέρισμα.', 'gia sas! íste o kenoúrios geítonas? méno sto dipláno diamérisma', 'שלום! אתה השכן החדש? אני גר בדירה הסמוכה.', 'Hello! Are you the new neighbour? I live in the next apartment.'],
+    hints: [
+      ['Γεια σας! Ναι, μετακόμισα την Παρασκευή.', 'gia sas! ne, metakómisa tin Paraskeví', 'שלום! כן, עברתי ביום שישי.', 'Hello! Yes, I moved in on Friday.'],
+      ['Καλησπέρα! Ναι, είμαι ο Γιάννης.', 'kalispera! ne, íme o Giánnis', 'ערב טוב! כן, אני יאניס.', 'Good evening! Yes, I am Yannis.'],
+      ['Γεια σας! Χάρηκα για τη γνωριμία.', 'gia sas! chárika gia ti gnorimía', 'שלום! נעים להכיר.', 'Hello! Nice to meet you.']
+    ],
+    steps: [
+      {
+        char: ['Χάρηκα κι εγώ! Από πού είστε;', 'chárika ki egó! apó pou íste?', 'גם אני שמחתי! מאיפה אתה?', 'Nice to meet you too! Where are you from?'],
+        hints: [
+          ['Είμαι από το Ισραήλ, από το Τελ Αβίβ.', 'íme apó to Israel, apó to Tel Avív', 'אני מישראל, מתל אביב.', 'I am from Israel, from Tel Aviv.'],
+          ['Γεννήθηκα στη Θεσσαλονίκη.', 'genníthika sti Thessaloníki', 'נולדתי בסלוניקי.', 'I was born in Thessaloniki.'],
+          ['Είμαι από την Αμερική, αλλά δουλεύω εδώ.', 'íme apó tin Amerikí, allá doulévo edó', 'אני מאמריקה, אבל עובד כאן.', 'I am from America, but I work here.']
+        ]
+      },
+      {
+        char: ['Τι ωραία! Και τι δουλειά κάνετε;', 'ti oréa! ke ti douliá kánete?', 'איזה יופי! ומה אתה עושה?', 'How nice! And what do you do?'],
+        hints: [
+          ['Είμαι μηχανικός, δουλεύω σε μια εταιρεία κοντά.', 'íme michanikós, doulévo se mia etairía kontá', 'אני מהנדס, עובד בחברה קרובה.', 'I am an engineer, I work at a company nearby.'],
+          ['Δουλεύω από το σπίτι, στον υπολογιστή.', 'doulévo apó to spíti, ston ypologistí', 'אני עובד מהבית, במחשב.', 'I work from home, on the computer.'],
+          ['Είμαι δάσκαλος σε σχολείο.', 'íme dáskalos se scholeío', 'אני מורה בבית ספר.', 'I am a teacher at a school.']
+        ]
+      },
+      {
+        char: ['Ενδιαφέρον! Αν χρειαστείτε κάτι, χτυπήστε μου την πόρτα. Είμαι στο τρία.', 'endiaféron! an chriastíte káti, chtypíste mou tin pórta. íme sto tría', 'מעניין! אם תצטרך משהו, דפוק לי בדלת. אני במספר שלוש.', 'Interesting! If you need anything, knock on my door. I am at number three.'],
+        hints: [
+          ['Σας ευχαριστώ, πολύ ευγενικό.', 'sas efcharistó, polí evgenikó', 'תודה, מאוד נחמד מצידך.', 'Thank you, that is very kind.'],
+          ['Μπορείτε να μου πείτε πού είναι ο φούρνος;', 'boríte na mou píte pou íne o foúrnos?', 'תוכל להגיד לי איפה המאפייה?', 'Could you tell me where the bakery is?'],
+          ['Έχετε καμία πρόταση για καλό καφέ;', 'échete kamía prótasi gia kaló kafé?', 'יש לך המלצה לקפה טוב?', 'Do you have a recommendation for good coffee?']
+        ]
+      },
+      {
+        char: ['Ο φούρνος είναι στη γωνία, και το καφενείο δίπλα έχει τον καλύτερο καφέ. Καλώς ήρθατε στη γειτονιά!', 'o foúrnos íne sti gonía, ke to kafenío dípla échi ton kalýtero kafé. kalós írthate sti gitonía!', 'המאפייה בפינה, ובית הקפה שליד מכין את הקפה הטוב ביותר. ברוך הבא לשכונה!', 'The bakery is on the corner, and the café next door has the best coffee. Welcome to the neighbourhood!'],
+        hints: [
+          ['Ευχαριστώ! Τα λέμε σύντομα.', 'efcharistó! ta léme sýntoma', 'תודה! נתראה בקרוב.', 'Thanks! See you soon.'],
+          ['Θα περάσω αύριο για καφέ. Γεια σας!', 'tha peráso ávrio gia kafé. gia sas!', 'אעבור מחר לקפה. שלום!', 'I will come by tomorrow for coffee. Goodbye!'],
+          ['Χάρηκα πολύ για τη γνωριμία.', 'chárika polí gia ti gnorimía', 'נעים מאוד להכיר.', 'Very nice meeting you.']
+        ]
+      }
+    ],
+    closing: ['Κι εγώ χάρηκα! Καλή διαμονή και τα λέμε!', 'ki egó chárika! kalí diamoní ke ta léme!', 'גם אני שמחתי! שתהיה שהות נעימה ונדבר!', 'Nice meeting you too! Enjoy your stay and see you!']
+  }
+];
+
+function rpNormLine(line) {
+  if (Array.isArray(line)) return { el: line[0] || '', tr: line[1] || '', he: line[2] || '', en: line[3] || '' };
+  return { el: line.el || '', tr: line.tr || '', he: line.he || '', en: line.en || '' };
+}
+
+function rpGet(line, field) {
+  if (!line) return '';
+  if (Array.isArray(line)) {
+    const i = RP_FIELDS.indexOf(field);
+    return i >= 0 ? String(line[i] ?? '') : '';
+  }
+  return String(line[field] ?? '');
+}
+
+function rpTxt(pair) {
+  return state.lang === 'en' ? (pair[1] || pair[0]) : pair[0];
+}
+
+function rpAIEnabled() {
+  return !!state.settings.key;
+}
+
+function rpUpdateModeBadges() {
+  const on = rpAIEnabled();
+  $$('#rpModeBadge, #rpModeBadge2').forEach((el) => {
+    el.textContent = t(on ? 'rpModeAI' : 'rpModeFree');
+    el.classList.toggle('ai', on);
+  });
+}
+
+function renderRoleplayScenarios() {
+  const box = $('#rpScenarios');
+  if (!box) return;
+  box.innerHTML = RP_SCENARIOS.map((s) => `
+    <button class="rp-scenario" type="button" data-rp-start="${esc(s.id)}">
+      <span class="emoji" aria-hidden="true">${s.emoji}</span>
+      <span><span class="t">${esc(rpTxt(s.title))}</span><span class="s">${esc(rpTxt(s.sub))}</span></span>
+    </button>`).join('');
+  rpUpdateModeBadges();
+}
+
+function rpHintsHTML(hints, mi) {
+  if (!hints.length) return `<div class="rp-hints"><div class="hint">${esc(t('rpNoHints'))}</div></div>`;
+  return `<div class="rp-hints"><div class="rp-name">${esc(t('rpHintTitle'))}</div>${hints.map((h, hi) => `
+    <div class="rp-hint">
+      <div class="rp-el el" dir="ltr">${esc(rpGet(h, 'el'))}</div>
+      ${rpGet(h, 'tr') ? `<div class="rp-tr" dir="ltr">${esc(rpGet(h, 'tr'))}</div>` : ''}
+      <div class="rp-he">${esc(rpGet(h, 'he'))}</div>
+      ${rpGet(h, 'en') ? `<div class="rp-en">${esc(rpGet(h, 'en'))}</div>` : ''}
+      <div class="rp-actions">
+        <button class="btn sm" type="button" data-rp-act="speak-hint" data-i="${mi}" data-h="${hi}">🔊</button>
+        <button class="btn sm" type="button" data-rp-act="use-hint" data-i="${mi}" data-h="${hi}">${esc(t('rpUseHint'))}</button>
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+function rpMsgHTML(m, i) {
+  const sc = state.roleplay.scenario;
+  const line = m.line || { el: '' };
+  if (m.role === 'user') {
+    return `<div class="rp-msg user"><div class="rp-avatar" aria-hidden="true">🧑</div>
+      <div class="rp-bubble"><div class="rp-name">${esc(t('rpYou'))}</div>
+      <div class="rp-el el" dir="ltr">${esc(rpGet(line, 'el'))}</div></div></div>`;
+  }
+  const showTr = !!m.showTr;
+  const tr = rpGet(line, 'tr');
+  const he = rpGet(line, 'he');
+  const en = rpGet(line, 'en');
+  return `<div class="rp-msg char">
+    <div class="rp-avatar" aria-hidden="true">${sc ? sc.emoji : '💬'}</div>
+    <div class="rp-bubble">
+      <div class="rp-name">${esc(sc ? sc.char[0] : '')}</div>
+      <div class="rp-el el" dir="ltr">${esc(rpGet(line, 'el'))}</div>
+      ${showTr && tr ? `<div class="rp-tr" dir="ltr">${esc(tr)}</div>` : ''}
+      ${showTr && he ? `<div class="rp-he">${esc(he)}</div>` : ''}
+      ${showTr && en ? `<div class="rp-en">${esc(en)}</div>` : ''}
+      ${m.correction ? `<div class="rp-correction"><b>${esc(t('rpCorrection'))}:</b> ${esc(m.correction)}</div>` : ''}
+      <div class="rp-actions">
+        <button class="btn sm" type="button" data-rp-act="speak" data-i="${i}">${esc(t('rpReplay'))}</button>
+        <button class="btn sm" type="button" data-rp-act="slow" data-i="${i}">${esc(t('rpSlow'))}</button>
+        <button class="btn sm" type="button" data-rp-act="tr" data-i="${i}">${esc(showTr ? t('rpHideTranslate') : t('rpTranslate'))}</button>
+      </div>
+      <div class="rp-actions">
+        <button class="btn sm ghost" type="button" data-rp-act="hint" data-i="${i}">${esc(t('rpHint'))}</button>
+      </div>
+      ${m.showHints ? rpHintsHTML(m.hints || [], i) : ''}
+    </div>
+  </div>`;
+}
+
+function rpScrollChat() {
+  const box = $('#rpChat');
+  if (!box || !box.lastElementChild) return;
+  try { box.lastElementChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* noop */ }
+}
+
+function renderRoleplayChat(opts = {}) {
+  const rp = state.roleplay;
+  const chatCard = $('#rpChatCard');
+  const picker = $('#rpPickerCard');
+  if (!chatCard || !picker) return;
+  const active = !!rp.scenario;
+  chatCard.hidden = !active;
+  picker.hidden = active;
+  rpUpdateModeBadges();
+  if (!active) return;
+
+  const sc = rp.scenario;
+  $('#rpScenarioTag').textContent = sc.custom ? t('rpCustomTag') : t('rpEyebrow');
+  $('#rpScenarioTitle').textContent = sc.custom ? sc.sub[0] : rpTxt(sc.title);
+  const box = $('#rpChat');
+  box.innerHTML = rp.messages.map(rpMsgHTML).join('') +
+    (rp.busy ? `<div class="rp-msg char"><div class="rp-avatar" aria-hidden="true">${sc.emoji}</div>
+      <div class="rp-bubble"><div class="rp-el" style="font-size:.95rem;color:var(--muted)">${esc(t('rpThinking'))}</div></div></div>` : '');
+
+  const done = $('#rpDone');
+  done.hidden = !rp.done;
+  if (rp.done) {
+    done.innerHTML = `<div>${esc(t('rpEndTitle'))}</div><div style="font-weight:600;font-size:.87rem;margin-top:4px">${esc(t('rpEndBody'))}</div>`;
+  }
+
+  const locked = rp.done || rp.busy;
+  const input = $('#rpInput');
+  const send = $('#rpSend');
+  const mic = $('#rpMicBtn');
+  if (input) input.disabled = locked;
+  if (send) send.disabled = locked;
+  if (mic) mic.disabled = locked || !SR;
+
+  if (opts.scroll) rpScrollChat();
+}
+
+function renderRoleplay() {
+  renderRoleplayScenarios();
+  renderRoleplayChat();
+}
+
+function rpPushChar(msg) {
+  const rp = state.roleplay;
+  const line = rpNormLine(msg.line);
+  rp.messages.push({
+    role: 'char',
+    line,
+    hints: (msg.hints || []).map(rpNormLine),
+    correction: msg.correction || '',
+    showTr: false,
+    showHints: false
+  });
+  if (line.el) rp.history.push({ role: 'assistant', content: line.el });
+}
+
+function rpSpeak(line, slow) {
+  const txt = rpGet(line, 'el');
+  if (!txt) return;
+  cancelAllSpeech();
+  speak(txt, { rate: slow ? 0.6 : state.rate });
+}
+
+function rpPickBranch(step, userText) {
+  const n = norm(userText);
+  if (Array.isArray(step.alt)) {
+    for (const a of step.alt) {
+      if ((a.kw || []).some((k) => n.includes(norm(k)))) return a.char;
+    }
+  }
+  return step.char;
+}
+
+function rpStart(scenario) {
+  if (!scenario) return;
+  stopRoleplayMic();
+  cancelAllSpeech();
+  const rp = state.roleplay;
+  rp.scenario = scenario;
+  rp.idx = 0;
+  rp.messages = [];
+  rp.done = false;
+  rp.busy = false;
+  rp.history = [];
+  rpPushChar({ line: scenario.opening, hints: scenario.hints || [] });
+  renderRoleplayChat({ scroll: true });
+  rpSpeak(scenario.opening);
+  const input = $('#rpInput');
+  if (input) setTimeout(() => { try { input.focus(); } catch (e) { /* noop */ } }, 150);
+}
+
+function rpScriptTurn() {
+  const rp = state.roleplay;
+  const sc = rp.scenario;
+  if (!sc) return;
+  if (rp.idx < sc.steps.length) {
+    const step = sc.steps[rp.idx];
+    rp.idx++;
+    const lastUser = [...rp.messages].reverse().find((m) => m.role === 'user');
+    const line = rpPickBranch(step, lastUser ? rpGet(lastUser.line, 'el') : '');
+    rpPushChar({ line, hints: step.hints || [] });
+    renderRoleplayChat({ scroll: true });
+    rpSpeak(line);
+  } else {
+    rp.done = true;
+    rpPushChar({ line: sc.closing, hints: [] });
+    renderRoleplayChat({ scroll: true });
+    rpSpeak(sc.closing);
+  }
+}
+
+function rpBuildAIPrompt(userText) {
+  const rp = state.roleplay;
+  const sc = rp.scenario;
+  const situation = sc.custom ? sc.sub[0] : rpTxt(sc.title);
+  const hist = rp.history.slice(-10)
+    .map((m) => (m.role === 'user' ? 'Learner: ' : 'You: ') + m.content)
+    .join('\n');
+  const feedbackLang = state.lang === 'en' ? 'English' : 'Hebrew';
+  return `You are ${sc.char[0]}, a friendly Greek person in this everyday situation in Greece: "${situation}".
+Stay in character and keep the conversation moving naturally. Reply with one or two short Greek sentences at A1–A2 level (simple vocabulary and grammar). Never reply in English.
+Conversation so far:
+${hist}
+The learner just said: "${userText}"
+
+Return STRICT JSON only, with this shape:
+{"reply":"Greek reply","translit":"Latin transliteration","he":"Hebrew translation","en":"English translation","hints":[{"el":"Greek reply option","tr":"transliteration","he":"Hebrew","en":"English"}],"correction":"empty string, or one gentle sentence in ${feedbackLang} if the learner made a real Greek mistake (show the corrected Greek form)"}
+Provide exactly 3 natural reply options in "hints".`;
+}
+
+async function rpAskAI(userText) {
+  const raw = await callAIText(rpBuildAIPrompt(userText));
+  return extractJson(raw);
+}
+
+async function rpAITurn(userText) {
+  const rp = state.roleplay;
+  rp.busy = true;
+  renderRoleplayChat({ scroll: true });
+  try {
+    const data = await rpAskAI(userText);
+    const line = rpNormLine({
+      el: data.reply || data.el || '',
+      tr: data.translit || data.tr || '',
+      he: data.he || data.hebrew || '',
+      en: data.en || data.english || ''
+    });
+    if (!line.el) throw new Error('empty reply');
+    rp.busy = false;
+    rpPushChar({ line, hints: rpNormHints(data.hints), correction: String(data.correction || '').trim() });
+    if (rp.idx < rp.scenario.steps.length) rp.idx++;
+    renderRoleplayChat({ scroll: true });
+    rpSpeak(line);
+  } catch (e) {
+    rp.busy = false;
+    toast(t('rpAIFail'), 'error');
+    rpScriptTurn();
+  }
+}
+
+function rpNormHints(arr) {
+  return (Array.isArray(arr) ? arr : []).slice(0, 3).map((h) => {
+    if (typeof h === 'string') return { el: h, tr: '', he: '', en: '' };
+    return rpNormLine(h);
+  }).filter((h) => h.el);
+}
+
+function rpSend(textOverride) {
+  const rp = state.roleplay;
+  if (!rp.scenario || rp.busy || rp.done) return;
+  const input = $('#rpInput');
+  const text = String(textOverride != null ? textOverride : (input ? input.value : '')).trim();
+  if (!text) return;
+  if (input) input.value = '';
+  stopRoleplayMic();
+  rp.messages.push({ role: 'user', line: { el: text, tr: '', he: '', en: '' }, hints: [], correction: '', showTr: false, showHints: false });
+  rp.history.push({ role: 'user', content: text });
+  renderRoleplayChat({ scroll: true });
+  if (rpAIEnabled()) rpAITurn(text);
+  else rpScriptTurn();
+}
+
+function rpCustomScenario(text) {
+  return {
+    id: 'custom',
+    emoji: '💬',
+    custom: true,
+    char: ['Νίκος', 'Nikos'],
+    title: [t('rpCustomTitle'), t('rpCustomTitle')],
+    sub: [text, text],
+    opening: ['Καλημέρα σας! Πείτε μου, τι χρειάζεστε;', 'kaliméra sas! píte mou, ti chriázeste?', 'בוקר טוב! תגידו לי, מה אתם צריכים?', 'Good morning! Tell me, what do you need?'],
+    hints: [
+      ['Θα ήθελα να ρωτήσω κάτι.', 'tha íthela na rotíso káti', 'הייתי רוצה לשאול משהו.', 'I would like to ask something.'],
+      ['Μπορείτε να μου εξηγήσετε;', 'boríte na mou exigísete?', 'תוכלו להסביר לי?', 'Could you explain to me?'],
+      ['Πόσο κοστίζει;', 'póso kostízi?', 'כמה זה עולה?', 'How much does it cost?']
+    ],
+    steps: [
+      {
+        char: ['Μάλιστα, καταλαβαίνω. Μπορείτε να μου πείτε λίγο περισσότερο;', 'malista, katalavéno. boríte na mou píte lígo perissótero?', 'הבנתי. תוכלו לספר לי קצת יותר?', 'I see, I understand. Could you tell me a bit more?'],
+        hints: [
+          ['Θα ήθελα να ρωτήσω κάτι.', 'tha íthela na rotíso káti', 'הייתי רוצה לשאול משהו.', 'I would like to ask something.'],
+          ['Μπορείτε να μου εξηγήσετε;', 'boríte na mou exigísete?', 'תוכלו להסביר לי?', 'Could you explain to me?'],
+          ['Πόσο κοστίζει;', 'póso kostízi?', 'כמה זה עולה?', 'How much does it cost?']
+        ]
+      },
+      {
+        char: ['Ωραία. Πότε θα θέλατε να γίνει αυτό;', 'oréa. póte tha thélate na gíni aftó?', 'טוב. מתי הייתם רוצים שזה יקרה?', 'Good. When would you like this to happen?'],
+        hints: [
+          ['Σήμερα, αν γίνεται.', 'símera, an gínete', 'היום, אם אפשר.', 'Today, if possible.'],
+          ['Αύριο το πρωί.', 'ávrio to proí', 'מחר בבוקר.', 'Tomorrow morning.'],
+          ['Δεν βιάζομαι.', 'den viázome', 'אני לא ממהר.', 'I am not in a hurry.']
+        ]
+      },
+      {
+        char: ['Εντάξει, αυτό μπορεί να γίνει. Θέλετε και κάτι άλλο;', 'entáxi, aftó borí na gíni. thélete ke káti állo?', 'בסדר, זה יכול לקרות. תרצו גם משהו אחר?', 'Okay, that can be done. Would you like anything else?'],
+        hints: [
+          ['Όχι, ευχαριστώ.', 'óchi, efcharistó', 'לא, תודה.', 'No, thanks.'],
+          ['Ναι, μια ερώτηση ακόμα.', 'ne, mia erótisi akóma', 'כן, עוד שאלה אחת.', 'Yes, one more question.'],
+          ['Πόσο καιρό θα πάρει;', 'póso kairó tha párei?', 'כמה זמן זה ייקח?', 'How long will it take?']
+        ]
+      },
+      {
+        char: ['Τέλεια. Να το κανονίσουμε. Ευχαριστώ πολύ!', 'téleia. na to kanonísoume. efcharistó polí!', 'מצוין. נסדר את זה. תודה רבה!', 'Great. Let us arrange it. Thank you very much!'],
+        hints: [
+          ['Ευχαριστώ κι εγώ.', 'efcharistó ki egó', 'גם אני מודה.', 'Thank you too.'],
+          ['Τα λέμε σύντομα.', 'ta léme sýntoma', 'נתראה בקרוב.', 'See you soon.'],
+          ['Καλή συνέχεια.', 'kalí synécheia', 'יום טוב.', 'Have a good day.']
+        ]
+      }
+    ],
+    closing: ['Καλή συνέχεια! Γεια σας!', 'kalí synécheia! gia sas!', 'יום טוב! שלום!', 'Have a good day! Goodbye!']
+  };
+}
+
+function rpStartCustom() {
+  const ta = $('#rpCustom');
+  const text = ta ? ta.value.trim() : '';
+  if (!text) { toast(t('rpCustomEmpty'), 'error'); return; }
+  rpStart(rpCustomScenario(text));
+  if (!rpAIEnabled()) toast(t('rpCustomScriptNote'));
+}
+
+function rpRestartChat() {
+  if (state.roleplay.scenario) rpStart(state.roleplay.scenario);
+}
+
+function rpChangeScenario() {
+  stopRoleplayMic();
+  cancelAllSpeech();
+  const rp = state.roleplay;
+  rp.scenario = null;
+  rp.idx = 0;
+  rp.messages = [];
+  rp.busy = false;
+  rp.done = false;
+  rp.history = [];
+  renderRoleplayChat();
+}
+
+function onRoleplayClick(e) {
+  const start = e.target.closest('[data-rp-start]');
+  if (start) {
+    const sc = RP_SCENARIOS.find((s) => s.id === start.dataset.rpStart);
+    if (sc) rpStart(sc);
+    return;
+  }
+  const act = e.target.closest('[data-rp-act]');
+  if (!act) return;
+  const rp = state.roleplay;
+  const i = Number(act.dataset.i);
+  const m = rp.messages[i];
+  const a = act.dataset.rpAct;
+  if (a === 'speak' || a === 'slow') {
+    if (m) rpSpeak(m.line, a === 'slow');
+  } else if (a === 'tr') {
+    if (m) { m.showTr = !m.showTr; renderRoleplayChat(); }
+  } else if (a === 'hint') {
+    if (m) { m.showHints = !m.showHints; renderRoleplayChat(); }
+  } else if (a === 'speak-hint') {
+    const h = m && m.hints[Number(act.dataset.h)];
+    if (h) rpSpeak(h, true);
+  } else if (a === 'use-hint') {
+    const h = m && m.hints[Number(act.dataset.h)];
+    const input = $('#rpInput');
+    if (h && input) { input.value = rpGet(h, 'el'); input.focus(); }
+  }
+}
+
+/* ---------- roleplay microphone (same de-duplication as retelling) ---------- */
+let rpRecog = null;
+let rpListening = false;
+let rpRestartTimer = null;
+
+function stopRoleplayMicUI() {
+  const btn = $('#rpMicBtn');
+  if (btn) btn.classList.remove('is-listening');
+  const tr = $('#rpTranscript');
+  if (tr) { tr.textContent = ''; tr.classList.remove('is-interim'); }
+  const input = $('#rpInput');
+  if (input && SR) input.placeholder = t('rpTypePh');
+}
+
+function stopRoleplayMic() {
+  rpListening = false;
+  clearTimeout(rpRestartTimer);
+  try { if (rpRecog) rpRecog.stop(); } catch (e) { /* noop */ }
+  rpRecog = null;
+  stopRoleplayMicUI();
+}
+
+function rpCommitSpeech(txt) {
+  const input = $('#rpInput');
+  if (!input) return;
+  const merged = mergeTranscript(input.value, txt);
+  if (merged === null) return;
+  input.value = merged;
+}
+
+function startRoleplayRecognition() {
+  if (!SR || !rpListening) return;
+  rpRecog = new SR();
+  rpRecog.lang = 'el-GR';
+  rpRecog.interimResults = true;
+  rpRecog.continuous = false;
+  rpRecog.maxAlternatives = 1;
+
+  const tr = $('#rpTranscript');
+
+  rpRecog.onresult = (ev) => {
+    let interim = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const r = ev.results[i];
+      const txt = r[0] ? r[0].transcript : '';
+      if (r.isFinal) rpCommitSpeech(txt);
+      else interim += txt + ' ';
+    }
+    if (tr) {
+      tr.textContent = interim.trim();
+      tr.classList.toggle('is-interim', !!interim.trim());
+    }
+  };
+
+  rpRecog.onerror = (ev) => {
+    const err = ev.error;
+    if (err === 'no-speech' || err === 'aborted') {
+      if (err === 'no-speech' && tr) tr.textContent = t('micNoSpeech');
+      return;
+    }
+    if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'audio-capture') {
+      stopRoleplayMic();
+      toast(err === 'audio-capture' ? t('micStartFail') : t('micDenied'), 'error');
+    } else if (err === 'network') {
+      stopRoleplayMic();
+      toast(t('micNetwork'), 'error');
+    }
+  };
+
+  rpRecog.onend = () => {
+    if (!rpListening) { stopRoleplayMicUI(); return; }
+    if (tr) { tr.textContent = ''; tr.classList.remove('is-interim'); }
+    clearTimeout(rpRestartTimer);
+    rpRestartTimer = setTimeout(() => {
+      if (!rpListening) return;
+      startRoleplayRecognition();
+    }, 250);
+  };
+
+  try { rpRecog.start(); } catch (e) {
+    rpListening = false;
+    stopRoleplayMicUI();
+    toast(t('micStartFail'), 'error');
+  }
+}
+
+function toggleRoleplayMic() {
+  if (!SR) { toast(t('rpMicUnsupported'), 'error'); return; }
+  if (rpListening) { stopRoleplayMic(); return; }
+  const rp = state.roleplay;
+  if (!rp.scenario || rp.done || rp.busy) return;
+
+  cancelAllSpeech();
+  try { if (synth) synth.cancel(); } catch (e) { /* noop */ }
+  if (listening) { try { recog && recog.stop(); } catch (e) { /* noop */ } }
+  if (retellListening) stopRetellMic();
+
+  rpListening = true;
+  const btn = $('#rpMicBtn');
+  if (btn) btn.classList.add('is-listening');
+  const tr = $('#rpTranscript');
+  if (tr) { tr.textContent = ''; tr.classList.add('is-interim'); }
+  const input = $('#rpInput');
+  if (input) input.placeholder = t('rpListening');
+  startRoleplayRecognition();
+}
+
+/* ---------- main view switching ---------- */
+function syncViewTabs() {
+  $$('[data-view-tab]').forEach((b) => {
+    const on = b.dataset.viewTab === state.view;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+
+function showView(view) {
+  const v = view === 'roleplay' ? 'roleplay' : 'stories';
+  if (v === state.view) { syncViewTabs(); return; }
+  if (v === 'roleplay') {
+    cancelAllSpeech();
+    if (retellListening) stopRetellMic();
+    if (listening) { try { recog && recog.stop(); } catch (e) { /* noop */ } }
+  }
+  if (v === 'stories' && state.view === 'roleplay') stopRoleplayMic();
+
+  state.view = v;
+  syncViewTabs();
+  const stepper = $('#stepperWrap');
+  if (stepper) stepper.hidden = v === 'roleplay';
+
+  if (v === 'roleplay') {
+    $$('.panel').forEach((p) => { p.hidden = p.id !== 'panel-roleplay'; });
+    renderRoleplay();
+  } else {
+    goStep(state.step);
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* =========================================================
    boot
    ========================================================= */
 function init() {
@@ -5461,6 +6485,8 @@ function init() {
   const start = allStories().find((s) => s.id === state.storyId) || STORIES[0];
   loadStory(start, { silent: true });
   goStep(1);
+  syncViewTabs();
+  renderRoleplay();
 
   if (!micSupported()) {
     const mic = $('#btnMic');
