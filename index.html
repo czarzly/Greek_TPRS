@@ -4162,6 +4162,7 @@ function goStep(n) {
   n = Number(n);
   if (![1, 2, 3].includes(n)) return;
   cancelAllSpeech();
+  if (n !== 3 && retellListening) stopRetellMic();
   state.step = n;
   $$('.panel').forEach((p) => { p.hidden = p.id !== `panel-${n}`; });
   $$('#stepper .step').forEach((b) => {
@@ -4459,6 +4460,8 @@ function toggleMic() {
    ========================================================= */
 let retellRecog = null;
 let retellListening = false;
+let retellRestartTimer = null;
+let retellCommitted = '';
 
 function resetRetell() {
   state.retell = { text: '', resultHtml: '' };
@@ -4468,7 +4471,8 @@ function resetRetell() {
   if (tr) { tr.textContent = ''; tr.classList.remove('is-interim'); }
   const res = $('#retellResult');
   if (res) res.innerHTML = '';
-  stopRetellMicUI();
+  retellCommitted = '';
+  stopRetellMic();
 }
 
 function renderRetell() {
@@ -4479,6 +4483,8 @@ function renderRetell() {
 }
 
 function stopRetellMicUI() {
+  clearTimeout(retellRestartTimer);
+  retellRestartTimer = null;
   retellListening = false;
   const btn = $('#btnRetellMic');
   if (btn) btn.classList.remove('is-listening');
@@ -4487,15 +4493,107 @@ function stopRetellMicUI() {
     lbl.textContent = micSupported() ? t('micRetell') : t('micTypeRetell');
   }
   const tr = $('#retellTranscript');
-  if (tr) tr.classList.remove('is-interim');
+  if (tr) { tr.textContent = ''; tr.classList.remove('is-interim'); }
 }
 
-function appendRetell(txt) {
-  const t = String(txt || '').trim();
-  if (!t) return;
-  state.retell.text = (state.retell.text ? state.retell.text + ' ' : '') + t;
+function stopRetellMic() {
+  retellListening = false;
+  clearTimeout(retellRestartTimer);
+  retellRestartTimer = null;
+  const r = retellRecog;
+  retellRecog = null;
+  try { r && r.stop(); } catch (e) { /* noop */ }
+  stopRetellMicUI();
+}
+
+function normRetell(s) {
+  let v = String(s || '').toLowerCase();
+  try { v = v.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) { /* noop */ }
+  return v.replace(/[.,!;·«»"'’]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+/* Keeps only final sentences in committed text; ignores repeats Chrome sends again. */
+function commitRetellFinal(txt) {
+  const clean = String(txt || '').replace(/\s+/g, ' ').trim();
+  const cNorm = normRetell(clean);
+  if (!cNorm) return;
+  const prev = retellCommitted.trim();
+  const pNorm = normRetell(prev);
+  if (pNorm && pNorm.endsWith(cNorm)) return;
+
+  const prevWords = prev ? prev.split(/\s+/).map(normRetell).filter(Boolean) : [];
+  const newWords = clean.split(/\s+/).filter(Boolean);
+  let overlap = 0;
+  const maxK = Math.min(prevWords.length, newWords.length);
+  for (let k = maxK; k > 0; k--) {
+    if (prevWords.slice(-k).join(' ') === newWords.slice(0, k).map(normRetell).join(' ')) { overlap = k; break; }
+  }
+  const addition = newWords.slice(overlap).join(' ');
+  if (!addition) return;
+
+  retellCommitted = prev ? prev + ' ' + addition : addition;
+  state.retell.text = retellCommitted;
   const ta = $('#retellText');
-  if (ta) ta.value = state.retell.text;
+  if (ta) ta.value = retellCommitted;
+}
+
+function startRetellRecognition() {
+  if (!SR || !retellListening) return;
+  retellRecog = new SR();
+  retellRecog.lang = 'el-GR';
+  retellRecog.interimResults = true;
+  retellRecog.continuous = false;
+  retellRecog.maxAlternatives = 1;
+
+  const tr = $('#retellTranscript');
+
+  retellRecog.onresult = (ev) => {
+    let interim = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const r = ev.results[i];
+      const txt = r[0] ? r[0].transcript : '';
+      if (r.isFinal) commitRetellFinal(txt);
+      else interim += txt + ' ';
+    }
+    if (tr) {
+      tr.textContent = interim.trim();
+      tr.classList.toggle('is-interim', !!interim.trim());
+    }
+  };
+
+  retellRecog.onerror = (ev) => {
+    const err = ev.error;
+    if (err === 'no-speech' || err === 'aborted') {
+      if (err === 'no-speech') {
+        const l = $('#retellMicLabel');
+        if (l) l.textContent = t('micNoSpeech');
+      }
+      return;
+    }
+    if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'audio-capture') {
+      stopRetellMicUI();
+      toast(err === 'audio-capture' ? t('micStartFail') : t('micDenied'), 'error');
+    } else if (err === 'network') {
+      stopRetellMicUI();
+      toast(t('micNetwork'), 'error');
+    }
+  };
+
+  retellRecog.onend = () => {
+    if (!retellListening) { stopRetellMicUI(); return; }
+    if (tr) { tr.textContent = ''; tr.classList.remove('is-interim'); }
+    clearTimeout(retellRestartTimer);
+    retellRestartTimer = setTimeout(() => {
+      if (!retellListening) return;
+      startRetellRecognition();
+    }, 250);
+  };
+
+  try { retellRecog.start(); } catch (e) {
+    retellListening = false;
+    stopRetellMicUI();
+    toast(t('micStartFail'), 'error');
+  }
 }
 
 function toggleRetellMic() {
@@ -4504,17 +4602,13 @@ function toggleRetellMic() {
     return;
   }
   if (retellListening) {
-    try { retellRecog && retellRecog.stop(); } catch (e) { /* noop */ }
+    stopRetellMic();
     return;
   }
   cancelAllSpeech();
   try { if (synth) synth.cancel(); } catch (e) { /* noop */ }
 
-  retellRecog = new SR();
-  retellRecog.lang = 'el-GR';
-  retellRecog.interimResults = true;
-  retellRecog.continuous = true;
-  retellRecog.maxAlternatives = 1;
+  retellCommitted = String(state.retell.text || '').trim();
   retellListening = true;
 
   const btn = $('#btnRetellMic');
@@ -4524,39 +4618,11 @@ function toggleRetellMic() {
   const tr = $('#retellTranscript');
   if (tr) { tr.textContent = ''; tr.classList.add('is-interim'); }
 
-  retellRecog.onresult = (ev) => {
-    let interim = '';
-    for (let i = ev.resultIndex; i < ev.results.length; i++) {
-      const r = ev.results[i];
-      const txt = r[0] ? r[0].transcript : '';
-      if (r.isFinal) appendRetell(txt);
-      else interim += ' ' + txt;
-    }
-    if (tr) {
-      tr.textContent = interim.trim();
-      tr.classList.toggle('is-interim', !!interim.trim());
-    }
-  };
-  retellRecog.onerror = (ev) => {
-    stopRetellMicUI();
-    if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
-      toast(t('micDenied'), 'error');
-    } else if (ev.error === 'no-speech') {
-      const l = $('#retellMicLabel');
-      if (l) l.textContent = t('micNoSpeech');
-    } else if (ev.error === 'network') {
-      toast(t('micNetwork'), 'error');
-    }
-  };
-  retellRecog.onend = () => { stopRetellMicUI(); };
-  try { retellRecog.start(); } catch (e) {
-    stopRetellMicUI();
-    toast(t('micStartFail'), 'error');
-  }
+  startRetellRecognition();
 }
 
 function clearRetell() {
-  if (retellListening) { try { retellRecog && retellRecog.stop(); } catch (e) { /* noop */ } }
+  stopRetellMic();
   resetRetell();
   toast(t('cleared'));
 }
