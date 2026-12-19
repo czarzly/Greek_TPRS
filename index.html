@@ -610,7 +610,7 @@ html[lang="en"] .drill-instruction{text-align:left}
 
     <div class="card" id="rpPickerCard">
       <h3 data-i18n="rpPickTitle">בחרו תרחיש</h3>
-      <p class="muted-sm" data-i18n="rpPickDesc">שישה תרחישים מחיי היום־יום. בכל תרחיש חמישה שלבים: שומעים את הדמות, אומרים את המשפט הנכון ומתקדמים.</p>
+      <p class="muted-sm" data-i18n="rpPickDesc">אחד עשר תרחישים מחיי היום־יום. בכל תרחיש עשרה שלבים: שומעים את הדמות, אומרים את המשפט הנכון ומתקדמים.</p>
       <div class="rp-scenarios" id="rpScenarios"></div>
     </div>
 
@@ -3333,7 +3333,7 @@ const UI_STRINGS = {
     rpTitle: 'סימולטור שיחות — תרגול דיבור מודרך',
     rpDesc: 'בכל שלב הדמות אומרת משפט ביוונית, ואתם מקבלים הנחיה מדויקת מה לומר. אומרים בקול או מקלידים, מקבלים בדיקה חכמה ושני ניסיונות — ואז ממשיכים הלאה.',
     rpPickTitle: 'בחרו תרחיש',
-    rpPickDesc: 'שישה תרחישים מחיי היום־יום. בכל תרחיש חמישה שלבים: שומעים את הדמות, אומרים את המשפט הנכון ומתקדמים.',
+    rpPickDesc: 'אחד עשר תרחישים מחיי היום־יום. בכל תרחיש עשרה שלבים: שומעים את הדמות, אומרים את המשפט הנכון ומתקדמים.',
     rpBackToScenarios: 'בחירת תרחיש אחר',
     rpRestart: '↺ התחל מחדש',
     rpReplay: '🔊 השמעה חוזרת',
@@ -3341,6 +3341,7 @@ const UI_STRINGS = {
     rpTranslate: '👁 תרגום',
     rpHideTranslate: '🙈 הסתר תרגום',
     rpSayInGreek: 'תגיד ביוונית: {text}',
+    rpSayInGreekF: 'תגידי ביוונית: {text}',
     rpShowAnswer: '👁 הצג תשובה נכונה',
     rpHideAnswer: '🙈 הסתר תשובה',
     rpAnswerTitle: 'התשובה הנכונה',
@@ -3569,7 +3570,7 @@ const UI_STRINGS = {
     rpTitle: 'Conversation simulator — guided speaking drill',
     rpDesc: 'At every step the character says a Greek line, and you get a clear instruction for the exact sentence to say. Answer by voice or typing, get a smart check and two attempts — then move on.',
     rpPickTitle: 'Choose a scenario',
-    rpPickDesc: 'Six everyday situations. Each scenario has five steps: hear the character, say the right sentence and move on.',
+    rpPickDesc: 'Eleven everyday situations. Each scenario has ten steps: hear the character, say the right sentence and move on.',
     rpBackToScenarios: 'Choose another scenario',
     rpRestart: '↺ Start over',
     rpReplay: '🔊 Replay',
@@ -3577,6 +3578,7 @@ const UI_STRINGS = {
     rpTranslate: '👁 Translation',
     rpHideTranslate: '🙈 Hide translation',
     rpSayInGreek: 'Say in Greek: {text}',
+    rpSayInGreekF: 'Say in Greek: {text}',
     rpShowAnswer: '👁 Show the correct answer',
     rpHideAnswer: '🙈 Hide answer',
     rpAnswerTitle: 'The correct answer',
@@ -5679,326 +5681,1965 @@ const RP_FIELDS = ['el', 'tr', 'he', 'en'];
      alt    — optional additional accepted Greek phrasings */
 const DRILL_SCENARIOS = [
   {
-    id: 'cafe',
-    emoji: '☕',
-    char: ['Μαρία', 'Maria'],
-    title: ['הזמנת קפה פרדו וקרואסון', 'Ordering a freddo and a croissant'],
-    sub: ['בית קפה שכונתי באתונה', 'A neighbourhood café in Athens'],
-    steps: [
+    "id": "cafe",
+    "emoji": "☕",
+    "char": [
+      "Μαρία",
+      "Maria"
+    ],
+    "title": [
+      "הזמנת קפה פרדו וקרואסון",
+      "Ordering a freddo and a croissant"
+    ],
+    "sub": [
+      "בית קפה שכונתי באתונה",
+      "A neighbourhood café in Athens"
+    ],
+    "steps": [
       {
-        char: ['Καλημέρα σας! Τι θα πάρετε σήμερα;', 'kaliméra sas! ti tha párete símera?', 'בוקר טוב! מה תיקחו היום?', 'Good morning! What will you have today?'],
-        sayHe: 'אני רוצה קפה פרדו אספרסו, בבקשה',
-        sayEn: 'I would like a freddo espresso, please',
-        expect: 'Θέλω έναν freddo espresso, παρακαλώ.',
-        trHe: 'תֶ׳לוֹ אֶנָן פְרֶדוֹ אֶסְפְּרֶסוֹ, פָּרָקָלוֹ',
-        trEn: 'Thélo énan freddo espresso, parakaló',
-        alt: ['Θέλω έναν φρέντο εσπρέσο παρακαλώ.', 'Έναν freddo espresso παρακαλώ.']
+        "char": [
+          "Καλημέρα σας! Τι θα πάρετε σήμερα;",
+          "kaliméra sas! ti tha párete símera?",
+          "בוקר טוב! מה תיקחו היום?",
+          "Good morning! What will you have today?"
+        ],
+        "sayHe": "אני רוצה קפה פרדו אספרסו, בבקשה",
+        "sayEn": "I would like a freddo espresso, please",
+        "expect": "Θέλω έναν freddo espresso, παρακαλώ.",
+        "trHe": "תֶ׳לוֹ אֶנָן פְרֶדוֹ אֶסְפְּרֶסוֹ, פָּרָקָלוֹ",
+        "trEn": "Thélo énan freddo espresso, parakaló",
+        "alt": [
+          "Θέλω έναν φρέντο εσπρέσο παρακαλώ.",
+          "Έναν freddo espresso παρακαλώ."
+        ]
       },
       {
-        char: ['Βεβαίως. Με ζάχαρη ή χωρίς;', 'vevéos. me záchari i chorís?', 'בטח. עם סוכר או בלי?', 'Certainly. With sugar or without?'],
-        sayHe: 'בלי סוכר, בבקשה',
-        sayEn: 'Without sugar, please',
-        expect: 'Χωρίς ζάχαρη, παρακαλώ.',
-        trHe: 'חוֹרִיס זָאחָרִי, פָּרָקָלוֹ',
-        trEn: 'Chorís záchari, parakaló',
-        alt: ['Χωρίς ζάχαρη ευχαριστώ.']
+        "char": [
+          "Βεβαίως. Με ζάχαρη ή χωρίς;",
+          "vevéos. me záchari i chorís?",
+          "בטח. עם סוכר או בלי?",
+          "Certainly. With sugar or without?"
+        ],
+        "sayHe": "בלי סוכר, בבקשה",
+        "sayEn": "Without sugar, please",
+        "expect": "Χωρίς ζάχαρη, παρακαλώ.",
+        "trHe": "חוֹרִיס זָאחָרִי, פָּרָקָלוֹ",
+        "trEn": "Chorís záchari, parakaló",
+        "alt": [
+          "Χωρίς ζάχαρη ευχαριστώ."
+        ]
       },
       {
-        char: ['Θέλετε και ένα κρουασάν μαζί;', 'thélete ke éna krouasán mazí?', 'תרצו גם קרואסון ביחד?', 'Would you like a croissant with it?'],
-        sayHe: 'כן, קרואסון עם חמאה, בבקשה',
-        sayEn: 'Yes, a croissant with butter, please',
-        expect: 'Ναι, ένα κρουασάν με βούτυρο, παρακαλώ.',
-        trHe: 'נֶה, אֶנָה קְרוּאָסָאן מֶה ווּטִירוֹ, פָּרָקָלוֹ',
-        trEn: 'Ne, éna krouasán me voútiro, parakaló',
-        alt: ['Ναι, ένα κρουασάν παρακαλώ.']
+        "char": [
+          "Θέλετε και ένα κρουασάν μαζί;",
+          "thélete ke éna krouasán mazí?",
+          "תרצו גם קרואסון ביחד?",
+          "Would you like a croissant with it?"
+        ],
+        "sayHe": "כן, קרואסון עם חמאה, בבקשה",
+        "sayEn": "Yes, a croissant with butter, please",
+        "expect": "Ναι, ένα κρουασάν με βούτυρο, παρακαλώ.",
+        "trHe": "נֶה, אֶנָה קְרוּאָסָאן מֶה ווּטִירוֹ, פָּרָקָלוֹ",
+        "trEn": "Ne, éna krouasán me voútiro, parakaló",
+        "alt": [
+          "Ναι, ένα κρουασάν παρακαλώ."
+        ]
       },
       {
-        char: ['Ωραία. Να σας φέρω και λίγο νερό;', 'oréa. na sas féro ke lígo neró?', 'מצוין. להביא לכם גם קצת מים?', 'Great. Shall I bring you some water too?'],
-        sayHe: 'כן, כוס מים, תודה',
-        sayEn: 'Yes, a glass of water, thank you',
-        expect: 'Ναι, ένα ποτήρι νερό, ευχαριστώ.',
-        trHe: 'נֶה, אֶנָה פּוֹטִירִי נֶרוֹ, אֶפְחָרִיסְטוֹ',
-        trEn: 'Ne, éna potíri neró, efcharistó',
-        alt: ['Ναι, λίγο νερό παρακαλώ.']
+        "char": [
+          "Ωραία. Να σας φέρω και λίγο νερό;",
+          "oréa. na sas féro ke lígo neró?",
+          "מצוין. להביא לכם גם קצת מים?",
+          "Great. Shall I bring you some water too?"
+        ],
+        "sayHe": "כן, כוס מים, תודה",
+        "sayEn": "Yes, a glass of water, thank you",
+        "expect": "Ναι, ένα ποτήρι νερό, ευχαριστώ.",
+        "trHe": "נֶה, אֶנָה פּוֹטִירִי נֶרוֹ, אֶפְחָרִיסְטוֹ",
+        "trEn": "Ne, éna potíri neró, efcharistó",
+        "alt": [
+          "Ναι, λίγο νερό παρακαλώ."
+        ]
       },
       {
-        char: ['Ορίστε. Θα πληρώσετε τώρα ή στο ταμείο;', 'oríste. tha plirósete tóra i sto tamío?', 'בבקשה. תשלמו עכשיו או בקופה?', 'Here you are. Will you pay now or at the counter?'],
-        sayHe: 'אני אשלם בקופה, תודה',
-        sayEn: 'I will pay at the counter, thank you',
-        expect: 'Θα πληρώσω στο ταμείο, ευχαριστώ.',
-        trHe: 'תָ׳ה פְּלִירוֹסוֹ סְטוֹ טָאמִיוֹ, אֶפְחָרִיסְטוֹ',
-        trEn: 'Tha pliróso sto tamío, efcharistó',
-        alt: ['Στο ταμείο, ευχαριστώ.']
+        "char": [
+          "Ορίστε. Θα πληρώσετε τώρα ή στο ταμείο;",
+          "oríste. tha plirósete tóra i sto tamío?",
+          "בבקשה. תשלמו עכשיו או בקופה?",
+          "Here you are. Will you pay now or at the counter?"
+        ],
+        "sayHe": "אני אשלם בקופה, תודה",
+        "sayEn": "I will pay at the counter, thank you",
+        "expect": "Θα πληρώσω στο ταμείο, ευχαριστώ.",
+        "trHe": "תָ׳ה פְּלִירוֹסוֹ סְטוֹ טָאמִיוֹ, אֶפְחָרִיסְטוֹ",
+        "trEn": "Tha pliróso sto tamío, efcharistó",
+        "alt": [
+          "Στο ταμείο, ευχαριστώ."
+        ]
+      },
+      {
+        "char": [
+          "Βεβαίως. Θέλετε απόδειξη;",
+          "vevéos. thélete apódeixi?",
+          "בטח. תרצו קבלה?",
+          "Of course. Would you like a receipt?"
+        ],
+        "sayHe": "כן, אני רוצה קבלה, בבקשה",
+        "sayEn": "Yes, I would like a receipt, please",
+        "expect": "Ναι, θέλω απόδειξη, παρακαλώ.",
+        "trHe": "נֶה, תֶ׳לוֹ אַפּוֹדִיקְסִי, פָּרָקָלוֹ",
+        "trEn": "Ne, thélo apódeixi, parakaló",
+        "alt": [
+          "Ναι, μια απόδειξη παρακαλώ."
+        ]
+      },
+      {
+        "char": [
+          "Ο πάγκος είναι εκεί. Θέλετε κάτι άλλο;",
+          "o págos íne ekí. thélete káti állo?",
+          "הדלפק שם. תרצו משהו אחר?",
+          "The counter is there. Would you like anything else?"
+        ],
+        "sayHe": "לא, תודה. אפשר להשתמש בשירותים?",
+        "sayEn": "No, thanks. May I use the toilet?",
+        "expect": "Όχι, ευχαριστώ. Μπορώ να χρησιμοποιήσω την τουαλέτα;",
+        "trHe": "אוֹחִי, אֶפְחָרִיסְטוֹ. בּוֹרוֹ נָה חְרִיסִימוֹפִּיִסוֹ טִין טוּאָלֶטָה?",
+        "trEn": "Óchi, efcharistó. Boró na chrisimopoiíso tin toualéta?",
+        "alt": [
+          "Όχι, ευχαριστώ. Πού είναι η τουαλέτα;"
+        ]
+      },
+      {
+        "char": [
+          "Η τουαλέτα είναι στο βάθος, δεξιά.",
+          "i toualéta íne sto váthos, dexiá.",
+          "השירותים בסוף, מימין.",
+          "The toilet is at the back, on the right."
+        ],
+        "sayHe": "תודה. יש לכם Wi-Fi?",
+        "sayEn": "Thank you. Do you have Wi-Fi?",
+        "expect": "Ευχαριστώ. Έχετε Wi-Fi;",
+        "trHe": "אֶפְחָרִיסְטוֹ. אֶחֶטֶה Wi-Fi?",
+        "trEn": "Efcharistó. Échete Wi-Fi?",
+        "alt": [
+          "Ευχαριστώ. Υπάρχει Wi-Fi;"
+        ]
+      },
+      {
+        "char": [
+          "Ναι, το δίκτυο λέγεται «Cafe Athens».",
+          "ne, to díktyo légete «Cafe Athens».",
+          "כן, הרשת נקראת „Cafe Athens”.",
+          "Yes, the network is called “Cafe Athens”."
+        ],
+        "sayHe": "מעולה. מה הסיסמה?",
+        "sayEn": "Great. What is the password?",
+        "expect": "Τέλεια. Ποιος είναι ο κωδικός;",
+        "trHe": "טֶלֶיָה. פִּיוֹס אִינֶה אוֹ קוֹדִיקוֹס?",
+        "trEn": "Téleia. Poios íne o kodikós?",
+        "alt": [
+          "Τέλεια. Ποιος είναι ο κωδικός του Wi-Fi;"
+        ]
+      },
+      {
+        "char": [
+          "Ο κωδικός είναι 1234. Καλή σας μέρα!",
+          "o kodikós íne 1234. kalí sas méra!",
+          "הסיסמה היא 1234. יום טוב!",
+          "The password is 1234. Have a good day!"
+        ],
+        "sayHe": "תודה רבה! יום טוב גם לך!",
+        "sayEn": "Thank you very much! Have a good day too!",
+        "expect": "Ευχαριστώ πολύ! Καλή σας μέρα!",
+        "trHe": "אֶפְחָרִיסְטוֹ פּוֹלִי! קָלִי סָאס מֶרָה!",
+        "trEn": "Efcharistó polí! Kalí sas méra!",
+        "alt": [
+          "Ευχαριστώ πολύ! Καλή μέρα!"
+        ]
       }
     ]
   },
   {
-    id: 'market',
-    emoji: '🍅',
-    char: ['Κυρία Ελένη', 'Mrs. Eleni'],
-    title: ['קנייה בשוק השכונתי (Λαϊκή)', 'Shopping at the local market (Λαϊκή)'],
-    sub: ['ירקות, פירות וזיתים', 'Vegetables, fruit and olives'],
-    steps: [
+    "id": "market",
+    "emoji": "🍅",
+    "char": [
+      "Κυρία Ελένη",
+      "Mrs. Eleni"
+    ],
+    "title": [
+      "קנייה בשוק השכונתי (Λαϊκή)",
+      "Shopping at the local market (Λαϊκή)"
+    ],
+    "sub": [
+      "ירקות, פירות וזיתים",
+      "Vegetables, fruit and olives"
+    ],
+    "steps": [
       {
-        char: ['Ελάτε, ελάτε! Τι θέλετε σήμερα;', 'eláte, eláte! ti thélete símera?', 'בואו, בואו! מה תרצו היום?', 'Come, come! What would you like today?'],
-        sayHe: 'אני רוצה קילו עגבניות, בבקשה',
-        sayEn: 'I want a kilo of tomatoes, please',
-        expect: 'Θέλω ένα κιλό ντομάτες, παρακαλώ.',
-        trHe: 'תֶ׳לוֹ אֶנָה קִילוֹ דוֹמָאטֶס, פָּרָקָלוֹ',
-        trEn: 'Thélo éna kiló domátes, parakaló',
-        alt: ['Θα ήθελα ένα κιλό ντομάτες.']
+        "char": [
+          "Ελάτε, ελάτε! Τι θέλετε σήμερα;",
+          "eláte, eláte! ti thélete símera?",
+          "בואו, בואו! מה תרצו היום?",
+          "Come, come! What would you like today?"
+        ],
+        "sayHe": "אני רוצה קילו עגבניות, בבקשה",
+        "sayEn": "I want a kilo of tomatoes, please",
+        "expect": "Θέλω ένα κιλό ντομάτες, παρακαλώ.",
+        "trHe": "תֶ׳לוֹ אֶנָה קִילוֹ דוֹמָאטֶס, פָּרָקָלוֹ",
+        "trEn": "Thélo éna kiló domátes, parakaló",
+        "alt": [
+          "Θα ήθελα ένα κιλό ντομάτες."
+        ]
       },
       {
-        char: ['Οι ντομάτες είναι δύο ευρώ το κιλό. Θέλετε και αγγούρια;', 'i domátes íne dío evró to kiló. thélete ke angoúria?', 'העגבניות שני אירו לקילו. תרצו גם מלפפונים?', 'Tomatoes are two euros a kilo. Would you like cucumbers too?'],
-        sayHe: 'כן, שני מלפפונים, בבקשה',
-        sayEn: 'Yes, two cucumbers, please',
-        expect: 'Ναι, δύο αγγούρια, παρακαλώ.',
-        trHe: 'נֶה, דִיוֹ אַנְגּוּרְיָה, פָּרָקָלוֹ',
-        trEn: 'Ne, dío angoúria, parakaló',
-        alt: ['Ναι, θέλω δύο αγγούρια.']
+        "char": [
+          "Οι ντομάτες είναι δύο ευρώ το κιλό. Θέλετε και αγγούρια;",
+          "i domátes íne dío evró to kiló. thélete ke angoúria?",
+          "העגבניות שני אירו לקילו. תרצו גם מלפפונים?",
+          "Tomatoes are two euros a kilo. Would you like cucumbers too?"
+        ],
+        "sayHe": "כן, שני מלפפונים, בבקשה",
+        "sayEn": "Yes, two cucumbers, please",
+        "expect": "Ναι, δύο αγγούρια, παρακαλώ.",
+        "trHe": "נֶה, דִיוֹ אַנְגּוּרְיָה, פָּרָקָלוֹ",
+        "trEn": "Ne, dío angoúria, parakaló",
+        "alt": [
+          "Ναι, θέλω δύο αγγούρια."
+        ]
       },
       {
-        char: ['Θέλετε και ελιές Καλαμών;', 'thélete ke eliés Kalamón?', 'תרצו גם זיתי קלמטה?', 'Would you like Kalamata olives too?'],
-        sayHe: 'כן, רבע קילו זיתי קלמטה',
-        sayEn: 'Yes, a quarter kilo of Kalamata olives',
-        expect: 'Ναι, ένα τεταρτάκι Καλαμών.',
-        trHe: 'נֶה, אֶנָה טֶטַרְטָאקִי קָלָמוֹן',
-        trEn: 'Ne, éna tetartáki Kalamón',
-        alt: ['Ναι, λίγες ελιές Καλαμών.']
+        "char": [
+          "Θέλετε και ελιές Καλαμών;",
+          "thélete ke eliés Kalamón?",
+          "תרצו גם זיתי קלמטה?",
+          "Would you like Kalamata olives too?"
+        ],
+        "sayHe": "כן, רבע קילו זיתי קלמטה",
+        "sayEn": "Yes, a quarter kilo of Kalamata olives",
+        "expect": "Ναι, ένα τεταρτάκι Καλαμών.",
+        "trHe": "נֶה, אֶנָה טֶטַרְטָאקִי קָלָמוֹן",
+        "trEn": "Ne, éna tetartáki Kalamón",
+        "alt": [
+          "Ναι, λίγες ελιές Καλαμών."
+        ]
       },
       {
-        char: ['Ορίστε. Θέλετε και λίγο μαϊντανό δώρο;', 'oríste. thélete ke lígo maïdanó dóro?', 'בבקשה. תרצו גם קצת פטרוזיליה במתנה?', 'Here you go. Would you like a little parsley as a gift?'],
-        sayHe: 'כן, תודה רבה',
-        sayEn: 'Yes, thank you very much',
-        expect: 'Ναι, ευχαριστώ πολύ.',
-        trHe: 'נֶה, אֶפְחָרִיסְטוֹ פּוֹלִי',
-        trEn: 'Ne, efcharistó polí',
-        alt: ['Ναι, ευχαριστώ.']
+        "char": [
+          "Ορίστε. Θέλετε και λίγο μαϊντανό δώρο;",
+          "oríste. thélete ke lígo maïdanó dóro?",
+          "בבקשה. תרצו גם קצת פטרוזיליה במתנה?",
+          "Here you go. Would you like a little parsley as a gift?"
+        ],
+        "sayHe": "כן, תודה רבה",
+        "sayEn": "Yes, thank you very much",
+        "expect": "Ναι, ευχαριστώ πολύ.",
+        "trHe": "נֶה, אֶפְחָרִיסְטוֹ פּוֹלִי",
+        "trEn": "Ne, efcharistó polí",
+        "alt": [
+          "Ναι, ευχαριστώ."
+        ]
       },
       {
-        char: ['Είναι έξι ευρώ και είκοσι. Μετρητά ή κάρτα;', 'íne éxi evró ke íkosi. metritá i kárta?', 'זה שישה אירו ועשרים. מזומן או כרטיס?', 'That is six twenty. Cash or card?'],
-        sayHe: 'מזומן, הנה עשרה אירו',
-        sayEn: 'Cash, here are ten euros',
-        expect: 'Μετρητά, ορίστε δέκα ευρώ.',
-        trHe: 'מֶטְרִיטָאד, אוֹרִיסְטֶה דֶקָה אֶבְרוֹ',
-        trEn: 'Metritá, oríste déka evró',
-        alt: ['Μετρητά παρακαλώ.', 'Ορίστε δέκα ευρώ.']
+        "char": [
+          "Είναι έξι ευρώ και είκοσι. Μετρητά ή κάρτα;",
+          "íne éxi evró ke íkosi. metritá i kárta?",
+          "זה שישה אירו ועשרים. מזומן או כרטיס?",
+          "That is six twenty. Cash or card?"
+        ],
+        "sayHe": "מזומן, הנה עשרה אירו",
+        "sayEn": "Cash, here are ten euros",
+        "expect": "Μετρητά, ορίστε δέκα ευρώ.",
+        "trHe": "מֶטְרִיטָאד, אוֹרִיסְטֶה דֶקָה אֶבְרוֹ",
+        "trEn": "Metritá, oríste déka evró",
+        "alt": [
+          "Μετρητά παρακαλώ.",
+          "Ορίστε δέκα ευρώ."
+        ]
+      },
+      {
+        "char": [
+          "Ορίστε, τα ρέστα σας: τρία ευρώ και ογδόντα.",
+          "oríste, ta résta sas: tría evró ke ogdónda.",
+          "בבקשה, העודף שלך: שלושה אירו ושמונים.",
+          "Here is your change: three euros and eighty."
+        ],
+        "sayHe": "תודה. אפשר לקבל שקית?",
+        "sayEn": "Thank you. Can I have a bag?",
+        "expect": "Ευχαριστώ. Μπορώ να έχω μια σακούλα;",
+        "trHe": "אֶפְחָרִיסְטוֹ. בּוֹרוֹ נָה אֶחוֹ מִיָה סָאקוּלָה?",
+        "trEn": "Efcharistó. Boró na écho mia sakoula?",
+        "alt": [
+          "Ευχαριστώ. Θέλω μια σακούλα, παρακαλώ."
+        ]
+      },
+      {
+        "char": [
+          "Βεβαίως. Θέλετε και κάτι άλλο;",
+          "vevéos. thélete ke káti állo?",
+          "בטח. תרצו גם משהו אחר?",
+          "Of course. Would you like anything else?"
+        ],
+        "sayHe": "כן, חצי קילו תאנים טריות, בבקשה",
+        "sayEn": "Yes, half a kilo of fresh figs, please",
+        "expect": "Ναι, μισό κιλό φρέσκα σύκα, παρακαλώ.",
+        "trHe": "נֶה, מִיסוֹ קִילוֹ פְרֶסְקָה סִיקָה, פָּרָקָלוֹ",
+        "trEn": "Ne, misó kiló fréska sýka, parakaló",
+        "alt": [
+          "Ναι, θέλω μισό κιλό σύκα."
+        ]
+      },
+      {
+        "char": [
+          "Τα σύκα είναι πέντε ευρώ το κιλό. Πόσα θέλετε;",
+          "ta sýka íne pénte evró to kiló. pósa thélete?",
+          "התאנים חמישה אירו לקילו. כמה תרצו?",
+          "The figs are five euros a kilo. How many would you like?"
+        ],
+        "sayHe": "חצי קילו, בבקשה",
+        "sayEn": "Half a kilo, please",
+        "expect": "Μισό κιλό, παρακαλώ.",
+        "trHe": "מִיסוֹ קִילוֹ, פָּרָקָלוֹ",
+        "trEn": "Misó kiló, parakaló",
+        "alt": [
+          "Μισό κιλό σύκα."
+        ]
+      },
+      {
+        "char": [
+          "Ορίστε μισό κιλό. Κάνουν δύο ευρώ και πενήντα.",
+          "oríste misó kiló. kánoun dío evró ke penínda.",
+          "בבקשה חצי קילו. זה שני אירו וחמישים.",
+          "Here is half a kilo. That is two euros fifty."
+        ],
+        "sayHe": "הנה שלושה אירו. שמור את העודף",
+        "sayEn": "Here are three euros. Keep the change",
+        "expect": "Ορίστε τρία ευρώ. Κρατήστε τα ρέστα.",
+        "trHe": "אוֹרִיסְטֶה טְרִיָה אֶבְרוֹ. קְרָטִיסְטֶה טָה רֶסְטָה.",
+        "trEn": "Oríste tría evró. Kratíste ta résta.",
+        "alt": [
+          "Ορίστε τρία ευρώ."
+        ]
+      },
+      {
+        "char": [
+          "Ευχαριστώ πολύ! Καλή όρεξη!",
+          "efcharistó polí! kalí órexi!",
+          "תודה רבה! בתיאבון!",
+          "Thank you very much! Enjoy your meal!"
+        ],
+        "sayHe": "תודה, להתראות!",
+        "sayEn": "Thanks, goodbye!",
+        "expect": "Ευχαριστώ, αντίο!",
+        "trHe": "אֶפְחָרִיסְטוֹ, אַנְדִיוֹ!",
+        "trEn": "Efcharistó, antío!",
+        "alt": [
+          "Ευχαριστώ, γεια σας!"
+        ]
       }
     ]
   },
   {
-    id: 'landlord',
-    emoji: '🔧',
-    char: ['κ. Νίκος', 'Mr. Nikos'],
-    title: ['שיחה עם בעל הדירה על תיקון', 'Calling the landlord about a repair'],
-    sub: ['ברז מטפטף או רדיאטור מקולקל', 'A dripping tap or a broken radiator'],
-    steps: [
+    "id": "landlord",
+    "emoji": "🔧",
+    "char": [
+      "κ. Νίκος",
+      "Mr. Nikos"
+    ],
+    "title": [
+      "שיחה עם בעל הדירה על תיקון",
+      "Calling the landlord about a repair"
+    ],
+    "sub": [
+      "ברז מטפטף או רדיאטור מקולקל",
+      "A dripping tap or a broken radiator"
+    ],
+    "steps": [
       {
-        char: ['Παρακαλώ; Νίκος εδώ. Τι συνέβη με το διαμέρισμα;', 'parakaló? Níkos edó. ti synévi me to diamérisma?', 'הלו? כאן ניקוס. מה קרה בדירה?', 'Hello? Nikos here. What happened in the apartment?'],
-        sayHe: 'ערב טוב, הברז במטבח מטפטף',
-        sayEn: 'Good evening, the kitchen tap is dripping',
-        expect: 'Καλησπέρα, η βρύση στην κουζίνα στάζει.',
-        trHe: 'קָלִיסְפֶּרָה, אִי וְרִיסִי סְטִין קוּזִינָה סְטָאזִי',
-        trEn: 'Kalispéra, i vrýsi stin kouzína stázi',
-        alt: ['Καλησπέρα, η βρύση στάζει.']
+        "char": [
+          "Παρακαλώ; Νίκος εδώ. Τι συνέβη με το διαμέρισμα;",
+          "parakaló? Níkos edó. ti synévi me to diamérisma?",
+          "הלו? כאן ניקוס. מה קרה בדירה?",
+          "Hello? Nikos here. What happened in the apartment?"
+        ],
+        "sayHe": "ערב טוב, הברז במטבח מטפטף",
+        "sayEn": "Good evening, the kitchen tap is dripping",
+        "expect": "Καλησπέρα, η βρύση στην κουζίνα στάζει.",
+        "trHe": "קָלִיסְפֶּרָה, אִי וְרִיסִי סְטִין קוּזִינָה סְטָאזִי",
+        "trEn": "Kalispéra, i vrýsi stin kouzína stázi",
+        "alt": [
+          "Καλησπέρα, η βρύση στάζει."
+        ]
       },
       {
-        char: ['Κατάλαβα. Πότε ξεκίνησε το πρόβλημα;', 'katálava. póte xekínise to próvlima?', 'הבנתי. מתי התחילה הבעיה?', 'I understand. When did the problem start?'],
-        sayHe: 'זה התחיל אתמול בערב',
-        sayEn: 'It started last night',
-        expect: 'Ξεκίνησε χθες το βράδυ.',
-        trHe: 'קְסֶקִינִיסֶה חְתֶ׳ס טוֹ וְרָאדִי',
-        trEn: 'Xekínise chthes to vrádi',
-        alt: ['Άρχισε χθες το βράδυ.']
+        "char": [
+          "Κατάλαβα. Πότε ξεκίνησε το πρόβλημα;",
+          "katálava. póte xekínise to próvlima?",
+          "הבנתי. מתי התחילה הבעיה?",
+          "I understand. When did the problem start?"
+        ],
+        "sayHe": "זה התחיל אתמול בערב",
+        "sayEn": "It started last night",
+        "expect": "Ξεκίνησε χθες το βράδυ.",
+        "trHe": "קְסֶקִינִיסֶה חְתֶ׳ס טוֹ וְרָאדִי",
+        "trEn": "Xekínise chthes to vrádi",
+        "alt": [
+          "Άρχισε χθες το βράδυ."
+        ]
       },
       {
-        char: ['Μπορώ να στείλω τεχνικό αύριο το πρωί. Είστε σπίτι;', 'boró na stílo technikó ávrio to proí. íste spíti?', 'אני יכול לשלוח טכנאי מחר בבוקר. אתה בבית?', 'I can send a technician tomorrow morning. Will you be home?'],
-        sayHe: 'כן, אהיה בבית בבוקר',
-        sayEn: 'Yes, I will be home in the morning',
-        expect: 'Ναι, θα είμαι σπίτι το πρωί.',
-        trHe: 'נֶה, תָ׳ה אִימֶה סְפִּיטִי טוֹ פְּרוֹאִי',
-        trEn: 'Ne, tha íme spíti to proí',
-        alt: ['Ναι, θα είμαι εδώ.']
+        "char": [
+          "Μπορώ να στείλω τεχνικό αύριο το πρωί. Είστε σπίτι;",
+          "boró na stílo technikó ávrio to proí. íste spíti?",
+          "אני יכול לשלוח טכנאי מחר בבוקר. אתה בבית?",
+          "I can send a technician tomorrow morning. Will you be home?"
+        ],
+        "sayHe": "כן, אהיה בבית בבוקר",
+        "sayEn": "Yes, I will be home in the morning",
+        "expect": "Ναι, θα είμαι σπίτι το πρωί.",
+        "trHe": "נֶה, תָ׳ה אִימֶה סְפִּיטִי טוֹ פְּרוֹאִי",
+        "trEn": "Ne, tha íme spíti to proí",
+        "alt": [
+          "Ναι, θα είμαι εδώ."
+        ]
       },
       {
-        char: ['Εντάξει. Το κόστος το αναλαμβάνω εγώ.', 'entáxi. to kóstos to analamváno egó.', 'בסדר. את העלות אני אקח על עצמי.', 'Okay. I will cover the cost.'],
-        sayHe: 'תודה רבה, מר ניקוס',
-        sayEn: 'Thank you very much, Mr. Nikos',
-        expect: 'Ευχαριστώ πολύ, κύριε Νίκο.',
-        trHe: 'אֶפְחָרִיסְטוֹ פּוֹלִי, קִירְיֶה נִיקוֹ',
-        trEn: 'Efcharistó polí, kýrie Níko',
-        alt: ['Σας ευχαριστώ πολύ.']
+        "char": [
+          "Εντάξει. Το κόστος το αναλαμβάνω εγώ.",
+          "entáxi. to kóstos to analamváno egó.",
+          "בסדר. את העלות אני אקח על עצמי.",
+          "Okay. I will cover the cost."
+        ],
+        "sayHe": "תודה רבה, מר ניקוס",
+        "sayEn": "Thank you very much, Mr. Nikos",
+        "expect": "Ευχαριστώ πολύ, κύριε Νίκο.",
+        "trHe": "אֶפְחָרִיסְטוֹ פּוֹלִי, קִירְיֶה נִיקוֹ",
+        "trEn": "Efcharistó polí, kýrie Níko",
+        "alt": [
+          "Σας ευχαριστώ πολύ."
+        ]
       },
       {
-        char: ['Στείλτε μου μια φωτογραφία στο κινητό, παρακαλώ.', 'stílte mou mia fotografía sto kinitó, parakaló.', 'שלח לי תמונה לנייד, בבקשה.', 'Send me a photo to my phone, please.'],
-        sayHe: 'אשלח לך תמונה מיד',
-        sayEn: 'I will send you a photo right away',
-        expect: 'Θα σας στείλω φωτογραφία αμέσως.',
-        trHe: 'תָ׳ה סָאס סְטִילוֹ פוֹטוֹגְרָפִיָה אַמֶסוֹס',
-        trEn: 'Tha sas stílo fotografía amésos',
-        alt: ['Θα σας στείλω φωτογραφία τώρα.']
+        "char": [
+          "Στείλτε μου μια φωτογραφία στο κινητό, παρακαλώ.",
+          "stílte mou mia fotografía sto kinitó, parakaló.",
+          "שלח לי תמונה לנייד, בבקשה.",
+          "Send me a photo to my phone, please."
+        ],
+        "sayHe": "אשלח לך תמונה מיד",
+        "sayEn": "I will send you a photo right away",
+        "expect": "Θα σας στείλω φωτογραφία αμέσως.",
+        "trHe": "תָ׳ה סָאס סְטִילוֹ פוֹטוֹגְרָפִיָה אַמֶסוֹס",
+        "trEn": "Tha sas stílo fotografía amésos",
+        "alt": [
+          "Θα σας στείλω φωτογραφία τώρα."
+        ]
+      },
+      {
+        "char": [
+          "Τέλεια, την έλαβα. Ο τεχνικός θα έρθει στις εννιά.",
+          "téleia, tin élava. o technikós tha érthi stis enniá.",
+          "מעולה, קיבלתי. הטכנאי יגיע בתשע.",
+          "Great, I received it. The technician will come at nine."
+        ],
+        "sayHe": "בסדר, אהיה מוכן",
+        "sayEn": "Okay, I will be ready",
+        "expect": "Εντάξει, θα είμαι έτοιμος.",
+        "trHe": "אֶנְטָאקְסִי, תָ׳ה אִימֶה אֶטִימוֹס.",
+        "trEn": "Entáxi, tha íme étimos.",
+        "alt": [
+          "Εντάξει, θα περιμένω."
+        ]
+      },
+      {
+        "char": [
+          "Χρειάζεται να αλλάξουμε και το λάστιχο. Το νερό τρέχει πολύ.",
+          "chreiázete na alláxoume ke to lásticho. to neró tréchi polí.",
+          "צריך להחליף גם את הצינור. המים זורמים חזק.",
+          "We also need to change the hose. The water is running a lot."
+        ],
+        "sayHe": "כן, עדיף להחליף אותו",
+        "sayEn": "Yes, it is better to replace it",
+        "expect": "Ναι, καλύτερα να το αλλάξετε.",
+        "trHe": "נֶה, קָלִיטֶרָה נָה טוֹ אַלָקְסֶטֶה.",
+        "trEn": "Ne, kalýtera na to alláxete.",
+        "alt": [
+          "Ναι, αλλάξτε το, παρακαλώ."
+        ]
+      },
+      {
+        "char": [
+          "Εντάξει. Θα φέρω ανταλλακτικό. Έχετε κλειδί για τον υδρομετρητή;",
+          "entáxi. tha féro antallaktikó. échete klidí gia ton ydrometrití?",
+          "בסדר. אבא חלק חילוף. יש לך מפתח למונה המים?",
+          "Okay. I will bring a spare part. Do you have a key for the water meter?"
+        ],
+        "sayHe": "אני לא יודע. איפה מונה המים?",
+        "sayEn": "I don't know. Where is the water meter?",
+        "expect": "Δεν ξέρω. Πού είναι ο υδρομετρητής;",
+        "trHe": "דֶן קְסֶרוֹ. פּוּ אִינֶה אוֹ אִידְרוֹמֶטְרִיטִיס?",
+        "trEn": "Den xéro. Pou íne o ydrometritís?",
+        "alt": [
+          "Δεν ξέρω. Πού βρίσκεται ο υδρομετρητής;"
+        ]
+      },
+      {
+        "char": [
+          "Είναι στο υπόγειο, δίπλα στην είσοδο.",
+          "íne sto ypógeio, dípla stin ísodo.",
+          "הוא במרתף, ליד הכניסה.",
+          "It is in the basement, next to the entrance."
+        ],
+        "sayHe": "בסדר, אמצא אותו",
+        "sayEn": "Okay, I will find it",
+        "expect": "Εντάξει, θα τον βρω.",
+        "trHe": "אֶנְטָאקְסִי, תָ׳ה טוֹן בְּרוֹ.",
+        "trEn": "Entáxi, tha ton vro.",
+        "alt": [
+          "Εντάξει, θα ψάξω."
+        ]
+      },
+      {
+        "char": [
+          "Τέλεια. Τα λέμε αύριο το πρωί. Καληνύχτα!",
+          "téleia. ta léme ávrio to proí. kalinýchta!",
+          "מעולה. נתראה מחר בבוקר. לילה טוב!",
+          "Great. See you tomorrow morning. Good night!"
+        ],
+        "sayHe": "לילה טוב, תודה!",
+        "sayEn": "Good night, thank you!",
+        "expect": "Καληνύχτα, ευχαριστώ!",
+        "trHe": "קָלִינִיחְטָה, אֶפְחָרִיסְטוֹ!",
+        "trEn": "Kalinýchta, efcharistó!",
+        "alt": [
+          "Καληνύχτα σας!"
+        ]
       }
     ]
   },
   {
-    id: 'taverna',
-    emoji: '🐙',
-    char: ['Γιώργος', 'Giorgos'],
-    title: ['הזמנת מנות בטברנה ליד הים', 'Ordering dishes at a seaside taverna'],
-    sub: ['יין, מזטים ודגים', 'Wine, meze and fish'],
-    steps: [
+    "id": "taverna",
+    "emoji": "🥗",
+    "char": [
+      "Γιώργος",
+      "Giorgos"
+    ],
+    "title": [
+      "הזמנת מנות טבעוניות בטברנה בעיר",
+      "Ordering vegan dishes at a city taverna"
+    ],
+    "sub": [
+      "בלי גבינה, ביצים או בשר",
+      "No cheese, eggs or meat"
+    ],
+    "steps": [
       {
-        char: ['Καλώς ήρθατε! Τραπέζι για δύο;', 'kalós írthate! trapézi gia dío?', 'ברוכים הבאים! שולחן לשניים?', 'Welcome! A table for two?'],
-        sayHe: 'כן, לשניים, עם נוף לים',
-        sayEn: 'Yes, for two, with a sea view',
-        expect: 'Ναι, για δύο, με θέα στη θάλασσα.',
-        trHe: 'נֶה, יָה דִיוֹ, מֶה תֶ׳אָה סְטִי תָ׳לָאסָה',
-        trEn: 'Ne, gia dío, me théa sti thálassa',
-        alt: ['Ναι, για δύο άτομα.']
+        "char": [
+          "Καλώς ήρθατε! Τραπέζι για δύο;",
+          "kalós írthate! trapézi gia dío?",
+          "ברוכים הבאים! שולחן לשניים?",
+          "Welcome! A table for two?"
+        ],
+        "sayHe": "כן, לשניים, בבקשה",
+        "sayEn": "Yes, for two, please",
+        "expect": "Ναι, για δύο, παρακαλώ.",
+        "trHe": "נֶה, יָה דִיוֹ, פָּרָקָלוֹ.",
+        "trEn": "Ne, gia dío, parakaló.",
+        "alt": [
+          "Ναι, για δύο άτομα."
+        ]
       },
       {
-        char: ['Ορίστε. Τι θα πιείτε;', 'oríste. ti tha piíte?', 'בבקשה. מה תשתו?', 'Here you are. What will you drink?'],
-        sayHe: 'חצי קילו יין לבן, בבקשה',
-        sayEn: 'Half a kilo of white wine, please',
-        expect: 'Μισό κιλό λευκό κρασί, παρακαλώ.',
-        trHe: 'מִיסוֹ קִילוֹ לֶפְקוֹ קְרָאסִי, פָּרָקָלוֹ',
-        trEn: 'Misó kiló lefkó krasí, parakaló',
-        alt: ['Λίγο λευκό κρασί παρακαλώ.']
+        "char": [
+          "Ορίστε ο κατάλογος. Τι θα θέλατε;",
+          "oríste o katálogos. ti tha thélate?",
+          "הנה התפריט. מה תרצו?",
+          "Here is the menu. What would you like?"
+        ],
+        "sayHe": "מה יש לכם ניסטיסימו או טבעוני?",
+        "sayEn": "What do you have that is vegan?",
+        "expect": "Τι έχετε νηστίσιμο ή βίγκαν;",
+        "trHe": "טִי אֶחֶטֶה נִיסְטִיסִימוֹ אִי וִיגָאן?",
+        "trEn": "Ti échete nistísimo i vígan?",
+        "alt": [
+          "Τι είναι βίγκαν;",
+          "Τι έχετε για βίγκαν;"
+        ]
       },
       {
-        char: ['Θέλετε να φέρω και μεζέδες;', 'thélete na féro ke mezédes?', 'תרצו שאביא גם מזטים?', 'Would you like me to bring some meze too?'],
-        sayHe: 'כן, סלט יווני וצזיקי',
-        sayEn: 'Yes, a Greek salad and tzatziki',
-        expect: 'Ναι, χωριάτικη σαλάτα και τζατζίκι.',
-        trHe: 'נֶה, חוֹרְיָאטִיקִי סָלָאטָה קֶה גָ׳גִ׳יקִי',
-        trEn: 'Ne, choriátiki saláta ke dzadzíki',
-        alt: ['Ναι, φέρτε σαλάτα και τζατζίκι.']
+        "char": [
+          "Έχουμε φάβα, ντολμάδες, χωριάτικη σαλάτα και ψητά λαχανικά.",
+          "échoume fáva, dolmádes, choriátiki saláta ke psitá lachaniká.",
+          "יש לנו פאבה, דולמאדס, סלט יווני וירקות קלויים.",
+          "We have fava, dolmades, Greek salad and roasted vegetables."
+        ],
+        "sayHe": "אני רוצה פאבה ודולמאדס, בבקשה",
+        "sayEn": "I would like fava and dolmades, please",
+        "expect": "Θα ήθελα φάβα και ντολμάδες, παρακαλώ.",
+        "trHe": "תָ׳ה אִיתֶלָה פָאבָה קֶה דוֹלְמָאדֶס, פָּרָקָלוֹ.",
+        "trEn": "Tha íthela fáva ke dolmádes, parakaló.",
+        "alt": [
+          "Θέλω φάβα και ντολμάδες."
+        ]
       },
       {
-        char: ['Σήμερα έχουμε φρέσκο χταπόδι. Το θέλετε;', 'símera échoume frésko chtapódi. to thélete?', 'היום יש תמנון טרי. תרצו אותו?', 'Today we have fresh octopus. Would you like it?'],
-        sayHe: 'כן, אני רוצה את התמנון, בבקשה',
-        sayEn: 'Yes, I want the octopus, please',
-        expect: 'Ναι, θέλω το χταπόδι, παρακαλώ.',
-        trHe: 'נֶה, תֶ׳לוֹ טוֹ חְטָאפּוֹדִי, פָּרָקָלוֹ',
-        trEn: 'Ne, thélo to chtapódi, parakaló',
-        alt: ['Ναι, φέρτε το χταπόδι.']
+        "char": [
+          "Οι ντολμάδες έχουν κρέας. Θέλετε χωρίς κρέας;",
+          "i dolmádes échoun kréas. thélete chorís kréas?",
+          "הדולמאדס עם בשר. תרצו בלי בשר?",
+          "The dolmades have meat. Would you like them without meat?"
+        ],
+        "sayHe": "כן, בלי בשר. הם גם בלי ביצים?",
+        "sayEn": "Yes, without meat. Are they also without eggs?",
+        "expect": "Ναι, χωρίς κρέας. Είναι και χωρίς αυγά;",
+        "trHe": "נֶה, חוֹרִיס קְרֶאָס. אִינֶה קֶה חוֹרִיס אַבְגָה?",
+        "trEn": "Ne, chorís kréas. Íne ke chorís avgá?",
+        "alt": [
+          "Ναι, χωρίς κρέας. Έχουν αυγά;"
+        ]
       },
       {
-        char: ['Θέλετε κάτι για επιδόρπιο;', 'thélete káti gia epidórpio?', 'תרצו משהו לקינוח?', 'Would you like something for dessert?'],
-        sayHe: 'לא, תודה. את החשבון, בבקשה',
-        sayEn: 'No, thanks. The bill, please',
-        expect: 'Όχι, ευχαριστώ. Τον λογαριασμό, παρακαλώ.',
-        trHe: 'אוֹחִי, אֶפְחָרִיסְטוֹ. טוֹן לוֹגָרְיָאסְמוֹ, פָּרָקָלוֹ',
-        trEn: 'Óchi, efcharistó. Ton logariasmó, parakaló',
-        alt: ['Όχι, ευχαριστώ. Τον λογαριασμό.']
+        "char": [
+          "Ναι, είναι χωρίς αυγά. Θέλετε και χωριάτικη σαλάτα;",
+          "ne, íne chorís avgá. thélete ke choriátiki saláta?",
+          "כן, בלי ביצים. תרצו גם סלט יווני?",
+          "Yes, they are without eggs. Would you like a Greek salad too?"
+        ],
+        "sayHe": "כן, אבל בלי פטה, בבקשה",
+        "sayEn": "Yes, but without feta, please",
+        "expect": "Ναι, αλλά χωρίς φέτα, παρακαλώ.",
+        "trHe": "נֶה, אַלָאבְּ חוֹרִיס פֶטָה, פָּרָקָלוֹ.",
+        "trEn": "Ne, allá chorís féta, parakaló.",
+        "alt": [
+          "Ναι, χωρίς φέτα."
+        ]
+      },
+      {
+        "char": [
+          "Βεβαίως. Θέλετε και ψητά λαχανικά ή πατάτες;",
+          "vevéos. thélete ke psitá lachaniká i patátes?",
+          "בטח. תרצו גם ירקות קלויים או צ'יפס?",
+          "Of course. Would you like roasted vegetables or fries too?"
+        ],
+        "sayHe": "כן, ירקות קלויים וצ'יפס, בבקשה",
+        "sayEn": "Yes, roasted vegetables and fries, please",
+        "expect": "Ναι, ψητά λαχανικά και πατάτες, παρακαλώ.",
+        "trHe": "נֶה, פְּסִיטָה לָאחָנִיקָה קֶה פָּטָאטֶס, פָּרָקָלוֹ.",
+        "trEn": "Ne, psitá lachaniká ke patátes, parakaló.",
+        "alt": [
+          "Ναι, και τα δύο."
+        ]
+      },
+      {
+        "char": [
+          "Τι θα πιείτε;",
+          "ti tha piíte?",
+          "מה תשתו?",
+          "What will you drink?"
+        ],
+        "sayHe": "בקבוק מים וכוס יין אדום, בבקשה",
+        "sayEn": "A bottle of water and a glass of red wine, please",
+        "expect": "Ένα μπουκάλι νερό και ένα ποτήρι κόκκινο κρασί, παρακαλώ.",
+        "trHe": "אֶנָה בּוּקָלי נֶרוֹ קֶה אֶנָה פּוֹטִירִי קוֹקִינוֹ קְרָאסִי, פָּרָקָלוֹ.",
+        "trEn": "Éna boukáli neró ke éna potíri kókkino krasí, parakaló.",
+        "alt": [
+          "Νερό και κόκκινο κρασί, παρακαλώ."
+        ]
+      },
+      {
+        "char": [
+          "Ωραία. Το ψωμί έρχεται με βούτυρο. Θέλετε χωρίς βούτυρο;",
+          "oréa. to psomí érchete me voútyro. thélete chorís voútyro?",
+          "מצוין. הלחם מגיע עם חמאה. תרצו בלי חמאה?",
+          "Great. The bread comes with butter. Would you like it without butter?"
+        ],
+        "sayHe": "כן, בלי חמאה, בבקשה",
+        "sayEn": "Yes, without butter, please",
+        "expect": "Ναι, χωρίς βούτυρο, παρακαλώ.",
+        "trHe": "נֶה, חוֹרִיס ווּטִירוֹ, פָּרָקָלוֹ.",
+        "trEn": "Ne, chorís voútyro, parakaló.",
+        "alt": [
+          "Ναι, χωρίς βούτυρο."
+        ]
+      },
+      {
+        "char": [
+          "Εντάξει. Θέλετε κάτι άλλο;",
+          "entáxi. thélete káti állo?",
+          "בסדר. תרצו משהו אחר?",
+          "Okay. Would you like anything else?"
+        ],
+        "sayHe": "לא, תודה. את החשבון, בבקשה",
+        "sayEn": "No, thanks. The bill, please",
+        "expect": "Όχι, ευχαριστώ. Τον λογαριασμό, παρακαλώ.",
+        "trHe": "אוֹחִי, אֶפְחָרִיסְטוֹ. טוֹן לוֹגָרְיָאסְמוֹ, פָּרָקָלוֹ.",
+        "trEn": "Óchi, efcharistó. Ton logariasmó, parakaló.",
+        "alt": [
+          "Όχι, ευχαριστώ. Τον λογαριασμό."
+        ]
+      },
+      {
+        "char": [
+          "Ορίστε, είκοσι δύο ευρώ. Καλή συνέχεια!",
+          "oríste, íkosi dío evró. kalí synécheia!",
+          "בבקשה, עשרים ושניים אירו. יום נעים!",
+          "Here you are, twenty-two euros. Have a nice day!"
+        ],
+        "sayHe": "הנה, תודה רבה, להתראות!",
+        "sayEn": "Here you are, thank you very much, see you!",
+        "expect": "Ορίστε. Ευχαριστώ πολύ, τα λέμε!",
+        "trHe": "אוֹרִיסְטֶה. אֶפְחָרִיסְטוֹ פּוֹלִי, טָה לֶמֶה!",
+        "trEn": "Oríste. Efcharistó polí, ta léme!",
+        "alt": [
+          "Ορίστε. Ευχαριστώ πολύ!"
+        ]
       }
     ]
   },
   {
-    id: 'pharmacy',
-    emoji: '💊',
-    char: ['Φαρμακοποιός', 'Pharmacist'],
-    title: ['קניית תרופה בבית מרקחת', 'Buying medicine at a pharmacy'],
-    sub: ['כאב גרון או כאב ראש', 'A sore throat or a headache'],
-    steps: [
+    "id": "pharmacy",
+    "emoji": "💊",
+    "char": [
+      "Φαρμακοποιός",
+      "Pharmacist"
+    ],
+    "title": [
+      "קניית תרופה בבית מרקחת",
+      "Buying medicine at a pharmacy"
+    ],
+    "sub": [
+      "כאב גרון או כאב ראש",
+      "A sore throat or a headache"
+    ],
+    "steps": [
       {
-        char: ['Καλημέρα. Πώς μπορώ να σας βοηθήσω;', 'kaliméra. pos boró na sas voithíso?', 'בוקר טוב. איך אפשר לעזור?', 'Good morning. How can I help you?'],
-        sayHe: 'כואב לי הגרון',
-        sayEn: 'I have a sore throat',
-        expect: 'Έχω πονόλαιμο.',
-        trHe: 'אֶחוֹ פּוֹנוֹלֶמוֹ',
-        trEn: 'Écho ponólemo',
-        alt: ['Έχω πονόλαιμο, παρακαλώ.']
+        "char": [
+          "Καλημέρα. Πώς μπορώ να σας βοηθήσω;",
+          "kaliméra. pos boró na sas voithíso?",
+          "בוקר טוב. איך אפשר לעזור?",
+          "Good morning. How can I help you?"
+        ],
+        "sayHe": "כואב לי הגרון",
+        "sayEn": "I have a sore throat",
+        "expect": "Έχω πονόλαιμο.",
+        "trHe": "אֶחוֹ פּוֹנוֹלֶמוֹ",
+        "trEn": "Écho ponólemo",
+        "alt": [
+          "Έχω πονόλαιμο, παρακαλώ."
+        ]
       },
       {
-        char: ['Έχετε πυρετό ή βήχα;', 'échete pyretó i vícha?', 'יש לך חום או שיעול?', 'Do you have a fever or a cough?'],
-        sayHe: 'לא, רק כאב גרון',
-        sayEn: 'No, only a sore throat',
-        expect: 'Όχι, μόνο πονόλαιμο.',
-        trHe: 'אוֹחִי, מוֹנוֹ פּוֹנוֹלֶמוֹ',
-        trEn: 'Óchi, móno ponólemo',
-        alt: ['Όχι, μόνο πονόλαιμο έχω.']
+        "char": [
+          "Έχετε πυρετό ή βήχα;",
+          "échete pyretó i vícha?",
+          "יש לך חום או שיעול?",
+          "Do you have a fever or a cough?"
+        ],
+        "sayHe": "לא, רק כאב גרון",
+        "sayEn": "No, only a sore throat",
+        "expect": "Όχι, μόνο πονόλαιμο.",
+        "trHe": "אוֹחִי, מוֹנוֹ פּוֹנוֹלֶמוֹ",
+        "trEn": "Óchi, móno ponólemo",
+        "alt": [
+          "Όχι, μόνο πονόλαιμο έχω."
+        ]
       },
       {
-        char: ['Θα σας δώσω παστίλιες. Να τις παίρνετε μετά το φαγητό.', 'tha sas dóso pastílies. na tis pérnete metá to fagitó.', 'אתן לך פסטיליות. תיקח אותן אחרי האוכל.', 'I will give you lozenges. Take them after meals.'],
-        sayHe: 'כמה זה עולה, בבקשה',
-        sayEn: 'How much are they, please',
-        expect: 'Πόσο κάνουν, παρακαλώ;',
-        trHe: 'פּוֹסוֹ קָאנוּן, פָּרָקָלוֹ',
-        trEn: 'Póso kánoun, parakaló',
-        alt: ['Πόσο κοστίζουν;']
+        "char": [
+          "Θα σας δώσω παστίλιες. Να τις παίρνετε μετά το φαγητό.",
+          "tha sas dóso pastílies. na tis pérnete metá to fagitó.",
+          "אתן לך פסטיליות. תיקח אותן אחרי האוכל.",
+          "I will give you lozenges. Take them after meals."
+        ],
+        "sayHe": "כמה זה עולה, בבקשה",
+        "sayEn": "How much are they, please",
+        "expect": "Πόσο κάνουν, παρακαλώ;",
+        "trHe": "פּוֹסוֹ קָאנוּן, פָּרָקָלוֹ",
+        "trEn": "Póso kánoun, parakaló",
+        "alt": [
+          "Πόσο κοστίζουν;"
+        ]
       },
       {
-        char: ['Εφτά ευρώ. Έχετε αλλεργία σε κάποιο φάρμακο;', 'eftá evró. échete allérgia se kápio fármako?', 'שבעה אירו. יש לך אלרגיה לאיזו תרופה?', 'Seven euros. Are you allergic to any medicine?'],
-        sayHe: 'יש לי אלרגיה לפניצילין',
-        sayEn: 'I am allergic to penicillin',
-        expect: 'Έχω αλλεργία στην πενικιλίνη.',
-        trHe: 'אֶחוֹ אַלֶרְגִיָה סְטִין פֶּנִיקִילִינִי',
-        trEn: 'Écho allérgia stin penikilíni',
-        alt: ['Είμαι αλλεργικός στην πενικιλίνη.']
+        "char": [
+          "Εφτά ευρώ. Έχετε αλλεργία σε κάποιο φάρμακο;",
+          "eftá evró. échete allérgia se kápio fármako?",
+          "שבעה אירו. יש לך אלרגיה לאיזו תרופה?",
+          "Seven euros. Are you allergic to any medicine?"
+        ],
+        "sayHe": "יש לי אלרגיה לפניצילין",
+        "sayEn": "I am allergic to penicillin",
+        "expect": "Έχω αλλεργία στην πενικιλίνη.",
+        "trHe": "אֶחוֹ אַלֶרְגִיָה סְטִין פֶּנִיקִילִינִי",
+        "trEn": "Écho allérgia stin penikilíni",
+        "alt": [
+          "Είμαι αλλεργικός στην πενικιλίνη."
+        ]
       },
       {
-        char: ['Εντάξει, θα σας δώσω κάτι άλλο. Περαστικά!', 'entáxi, tha sas dóso káti állo. perastiká!', 'בסדר, אתן לך משהו אחר. רפואה שלמה!', 'Okay, I will give you something else. Get well soon!'],
-        sayHe: 'תודה רבה, יום טוב',
-        sayEn: 'Thank you very much, have a good day',
-        expect: 'Ευχαριστώ πολύ, καλή συνέχεια.',
-        trHe: 'אֶפְחָרִיסְטוֹ פּוֹלִי, קָלִי סִינֶחִיָה',
-        trEn: 'Efcharistó polí, kalí synécheia',
-        alt: ['Ευχαριστώ πολύ, γεια σας.']
+        "char": [
+          "Εντάξει, θα σας δώσω κάτι άλλο. Περαστικά!",
+          "entáxi, tha sas dóso káti állo. perastiká!",
+          "בסדר, אתן לך משהו אחר. רפואה שלמה!",
+          "Okay, I will give you something else. Get well soon!"
+        ],
+        "sayHe": "תודה רבה, יום טוב",
+        "sayEn": "Thank you very much, have a good day",
+        "expect": "Ευχαριστώ πολύ, καλή συνέχεια.",
+        "trHe": "אֶפְחָרִיסְטוֹ פּוֹלִי, קָלִי סִינֶחִיָה",
+        "trEn": "Efcharistó polí, kalí synécheia",
+        "alt": [
+          "Ευχαριστώ πολύ, γεια σας."
+        ]
+      },
+      {
+        "char": [
+          "Να παίρνετε μια παστίλια τρεις φορές την ημέρα.",
+          "na pérnete mia pastília tris forés tin iméra.",
+          "תיקח פסטיליה שלוש פעמים ביום.",
+          "Take one lozenge three times a day."
+        ],
+        "sayHe": "אחרי האוכל?",
+        "sayEn": "After meals?",
+        "expect": "Μετά το φαγητό;",
+        "trHe": "מֶטָה טוֹ פָאגִיטוֹ?",
+        "trEn": "Metá to fagitó?",
+        "alt": [
+          "Μετά από κάθε γεύμα;"
+        ]
+      },
+      {
+        "char": [
+          "Ναι, μετά το φαγητό. Έχετε θερμόμετρο στο σπίτι;",
+          "ne, metá to fagitó. échete thermómetro sto spíti?",
+          "כן, אחרי האוכל. יש לך מדחום בבית?",
+          "Yes, after meals. Do you have a thermometer at home?"
+        ],
+        "sayHe": "לא, אני רוצה לקנות אחד",
+        "sayEn": "No, I want to buy one",
+        "expect": "Όχι, θέλω να αγοράσω ένα.",
+        "trHe": "אוֹחִי, תֶ׳לוֹ נָה אַגוֹרָאסוֹ אֶנָה.",
+        "trEn": "Óchi, thélo na agoráso éna.",
+        "alt": [
+          "Όχι, θέλω ένα θερμόμετρο."
+        ]
+      },
+      {
+        "char": [
+          "Έχουμε αυτό εδώ, δέκα ευρώ.",
+          "échoume aftó edó, déka evró.",
+          "יש לנו זה כאן, עשרה אירו.",
+          "We have this one here, ten euros."
+        ],
+        "sayHe": "בסדר, אני אקח אותו",
+        "sayEn": "Okay, I will take it",
+        "expect": "Εντάξει, θα το πάρω.",
+        "trHe": "אֶנְטָאקְסִי, תָ׳ה טוֹ פָּארוֹ.",
+        "trEn": "Entáxi, tha to páro.",
+        "alt": [
+          "Εντάξει, το παίρνω."
+        ]
+      },
+      {
+        "char": [
+          "Θα το πληρώσετε με κάρτα ή μετρητά;",
+          "tha to plirósete me kárta i metritá?",
+          "תשלם בכרטיס או במזומן?",
+          "Will you pay by card or cash?"
+        ],
+        "sayHe": "בכרטיס, בבקשה",
+        "sayEn": "By card, please",
+        "expect": "Με κάρτα, παρακαλώ.",
+        "trHe": "מֶה קָרְטָה, פָּרָקָלוֹ.",
+        "trEn": "Me kárta, parakaló.",
+        "alt": [
+          "Με κάρτα."
+        ]
+      },
+      {
+        "char": [
+          "Ορίστε η απόδειξη. Περαστικά!",
+          "oríste i apódeixi. perastiká!",
+          "הנה הקבלה. רפואה שלמה!",
+          "Here is the receipt. Get well soon!"
+        ],
+        "sayHe": "תודה רבה, להתראות!",
+        "sayEn": "Thank you very much, goodbye!",
+        "expect": "Ευχαριστώ πολύ, αντίο!",
+        "trHe": "אֶפְחָרִיסְטוֹ פּוֹלִי, אַנְדִיוֹ!",
+        "trEn": "Efcharistó polí, antío!",
+        "alt": [
+          "Ευχαριστώ πολύ, γεια σας!"
+        ]
       }
     ]
   },
   {
-    id: 'neighbor',
-    emoji: '🏘️',
-    char: ['κ. Δημήτρης', 'Mr. Dimitris'],
-    title: ['שיחת היכרות קצרה עם שכן', 'A short chat with a Greek neighbour'],
-    sub: ['בכניסה לבניין', 'In the building entrance'],
-    steps: [
+    "id": "neighbor",
+    "emoji": "🏘️",
+    "char": [
+      "κ. Δημήτρης",
+      "Mr. Dimitris"
+    ],
+    "title": [
+      "שיחת היכרות קצרה עם שכן",
+      "A short chat with a Greek neighbour"
+    ],
+    "sub": [
+      "בכניסה לבניין",
+      "In the building entrance"
+    ],
+    "steps": [
       {
-        char: ['Γεια σας! Είστε ο καινούριος γείτονας;', 'gia sas! íste o kenoúrios geítonas?', 'שלום! אתה השכן החדש?', 'Hello! Are you the new neighbour?'],
-        sayHe: 'שלום! כן, עברתי ביום שישי',
-        sayEn: 'Hello! Yes, I moved in on Friday',
-        expect: 'Γεια σας! Ναι, μετακόμισα την Παρασκευή.',
-        trHe: 'יָה סָאס! נֶה, מֶטָקוֹמִיסָה טִין פָּרָסְקֶבִי',
-        trEn: 'Gia sas! Ne, metakómisa tin Paraskeví',
-        alt: ['Γεια σας! Ναι, είμαι ο καινούριος.']
+        "char": [
+          "Γεια σας! Είστε ο καινούριος γείτονας;",
+          "gia sas! íste o kenoúrios geítonas?",
+          "שלום! אתה השכן החדש?",
+          "Hello! Are you the new neighbour?"
+        ],
+        "sayHe": "שלום! כן, עברתי ביום שישי",
+        "sayEn": "Hello! Yes, I moved in on Friday",
+        "expect": "Γεια σας! Ναι, μετακόμισα την Παρασκευή.",
+        "trHe": "יָה סָאס! נֶה, מֶטָקוֹמִיסָה טִין פָּרָסְקֶבִי",
+        "trEn": "Gia sas! Ne, metakómisa tin Paraskeví",
+        "alt": [
+          "Γεια σας! Ναι, είμαι ο καινούριος."
+        ]
       },
       {
-        char: ['Χάρηκα! Από πού είστε;', 'chárika! apó pou íste?', 'נעים להכיר! מאיפה אתה?', 'Nice to meet you! Where are you from?'],
-        sayHe: 'אני מישראל, מתל אביב',
-        sayEn: 'I am from Israel, from Tel Aviv',
-        expect: 'Είμαι από το Ισραήλ, από το Τελ Αβίβ.',
-        trHe: 'אִימֶה אָפּוֹ טוֹ יִסְרָאֵל, אָפּוֹ טוֹ טֶל אָבִיב',
-        trEn: 'Íme apó to Israel, apó to Tel Avív',
-        alt: ['Είμαι από το Ισραήλ.']
+        "char": [
+          "Χάρηκα! Από πού είστε;",
+          "chárika! apó pou íste?",
+          "נעים להכיר! מאיפה אתה?",
+          "Nice to meet you! Where are you from?"
+        ],
+        "sayHe": "אני מישראל, מתל אביב",
+        "sayEn": "I am from Israel, from Tel Aviv",
+        "expect": "Είμαι από το Ισραήλ, από το Τελ Αβίβ.",
+        "trHe": "אִימֶה אָפּוֹ טוֹ יִסְרָאֵל, אָפּוֹ טוֹ טֶל אָבִיב",
+        "trEn": "Íme apó to Israel, apó to Tel Avív",
+        "alt": [
+          "Είμαι από το Ισραήλ."
+        ]
       },
       {
-        char: ['Τι ωραία! Τι δουλειά κάνετε;', 'ti oréa! ti douliá kánete?', 'איזה יופי! מה אתה עושה?', 'How nice! What do you do?'],
-        sayHe: 'אני מהנדס ועובד קרוב',
-        sayEn: 'I am an engineer and I work nearby',
-        expect: 'Είμαι μηχανικός και δουλεύω κοντά.',
-        trHe: 'אִימֶה מִיכָנִיקוֹס קֶה דוּלֶבוֹ קוֹנְטָה',
-        trEn: 'Íme michanikós ke doulévo kontá',
-        alt: ['Είμαι μηχανικός.']
+        "char": [
+          "Τι ωραία! Τι δουλειά κάνετε;",
+          "ti oréa! ti douliá kánete?",
+          "איזה יופי! מה אתה עושה?",
+          "How nice! What do you do?"
+        ],
+        "sayHe": "אני מהנדס ועובד קרוב",
+        "sayEn": "I am an engineer and I work nearby",
+        "expect": "Είμαι μηχανικός και δουλεύω κοντά.",
+        "trHe": "אִימֶה מִיכָנִיקוֹס קֶה דוּלֶבוֹ קוֹנְטָה",
+        "trEn": "Íme michanikós ke doulévo kontá",
+        "alt": [
+          "Είμαι μηχανικός."
+        ]
       },
       {
-        char: ['Αν χρειαστείτε κάτι, χτυπήστε μου την πόρτα.', 'an chriastíte káti, chtypíste mou tin pórta.', 'אם תצטרך משהו, דפוק לי בדלת.', 'If you need anything, knock on my door.'],
-        sayHe: 'תודה, מאוד נחמד מצידך',
-        sayEn: 'Thank you, that is very kind',
-        expect: 'Σας ευχαριστώ, πολύ ευγενικό.',
-        trHe: 'סָאס אֶפְחָרִיסְטוֹ, פּוֹלִי אֶבְגֶנִיקוֹ',
-        trEn: 'Sas efcharistó, polí evgenikó',
-        alt: ['Ευχαριστώ, πολύ ευγενικό.']
+        "char": [
+          "Αν χρειαστείτε κάτι, χτυπήστε μου την πόρτα.",
+          "an chriastíte káti, chtypíste mou tin pórta.",
+          "אם תצטרך משהו, דפוק לי בדלת.",
+          "If you need anything, knock on my door."
+        ],
+        "sayHe": "תודה, מאוד נחמד מצידך",
+        "sayEn": "Thank you, that is very kind",
+        "expect": "Σας ευχαριστώ, πολύ ευγενικό.",
+        "trHe": "סָאס אֶפְחָרִיסְטוֹ, פּוֹלִי אֶבְגֶנִיקוֹ",
+        "trEn": "Sas efcharistó, polí evgenikó",
+        "alt": [
+          "Ευχαριστώ, πολύ ευγενικό."
+        ]
       },
       {
-        char: ['Ο φούρνος είναι στη γωνία. Καλώς ήρθατε στη γειτονιά!', 'o foúrnos íne sti gonía. kalós írthate sti gitonía!', 'המאפייה בפינה. ברוך הבא לשכונה!', 'The bakery is on the corner. Welcome to the neighbourhood!'],
-        sayHe: 'תודה! נתראה בקרוב',
-        sayEn: 'Thanks! See you soon',
-        expect: 'Ευχαριστώ! Τα λέμε σύντομα.',
-        trHe: 'אֶפְחָרִיסְטוֹ! טָה לֶמֶה סִינְטוֹמָה',
-        trEn: 'Efcharistó! Ta léme sýntoma',
-        alt: ['Ευχαριστώ! Τα λέμε.']
+        "char": [
+          "Ο φούρνος είναι στη γωνία. Καλώς ήρθατε στη γειτονιά!",
+          "o foúrnos íne sti gonía. kalós írthate sti gitonía!",
+          "המאפייה בפינה. ברוך הבא לשכונה!",
+          "The bakery is on the corner. Welcome to the neighbourhood!"
+        ],
+        "sayHe": "תודה! נתראה בקרוב",
+        "sayEn": "Thanks! See you soon",
+        "expect": "Ευχαριστώ! Τα λέμε σύντομα.",
+        "trHe": "אֶפְחָרִיסְטוֹ! טָה לֶמֶה סִינְטוֹמָה",
+        "trEn": "Efcharistó! Ta léme sýntoma",
+        "alt": [
+          "Ευχαριστώ! Τα λέμε."
+        ]
+      },
+      {
+        "char": [
+          "Ξέχασα να σας ρωτήσω: έχετε παιδιά;",
+          "xéchasa na sas rotíso: échete paidiá?",
+          "שכחתי לשאול: יש לך ילדים?",
+          "I forgot to ask: do you have children?"
+        ],
+        "sayHe": "כן, יש לי שני ילדים",
+        "sayEn": "Yes, I have two children",
+        "expect": "Ναι, έχω δύο παιδιά.",
+        "trHe": "נֶה, אֶחוֹ דִיוֹ פֶּדְיָה.",
+        "trEn": "Ne, écho dío paidiá.",
+        "alt": [
+          "Ναι, יש לי שני ילדים."
+        ]
+      },
+      {
+        "char": [
+          "Τι ωραία! Πάνε σε σχολείο εδώ κοντά;",
+          "ti oréa! páne se scholeío edó kontá?",
+          "איזה יופי! הם הולכים לבית ספר קרוב?",
+          "How nice! Do they go to a school nearby?"
+        ],
+        "sayHe": "כן, לבית הספר היסודי של השכונה",
+        "sayEn": "Yes, to the neighbourhood primary school",
+        "expect": "Ναι, στο δημοτικό της γειτονιάς.",
+        "trHe": "נֶה, סְטוֹ דִימוֹטִיקוֹ טִיס יִיטוֹנְיָאס.",
+        "trEn": "Ne, sto dimotikó tis gitonías.",
+        "alt": [
+          "Ναι, στο δημοτικό σχολείο εδώ."
+        ]
+      },
+      {
+        "char": [
+          "Τέλεια. Η γυναίκα μου είναι δασκάλα.",
+          "téleia. i gynaíka mou íne daskála.",
+          "מעולה. אשתי מורה.",
+          "Great. My wife is a teacher."
+        ],
+        "sayHe": "אה, איזה כיף! היא יכולה לעזור לנו",
+        "sayEn": "Oh, how nice! She can help us",
+        "expect": "Α, τι καλά! Μπορεί να μας βοηθήσει.",
+        "trHe": "אָה, טִי קָלָה! בּוֹרִי נָה מָאס ווֹאִיתִיסִי.",
+        "trEn": "A, ti kalá! Boreí na mas voithísei.",
+        "alt": [
+          "Α, πολύ ωραία!"
+        ]
+      },
+      {
+        "char": [
+          "Βεβαίως. Αύριο πίνουμε καφέ στην αυλή;",
+          "vevéos. ávrio pínoume kafé stin avlí?",
+          "בטח. מחר נשתה קפה בחצר?",
+          "Of course. Tomorrow shall we have coffee in the yard?"
+        ],
+        "sayHe": "כן, בשמחה רבה",
+        "sayEn": "Yes, with great pleasure",
+        "expect": "Ναι, με μεγάλη χαρά.",
+        "trHe": "נֶה, מֶה מֶגָלִי חָרָה.",
+        "trEn": "Ne, me megáli chará.",
+        "alt": [
+          "Ναι, πολύ ευχαρίστως."
+        ]
+      },
+      {
+        "char": [
+          "Τέλεια! Τα λέμε αύριο στις έξι.",
+          "téleia! ta léme ávrio stis éxi.",
+          "מעולה! נתראה מחר בשש.",
+          "Great! See you tomorrow at six."
+        ],
+        "sayHe": "נתראה מחר. ערב טוב!",
+        "sayEn": "See you tomorrow. Good evening!",
+        "expect": "Τα λέμε αύριο. Καλησπέρα!",
+        "trHe": "טָה לֶמֶה אָבְרִיוֹ. קָלִיסְפֶּרָה!",
+        "trEn": "Ta léme ávrio. Kalispéra!",
+        "alt": [
+          "Τα λέμε αύριο!"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctor",
+    "emoji": "🩺",
+    "char": [
+      "Γιατρός",
+      "Doctor"
+    ],
+    "title": [
+      "ביקור אצל רופא",
+      "A visit to the doctor"
+    ],
+    "sub": [
+      "חום, כאב ראש ובטן",
+      "Fever, headache and stomach ache"
+    ],
+    "steps": [
+      {
+        "char": [
+          "Καλημέρα σας. Τι σας συμβαίνει;",
+          "kaliméra sas. ti sas symvaínei?",
+          "בוקר טוב. מה קורה?",
+          "Good morning. What is wrong?"
+        ],
+        "sayHe": "בוקר טוב, דוקטור. אני חולה מאתמול",
+        "sayEn": "Good morning, doctor. I have been sick since yesterday",
+        "expect": "Καλημέρα, γιατρέ. Είμαι άρρωστος από χθες.",
+        "trHe": "קָלִימֶרָה, יָאטְרֶה. אִימֶה אָרוֹסְטוֹס אָפּוֹ חְתֶ׳ס.",
+        "trEn": "Kaliméra, giatré. Íme árostos apó chthes.",
+        "alt": [
+          "Καλημέρα, γιατρέ. Είμαι άρρωστος από εχθές."
+        ]
+      },
+      {
+        "char": [
+          "Τι συμπτώματα έχετε;",
+          "ti symptómata échete?",
+          "אילו תסמינים יש לך?",
+          "What symptoms do you have?"
+        ],
+        "sayHe": "יש לי כאב ראש וכאב בטן",
+        "sayEn": "I have a headache and stomach pain",
+        "expect": "Έχω πονοκέφαλο και πόνο στην κοιλιά.",
+        "trHe": "אֶחוֹ פּוֹנוֹקֶפָלוֹ קֶה פּוֹנוֹ סְטִין קִילְיָה.",
+        "trEn": "Écho ponokéfalo ke póno stin koiliá.",
+        "alt": [
+          "Έχω πονοκέφαλο και στομαχόπονο."
+        ]
+      },
+      {
+        "char": [
+          "Έχετε πυρετό;",
+          "échete pyretó?",
+          "יש לך חום?",
+          "Do you have a fever?"
+        ],
+        "sayHe": "כן, יש לי חום ואני מרגיש חולשה",
+        "sayEn": "Yes, I have a fever and I feel weak",
+        "expect": "Ναι, έχω πυρετό και νιώθω αδυναμία.",
+        "trHe": "נֶה, אֶחוֹ פִּירֶטוֹ קֶה נְיוֹתוֹ אַדִינָמִיָה.",
+        "trEn": "Ne, écho pyretó ke niótho adynamía.",
+        "alt": [
+          "Ναι, έχω πυρετό και είμαι αδύναμος."
+        ]
+      },
+      {
+        "char": [
+          "Πότε ξεκίνησαν τα συμπτώματα;",
+          "póte xekínisan ta symptómata?",
+          "מתי התחילו התסמינים?",
+          "When did the symptoms start?"
+        ],
+        "sayHe": "הם התחילו אתמול בבוקר",
+        "sayEn": "They started yesterday morning",
+        "expect": "Ξεκίνησαν χθες το πρωί.",
+        "trHe": "קְסֶקִינִיסָאן חְתֶ׳ס טוֹ פְּרוֹאִי.",
+        "trEn": "Xekínisan chthes to proí.",
+        "alt": [
+          "Άρχισαν χθες το πρωί."
+        ]
+      },
+      {
+        "char": [
+          "Παίρνετε κάποια φάρμακα;",
+          "pérnete kápia fármaka?",
+          "אתה לוקח תרופות?",
+          "Are you taking any medicines?"
+        ],
+        "sayHe": "לא, אני לא לוקח תרופות",
+        "sayEn": "No, I am not taking any medicines",
+        "expect": "Όχι, δεν παίρνω φάρμακα.",
+        "trHe": "אוֹחִי, דֶן פֶּרְנוֹ פָרְמָקָה.",
+        "trEn": "Óchi, den pérno fármaka.",
+        "alt": [
+          "Όχι, δεν παίρνω κανένα φάρμακο."
+        ]
+      },
+      {
+        "char": [
+          "Έχετε αλλεργία σε κάποιο φάρμακο;",
+          "échete allérgia se kápio fármako?",
+          "יש לך אלרגיה לאיזו תרופה?",
+          "Are you allergic to any medicine?"
+        ],
+        "sayHe": "כן, יש לי אלרגיה לפניצילין",
+        "sayEn": "Yes, I am allergic to penicillin",
+        "expect": "Ναι, είμαι αλλεργικός στην πενικιλίνη.",
+        "trHe": "נֶה, אִימֶה אַלֶרְגִיקוֹס סְטִין פֶּנִיקִילִינִי.",
+        "trEn": "Ne, íme allergikós stin penikilíni.",
+        "alt": [
+          "Ναι, έχω αλλεργία στην πενικιλίνη."
+        ]
+      },
+      {
+        "char": [
+          "Εντάξει. Θα σας γράψω αντιβιοτικό και ένα παυσίπονο.",
+          "entáxi. tha sas grápsō antiviotikó ke éna pafsípono.",
+          "בסדר. ארשום לך אנטיביוטיקה ומשכך כאבים.",
+          "Okay. I will prescribe an antibiotic and a painkiller."
+        ],
+        "sayHe": "תודה, דוקטור. איך אני לוקח אותם?",
+        "sayEn": "Thank you, doctor. How do I take them?",
+        "expect": "Ευχαριστώ, γιατρέ. Πώς τα παίρνω;",
+        "trHe": "אֶפְחָרִיסְטוֹ, יָאטְרֶה. פּוֹס טָה פֶּרְנוֹ?",
+        "trEn": "Efcharistó, giatré. Pos ta pérno?",
+        "alt": [
+          "Ευχαριστώ. Πώς τα παίρνω;"
+        ]
+      },
+      {
+        "char": [
+          "Το αντιβιοτικό τρεις φορές την ημέρα, μετά το φαγητό.",
+          "to antiviotikó tris forés tin iméra, metá to fagitó.",
+          "אנטיביוטיקה שלוש פעמים ביום, אחרי האוכל.",
+          "The antibiotic three times a day, after meals."
+        ],
+        "sayHe": "ומה בקשר למשכך הכאבים?",
+        "sayEn": "And what about the painkiller?",
+        "expect": "Και το παυσίπονο;",
+        "trHe": "קֶה טוֹ פַּפְסִיפּוֹנוֹ?",
+        "trEn": "Ke to pafsípono?",
+        "alt": [
+          "Και το παυσίπονο, πώς το παίρνω;"
+        ]
+      },
+      {
+        "char": [
+          "Το παυσίπονο μόνο αν πονάτε. Να πίνετε πολύ νερό και να ξεκουραστείτε.",
+          "to pafsípono móno an ponáte. na pínete polí neró ke na xekourasteíte.",
+          "משכך הכאבים רק אם כואב. תשתה הרבה מים ותנוח.",
+          "The painkiller only if you are in pain. Drink plenty of water and rest."
+        ],
+        "sayHe": "בסדר. אני צריך להישאר בבית?",
+        "sayEn": "Okay. Should I stay at home?",
+        "expect": "Εντάξει. Πρέπει να μείνω στο σπίτι;",
+        "trHe": "אֶנְטָאקְסִי. פְּרֶפִּי נָה מִינוֹ סְטוֹ סְפִּיטִי?",
+        "trEn": "Entáxi. Prépei na meíno sto spíti?",
+        "alt": [
+          "Εντάξει. Πρέπει να μείνω σπίτι;"
+        ]
+      },
+      {
+        "char": [
+          "Ναι, μείνετε στο σπίτι δύο μέρες. Περαστικά!",
+          "ne, meínete sto spíti dío méres. perastiká!",
+          "כן, תישאר בבית יומיים. רפואה שלמה!",
+          "Yes, stay at home for two days. Get well soon!"
+        ],
+        "sayHe": "תודה רבה, דוקטור. להתראות!",
+        "sayEn": "Thank you very much, doctor. Goodbye!",
+        "expect": "Ευχαριστώ πολύ, γιατρέ. Αντίο!",
+        "trHe": "אֶפְחָרִיסְטוֹ פּוֹלִי, יָאטְרֶה. אַנְדִיוֹ!",
+        "trEn": "Efcharistó polí, giatré. Antío!",
+        "alt": [
+          "Ευχαριστώ πολύ, γιατρέ. Γεια σας!"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trip",
+    "emoji": "🏖️",
+    "char": [
+      "Άννα",
+      "Anna"
+    ],
+    "title": [
+      "שיחה עם חבר על תוכנית לטיול בקיץ",
+      "Chatting with a friend about a summer trip"
+    ],
+    "sub": [
+      "איים או צפון יוון",
+      "Islands or northern Greece"
+    ],
+    "steps": [
+      {
+        "char": [
+          "Γεια σου! Τι κάνεις;",
+          "gia sou! ti káneis?",
+          "היי! מה קורה?",
+          "Hi! How are you?"
+        ],
+        "sayHe": "היי, אנה! טוב, ואת?",
+        "sayEn": "Hi, Anna! Good, and you?",
+        "expect": "Γεια σου, Άννα! Καλά, εσύ;",
+        "trHe": "יָה סוּ, אָנָה! קָלָה, אֶסִי?",
+        "trEn": "Gia sou, Ánna! Kalá, esý?",
+        "alt": [
+          "Γεια σου! Καλά, εσύ;"
+        ]
+      },
+      {
+        "char": [
+          "Καλά! Πάμε διακοπές το καλοκαίρι;",
+          "kalá! páme diakopés to kalokéri?",
+          "טוב! נוסעים לחופשה בקיץ?",
+          "Good! Shall we go on holiday this summer?"
+        ],
+        "sayHe": "כן, אני מאוד רוצה! לאן ניסע?",
+        "sayEn": "Yes, I really want to! Where should we go?",
+        "expect": "Ναι, το θέλω πολύ! Πού να πάμε;",
+        "trHe": "נֶה, טוֹ תֶ׳לוֹ פּוֹלִי! פּוּ נָה פָּאמֶה?",
+        "trEn": "Ne, to thélo polí! Pou na páme?",
+        "alt": [
+          "Ναι, מאוד! Πού να πάμε;"
+        ]
+      },
+      {
+        "char": [
+          "Να πάμε στα νησιά ή στη βόρεια Ελλάδα;",
+          "na páme sta nisiá i sti vóreia Elláda?",
+          "ניסע לאיים או לצפון יוון?",
+          "Should we go to the islands or northern Greece?"
+        ],
+        "sayHe": "אני מעדיף את האיים, אולי נקסוס",
+        "sayEn": "I prefer the islands, maybe Naxos",
+        "expect": "Προτιμώ τα νησιά, ίσως τη Νάξο.",
+        "trHe": "פְּרוֹטִימוֹ טָה נִיסְיָה, אִיסוֹס טִי נָאקְסוֹ.",
+        "trEn": "Protimó ta nisiá, ísos ti Náxo.",
+        "alt": [
+          "Προτιμώ τα νησιά."
+        ]
+      },
+      {
+        "char": [
+          "Τέλεια ιδέα! Πότε να πάμε;",
+          "téleia idéa! póte na páme?",
+          "רעיון מעולה! מתי ניסע?",
+          "Great idea! When should we go?"
+        ],
+        "sayHe": "בתחילת יולי",
+        "sayEn": "At the beginning of July",
+        "expect": "Στις αρχές Ιουλίου.",
+        "trHe": "סְטִיס אַרְחֶס יוּלִיוּ.",
+        "trEn": "Stis archés Ioulíou.",
+        "alt": [
+          "Τον Ιούλιο."
+        ]
+      },
+      {
+        "char": [
+          "Να πάμε με πλοίο ή με το αυτοκίνητο;",
+          "na páme me ploío i me to aftokínito?",
+          "ניסע במעבורת או ברכב?",
+          "Should we go by ferry or by car?"
+        ],
+        "sayHe": "במעבורת, זה יותר רגוע",
+        "sayEn": "By ferry, it is more relaxed",
+        "expect": "Με πλοίο, είναι πιο χαλαρό.",
+        "trHe": "מֶה פְּלוֹיוֹ, אִינֶה פִּיוֹ חָלָרוֹ.",
+        "trEn": "Me ploío, íne pio chalaró.",
+        "alt": [
+          "Με πλοίο."
+        ]
+      },
+      {
+        "char": [
+          "Πού θα μείνουμε;",
+          "pou tha meínoume?",
+          "איפה נישן?",
+          "Where will we stay?"
+        ],
+        "sayHe": "במלון קטן ליד הים",
+        "sayEn": "In a small hotel near the sea",
+        "expect": "Σε ένα μικρό ξενοδοχείο κοντά στη θάλασσα.",
+        "trHe": "סֶה אֶנָה מִיקְרוֹ קְסֶנוֹדוֹחֵיוֹ קוֹנְטָה סְטִי תָ׳לָאסָה.",
+        "trEn": "Se éna mikró xenodocheío kontá sti thálassa.",
+        "alt": [
+          "Σε ένα μικρό ξενοδοχείο."
+        ]
+      },
+      {
+        "char": [
+          "Τι θέλεις να κάνουμε εκεί;",
+          "ti théleis na kánoume ekí?",
+          "מה בא לך לעשות שם?",
+          "What do you want to do there?"
+        ],
+        "sayHe": "אני רוצה לשחות ולטעום אוכל מקומי",
+        "sayEn": "I want to swim and try local food",
+        "expect": "Θέλω να κολυμπήσω και να δοκιμάσω τοπικό φαγητό.",
+        "trHe": "תֶ׳לוֹ נָה קוֹלִימְפִּיסוֹ קֶה נָה דוֹקִימָאסוֹ טוֹפִּיקוֹ פָאגִיטוֹ.",
+        "trEn": "Thélo na kolympíso ke na dokimáso topikó fagitó.",
+        "alt": [
+          "Θέλω να κολυμπήσω και να φάω τοπικά φαγητά."
+        ]
+      },
+      {
+        "char": [
+          "Να νοικιάσουμε μηχανάκι;",
+          "na noikiásoume michanáki?",
+          "נשכור קטנוע?",
+          "Shall we rent a scooter?"
+        ],
+        "sayHe": "כן, כדי לסייר באי",
+        "sayEn": "Yes, to tour the island",
+        "expect": "Ναι, για να γυρίσουμε το νησί.",
+        "trHe": "נֶה, יָה נָה יִירִיסוֹמֶה טוֹ נִיסִי.",
+        "trEn": "Ne, gia na gyrísoume to nisí.",
+        "alt": [
+          "Ναι, για να δούμε το νησί."
+        ]
+      },
+      {
+        "char": [
+          "Πόσες μέρες θα μείνουμε;",
+          "póses méres tha meínoume?",
+          "כמה ימים נישאר?",
+          "How many days will we stay?"
+        ],
+        "sayHe": "חמישה ימים, מיום שני עד שישי",
+        "sayEn": "Five days, from Monday to Friday",
+        "expect": "Πέντε μέρες, από Δευτέρα έως Παρασκευή.",
+        "trHe": "פֶּנְטֶה מֶרֶס, אָפּוֹ דֶפְטֶרָה אֶאוֹס פָּרָסְקֶבִי.",
+        "trEn": "Pénte méres, apó Deftéra eos Paraskeví.",
+        "alt": [
+          "Πέντε μέρες."
+        ]
+      },
+      {
+        "char": [
+          "Τέλεια! Θα κλείσω τα εισιτήρια απόψε.",
+          "téleia! tha kleíso ta eisitíria apópse.",
+          "מעולה! אני אזמין את הכרטיסים הערב.",
+          "Great! I will book the tickets tonight."
+        ],
+        "sayHe": "תודה! אני מחכה לזה",
+        "sayEn": "Thanks! I cannot wait",
+        "expect": "Ευχαριστώ! Ανυπομονώ!",
+        "trHe": "אֶפְחָרִיסְטוֹ! אַנִיפּוֹמוֹנוֹ!",
+        "trEn": "Efcharistó! Anypomonó!",
+        "alt": [
+          "Ευχαριστώ! Ανυπομονώ πολύ!"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nightout",
+    "emoji": "🎶",
+    "char": [
+      "Σοφία",
+      "Sophia"
+    ],
+    "title": [
+      "שיחה עם חברה על בילוי ערב בעיר",
+      "Planning an evening out with a friend"
+    ],
+    "sub": [
+      "בר, טברנה עם מוזיקה או קולנוע פתוח",
+      "A bar, live-music taverna or open-air cinema"
+    ],
+    "steps": [
+      {
+        "char": [
+          "Γεια σου! Τι κάνεις απόψε;",
+          "gia sou! ti káneis apópse?",
+          "היי! מה קורה הערב?",
+          "Hi! What are you doing tonight?"
+        ],
+        "sayHe": "אין לי תוכניות. בא לך לצאת?",
+        "sayEn": "I have no plans. Do you want to go out?",
+        "expect": "Δεν έχω σχέδια. Θέλεις να βγούμε;",
+        "trHe": "דֶן אֶחוֹ סְחֶדְיָה. תֶ׳לִיס נָה וְגוּמֶה?",
+        "trEn": "Den écho schédia. Théleis na vgoúme?",
+        "alt": [
+          "Δεν έχω σχέδια. Να βγούμε;"
+        ]
+      },
+      {
+        "char": [
+          "Ναι! Να πάμε σε μπαρ, σε ταβέρνα με ζωντανή μουσική ή σε θερινό σινεμά;",
+          "ne! na páme se bar, se tavérna me zontaní mousikí i se therinó sinemá?",
+          "כן! נלך לבר, לטברנה עם מוזיקה חיה או לקולנוע פתוח?",
+          "Yes! Shall we go to a bar, a taverna with live music, or an open-air cinema?"
+        ],
+        "sayHe": "אני מעדיף את הטברנה עם מוזיקה חיה",
+        "sayEn": "I prefer the taverna with live music",
+        "expect": "Προτιμώ την ταβέρνα με ζωντανή μουσική.",
+        "trHe": "פְּרוֹטִימוֹ טִין טָבֶרְנָה מֶה זוֹנְטָאנִי מוּסִיקִי.",
+        "trEn": "Protimó tin tavérna me zontaní mousikí.",
+        "alt": [
+          "Προτιμώ την ταβέρνα."
+        ]
+      },
+      {
+        "char": [
+          "Ωραία! Ξέρεις καλή ταβέρνα στο κέντρο;",
+          "oréa! xéreis kalí tavérna sto kéntro?",
+          "מעולה! אתה מכיר טברנה טובה במרכז?",
+          "Great! Do you know a good taverna in the center?"
+        ],
+        "sayHe": "כן, את „פאליה אתינה” בפלאקה",
+        "sayEn": "Yes, “Old Athens” in Plaka",
+        "expect": "Ναι, την «Παλιά Αθήνα» στην Πλάκα.",
+        "trHe": "נֶה, טִין «פָּלְיָה אָתִינָה» סְטִין פְּלָאקָה.",
+        "trEn": "Ne, tin «Paliá Athína» stin Pláka.",
+        "alt": [
+          "Ναι, ξέρω μια καλή ταβέρνα στην Πλάκα."
+        ]
+      },
+      {
+        "char": [
+          "Τι ώρα να συναντηθούμε;",
+          "ti óra na synantithoúme?",
+          "באיזו שעה ניפגש?",
+          "What time should we meet?"
+        ],
+        "sayHe": "בתשע בערב",
+        "sayEn": "At nine in the evening",
+        "expect": "Στις εννιά το βράδυ.",
+        "trHe": "סְטִיס אֶנְיָה טוֹ וְרָאדִי.",
+        "trEn": "Stis enniá to vrádi.",
+        "alt": [
+          "Στις εννιά."
+        ]
+      },
+      {
+        "char": [
+          "Πού να βρεθούμε;",
+          "pou na vrethoúme?",
+          "איפה ניפגש?",
+          "Where should we meet?"
+        ],
+        "sayHe": "בכניסה של המטרו בסינטגמה",
+        "sayEn": "At the entrance of the Syntagma metro",
+        "expect": "Στην είσοδο του μετρό στο Σύνταγμα.",
+        "trHe": "סְטִין אִיסוֹדוֹ טוּ מֶטְרוֹ סְטוֹ סִינְטָאגְמָה.",
+        "trEn": "Stin ísodo tou metró sto Sýntagma.",
+        "alt": [
+          "Στο μετρό του Συντάγματος."
+        ]
+      },
+      {
+        "char": [
+          "Να κλείσουμε τραπέζι;",
+          "na kleísoume trapézi?",
+          "נזמין שולחן?",
+          "Shall we book a table?"
+        ],
+        "sayHe": "כן, עדיף להזמין הערב",
+        "sayEn": "Yes, better to book tonight",
+        "expect": "Ναι, καλύτερα να κλείσουμε απόψε.",
+        "trHe": "נֶה, קָלִיטֶרָה נָה קְלִיסוּמֶה אָפּוֹפְּסֶה.",
+        "trEn": "Ne, kalýtera na kleísoume apópse.",
+        "alt": [
+          "Ναι, να κλείσουμε."
+        ]
+      },
+      {
+        "char": [
+          "Θέλεις να φάμε εκεί ή μόνο να πιούμε;",
+          "théleis na fáme ekí i móno na pioúme?",
+          "בא לך לאכול שם או רק לשתות?",
+          "Do you want to eat there or just drink?"
+        ],
+        "sayHe": "אני רוצה לאכול ולשתות יין",
+        "sayEn": "I want to eat and drink wine",
+        "expect": "Θέλω να φάμε και να πιούμε κρασί.",
+        "trHe": "תֶ׳לוֹ נָה פָאמֶה קֶה נָה פִּיוּמֶה קְרָאסִי.",
+        "trEn": "Thélo na fáme ke na pioúme krasí.",
+        "alt": [
+          "Θέλω να φάω και να πιω κρασί."
+        ]
+      },
+      {
+        "char": [
+          "Να πάρουμε και άλλους φίλους;",
+          "na pároume ke állous fílous?",
+          "נזמין גם חברים אחרים?",
+          "Shall we bring other friends too?"
+        ],
+        "sayHe": "כן, בוא נשאל את ניקוס ומריה",
+        "sayEn": "Yes, let us ask Nikos and Maria",
+        "expect": "Ναι, να ρωτήσουμε τον Νίκο και τη Μαρία.",
+        "trHe": "נֶה, נָה רוֹטִיסוּמֶה טוֹן נִיקוֹ קֶה טִי מָרִיָה.",
+        "trEn": "Ne, na rotísoume ton Níko ke ti María.",
+        "alt": [
+          "Ναι, να καλέσουμε τον Νίκο και τη Μαρία."
+        ]
+      },
+      {
+        "char": [
+          "Τέλεια. Θα έρθω με ταξί.",
+          "téleia. tha értho me taxí.",
+          "מעולה. אני אגיע במונית.",
+          "Great. I will come by taxi."
+        ],
+        "sayHe": "ואני אגיע במטרו",
+        "sayEn": "And I will come by metro",
+        "expect": "Εγώ θα έρθω με το μετρό.",
+        "trHe": "אֶגוֹ תָ׳ה אֶרְתוֹ מֶה טוֹ מֶטְרוֹ.",
+        "trEn": "Egó tha értho me to metró.",
+        "alt": [
+          "Εγώ θα πάρω το μετρό."
+        ]
+      },
+      {
+        "char": [
+          "Τα λέμε στις εννιά! Μην αργήσεις!",
+          "ta léme stis enniá! min argíseis!",
+          "נתראה בתשע! אל תאחר!",
+          "See you at nine! Do not be late!"
+        ],
+        "sayHe": "אל תדאגי, אני אהיה שם",
+        "sayEn": "Do not worry, I will be there",
+        "expect": "Μην ανησυχείς, θα είμαι εκεί!",
+        "trHe": "מִין אַנִיסִיחִיס, תָ׳ה אִימֶה אֶקִי!",
+        "trEn": "Min anisychís, tha íme ekí!",
+        "alt": [
+          "Μην ανησυχείς!"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grandma",
+    "emoji": "👵",
+    "char": [
+      "Ελένη",
+      "Eleni"
+    ],
+    "title": [
+      "סבתא אוספת את הנכדה מבית הספר",
+      "Grandma picks up her granddaughter from school"
+    ],
+    "sub": [
+      "תפקיד הסבתא: איסוף מבית הספר",
+      "Grandma’s role: school pickup"
+    ],
+    "feminine": true,
+    "steps": [
+      {
+        "char": [
+          "Γεια σου, γιαγιά! Ήρθες να με πάρεις;",
+          "gia sou, giagiá! írthes na me páreis?",
+          "היי, סבתא! באת לקחת אותי?",
+          "Hi, Grandma! Did you come to pick me up?"
+        ],
+        "sayHe": "כן, באתי לקחת אותך, אהובה שלי. אני כל כך שמחה לראות אותך",
+        "sayEn": "Yes, I came to pick you up, my love. I am so happy to see you",
+        "expect": "Ναι, ήρθα να σε πάρω, αγάπη μου. Είμαι τόσο χαρούμενη που σε βλέπω.",
+        "trHe": "נֶה, אִירְתָה נָה סֶה פָּארוֹ, אַגָּפִּי מוּ. אִימֶה טוֹסוֹ חָרוּמֶנִי פּוּ סֶה וּלֶפּוֹ.",
+        "trEn": "Ne, írtha na se páro, agápi mou. Íme tóso charoúmeni pou se vlépo.",
+        "alt": [
+          "Ναι, ήρθα να σε πάρω, αγάπη μου."
+        ]
+      },
+      {
+        "char": [
+          "Τι καλά! Πώς είσαι;",
+          "ti kalá! pos íse?",
+          "איזה כיף! מה שלומך?",
+          "How nice! How are you?"
+        ],
+        "sayHe": "אני בסדר, תודה. איך היה היום שלך?",
+        "sayEn": "I am fine, thank you. How was your day?",
+        "expect": "Είμαι καλά, ευχαριστώ. Πώς ήταν η μέρα σου;",
+        "trHe": "אִימֶה קָלָה, אֶפְחָרִיסְטוֹ. פּוֹס אִיטָאן אִי מֶרָה סוּ?",
+        "trEn": "Íme kalá, efcharistó. Pos ítan i méra sou?",
+        "alt": [
+          "Είμαι καλά. Πώς ήταν η μέρα σου;"
+        ]
+      },
+      {
+        "char": [
+          "Ήταν ωραία, αλλά είμαι λίγο κουρασμένη.",
+          "ítan oréa, allá íme lígo kourasméni.",
+          "היה נחמד, אבל אני קצת עייפה.",
+          "It was nice, but I am a little tired."
+        ],
+        "sayHe": "מה למדתם היום בבית הספר?",
+        "sayEn": "What did you learn at school today?",
+        "expect": "Τι μάθατε σήμερα στο σχολείο;",
+        "trHe": "טִי מָאתֶה סִימֶרָה סְטוֹ סְחוֹלִיוֹ?",
+        "trEn": "Ti máthate símera sto scholeío?",
+        "alt": [
+          "Τι μάθατε σήμερα;"
+        ]
+      },
+      {
+        "char": [
+          "Μάθαμε για τα φυτά και τα ζώα.",
+          "máthame gia ta fytá ke ta zóa.",
+          "למדנו על צמחים ובעלי חיים.",
+          "We learned about plants and animals."
+        ],
+        "sayHe": "איזה יופי! אהבת את השיעור?",
+        "sayEn": "How nice! Did you like the lesson?",
+        "expect": "Πολύ ωραία! Σου άρεσε το μάθημα;",
+        "trHe": "פּוֹלִי אוֹרֶאָה! סוּ אָרֶסֶה טוֹ מָאתִימָה?",
+        "trEn": "Polý oréa! Sou árese to máthima?",
+        "alt": [
+          "Ωραία! Σου άρεσε το μάθημα;"
+        ]
+      },
+      {
+        "char": [
+          "Ναι, μου άρεσε πολύ. Πεινάω λίγο.",
+          "ne, mou árese polí. peináo lígo.",
+          "כן, אהבתי מאוד. אני קצת רעבה.",
+          "Yes, I liked it very much. I am a little hungry."
+        ],
+        "sayHe": "רוצה ללכת הביתה לאכול?",
+        "sayEn": "Do you want to go home and eat?",
+        "expect": "Θέλεις να πάμε σπίτι να φας;",
+        "trHe": "תֶ׳לִיס נָה פָּאמֶה סְפִּיטִי נָה פָאס?",
+        "trEn": "Théleis na páme spíti na fas?",
+        "alt": [
+          "Θέλεις να πάμε σπίτι να φάμε;"
+        ]
+      },
+      {
+        "char": [
+          "Ναι, αλλά μπορούμε να περάσουμε πρώτα από την παιδική χαρά;",
+          "ne, allá boroúme na perásoume próta apó tin paidikí chará?",
+          "כן, אבל אפשר לעבור קודם בגן המשחקים?",
+          "Yes, but can we pass by the playground first?"
+        ],
+        "sayHe": "בטח, אפשר לעבור בגן המשחקים",
+        "sayEn": "Of course, we can pass by the playground",
+        "expect": "Βεβαίως, μπορούμε να περάσουμε από την παιδική χαρά.",
+        "trHe": "וֶבֶאוֹס, בּוֹרוּמֶה נָה פֶּרָאסוּמֶה אָפּוֹ טִין פֶּדִיקִי חָרָה.",
+        "trEn": "Vevéos, boroúme na perásoume apó tin paidikí chará.",
+        "alt": [
+          "Ναι, μπορούμε να περάσουμε από την παιδική χαρά."
+        ]
+      },
+      {
+        "char": [
+          "Τι θα φάμε στο σπίτι;",
+          "ti tha fáme sto spíti?",
+          "מה נאכל בבית?",
+          "What will we eat at home?"
+        ],
+        "sayHe": "הכנתי פאסולאדה ולחם",
+        "sayEn": "I have made bean soup and bread",
+        "expect": "Έχω φτιάξει φασολάδα και ψωμί.",
+        "trHe": "אֶחוֹ פְטְיָאקְסִי פָאסוֹלָאדָה קֶה פְּסוֹמִי.",
+        "trEn": "Écho ftiáxi fasoláda ke psomí.",
+        "alt": [
+          "Έχω μαγειρέψει φασολάδα."
+        ]
+      },
+      {
+        "char": [
+          "Τέλεια! Μπορώ να φέρω και τη φίλη μου;",
+          "téleia! boró na féro ke ti fíli mou?",
+          "מעולה! אני יכולה להביא גם את החברה שלי?",
+          "Great! Can I bring my friend too?"
+        ],
+        "sayHe": "כן, אבל צריך לשאול את אמא שלה",
+        "sayEn": "Yes, but we need to ask her mom",
+        "expect": "Ναι, αλλά πρέπει να ρωτήσουμε τη μαμά της.",
+        "trHe": "נֶה, אַלָאבְּ פְּרֶפִּי נָה רוֹטִיסוּמֶה טִי מָמָה טִיס.",
+        "trEn": "Ne, allá prépei na rotísoume ti mamá tis.",
+        "alt": [
+          "Ναι, αλλά να ρωτήσουμε τη μαμά της."
+        ]
+      },
+      {
+        "char": [
+          "Εντάξει. Πάμε τώρα;",
+          "entáxi. páme tóra?",
+          "בסדר. הולכים עכשיו?",
+          "Okay. Shall we go now?"
+        ],
+        "sayHe": "כן, נלך, אבל קודם אקח את התיק שלך",
+        "sayEn": "Yes, let us go, but first I will take your bag",
+        "expect": "Ναι, πάμε, αλλά πρώτα θα πάρω την τσάντα σου.",
+        "trHe": "נֶה, פָּאמֶה, אַלָאבְּ פְּרוֹטָה תָ׳ה פָּארוֹ טִין צָאנְטָה סוּ.",
+        "trEn": "Ne, páme, allá próta tha páro tin tsánta sou.",
+        "alt": [
+          "Πάμε, αλλά πρώτα θα πάρω την τσάντα σου."
+        ]
+      },
+      {
+        "char": [
+          "Ευχαριστώ, γιαγιά! Σ’ αγαπώ!",
+          "efcharistó, giagiá! s’ agapó!",
+          "תודה, סבתא! אני אוהבת אותך!",
+          "Thank you, Grandma! I love you!"
+        ],
+        "sayHe": "גם אני אוהבת אותך, אהובה שלי",
+        "sayEn": "I love you too, my love",
+        "expect": "Κι εγώ σ’ αγαπώ, αγάπη μου.",
+        "trHe": "קִי אֶגוֹ סָאגָאפּוֹ, אַגָּפִּי מוּ.",
+        "trEn": "Ki egó s’ agapó, agápi mou.",
+        "alt": [
+          "Κι εγώ σ’ αγαπώ."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vegancafe",
+    "emoji": "🌱",
+    "char": [
+      "Μαρίνα",
+      "Marina"
+    ],
+    "title": [
+      "בית קפה טבעוני",
+      "A vegan café"
+    ],
+    "sub": [
+      "תפקיד האישה: הזמנה טבעונית",
+      "The woman’s role: a vegan order"
+    ],
+    "feminine": true,
+    "steps": [
+      {
+        "char": [
+          "Καλημέρα! Τι θα πάρετε;",
+          "kaliméra! ti tha párete?",
+          "בוקר טוב! מה תיקחו?",
+          "Good morning! What will you have?"
+        ],
+        "sayHe": "בוקר טוב. אני רוצה קפה פרפה, בבקשה",
+        "sayEn": "Good morning. I would like a frappé, please",
+        "expect": "Καλημέρα. Θα ήθελα έναν φραπέ, παρακαλώ.",
+        "trHe": "קָלִימֶרָה. תָ׳ה אִיתֶלָה אֶנָן פְרָאפֶּה, פָּרָקָלוֹ.",
+        "trEn": "Kaliméra. Tha íthela énan frappé, parakaló.",
+        "alt": [
+          "Καλημέρα. Θέλω έναν φραπέ, παρακαλώ."
+        ]
+      },
+      {
+        "char": [
+          "Με γάλα ή χωρίς;",
+          "me gála i chorís?",
+          "עם חלב או בלי?",
+          "With milk or without?"
+        ],
+        "sayHe": "עם חלב. יש לכם חלב סויה?",
+        "sayEn": "With milk. Do you have soy milk?",
+        "expect": "Με γάλα. Έχετε γάλα σόγιας;",
+        "trHe": "מֶה גָלָה. אֶחֶטֶה גָלָה סוֹיָאס?",
+        "trEn": "Me gála. Échete gála sóyias?",
+        "alt": [
+          "Με γάλα. Υπάρχει γάλα σόγιας;"
+        ]
+      },
+      {
+        "char": [
+          "Δυστυχώς, δεν έχουμε γάλα σόγιας. Έχουμε μόνο γάλα αμυγδάλου ή γάλα βρώμης.",
+          "dystychós, den échoume gála sóyias. échoume móno gála amygdálou i gála vrómis.",
+          "לצערי, אין לנו חלב סויה. יש לנו רק חלב שקדים או חלב שיבולת שועל.",
+          "Unfortunately, we do not have soy milk. We only have almond milk or oat milk."
+        ],
+        "sayHe": "אז אני אקח שוקו חם עם חלב שקדים",
+        "sayEn": "Then I will have a hot chocolate with almond milk",
+        "expect": "Τότε θα πάρω μια ζεστή σοκολάτα με γάλα αμυγδάλου.",
+        "trHe": "טוֹטֶה תָ׳ה פָּארוֹ מִיָה זֶסְטִי סוֹקוֹלָאטָה מֶה גָלָה אַמִיגְדָלוּ.",
+        "trEn": "Tóte tha páro mia zestí sokoláta me gála amygdálou.",
+        "alt": [
+          "Τότε θα ήθελα μια ζεστή σοκολάτα με γάλα αμυγδάλου."
+        ]
+      },
+      {
+        "char": [
+          "Βεβαίως. Θέλετε κάτι να φάτε;",
+          "vevéos. thélete káti na fáte?",
+          "בטח. תרצו משהו לאכול?",
+          "Of course. Would you like something to eat?"
+        ],
+        "sayHe": "כן, יש לכם משהו טבעוני?",
+        "sayEn": "Yes, do you have something vegan?",
+        "expect": "Ναι, έχετε κάτι βίγκαν;",
+        "trHe": "נֶה, אֶחֶטֶה קָטִי וִיגָאן?",
+        "trEn": "Ne, échete káti vígan?",
+        "alt": [
+          "Ναι, υπάρχει κάτι βίγκαν;"
+        ]
+      },
+      {
+        "char": [
+          "Έχουμε μπισκότο ταχινιού, βίγκαν σπανακόπιτα και σάντουιτς με αβοκάντο.",
+          "échoume biskóto tachinioú, vígan spanakópita ke sándouits me avokádo.",
+          "יש לנו עוגיית טחינה, ספנקופיטה טבעונית וכריך אבוקדו.",
+          "We have a tahini cookie, vegan spinach pie and an avocado sandwich."
+        ],
+        "sayHe": "מה יש בתוך הספנקופיטה?",
+        "sayEn": "What is inside the spinach pie?",
+        "expect": "Τι έχει μέσα η σπανακόπιτα;",
+        "trHe": "טִי אֶחֶי מֶסָה אִי סְפָּאנָקוֹפִּיטָה?",
+        "trEn": "Ti échei mésa i spanakópita?",
+        "alt": [
+          "Τι περιέχει η σπανακόπιτα;"
+        ]
+      },
+      {
+        "char": [
+          "Έχει σπανάκι, κρεμμύδι και ελαιόλαδο. Δεν έχει τυρί ούτε αυγά.",
+          "échei spanáki, kremmýdi ke elaiólado. den échei tyrí oúte avgá.",
+          "היא עם תרד, בצל ושמן זית. אין בה גבינה או ביצים.",
+          "It has spinach, onion and olive oil. It has no cheese or eggs."
+        ],
+        "sayHe": "מעולה, אני אקח את הספנקופיטה",
+        "sayEn": "Great, I will take the spinach pie",
+        "expect": "Τέλεια, θα πάρω τη σπανακόπιτα.",
+        "trHe": "טֶלֶיָה, תָ׳ה פָּארוֹ טִי סְפָּאנָקוֹפִּיטָה.",
+        "trEn": "Téleia, tha páro ti spanakópita.",
+        "alt": [
+          "Τέλεια, θέλω τη σπανακόπιτα."
+        ]
+      },
+      {
+        "char": [
+          "Θέλετε να τη ζεστάνω;",
+          "thélete na ti zestáno?",
+          "תרצו שאחמם אותה?",
+          "Would you like me to warm it up?"
+        ],
+        "sayHe": "כן, בבקשה, חממי אותה",
+        "sayEn": "Yes, please, warm it up",
+        "expect": "Ναι, παρακαλώ, ζεστάνετέ την.",
+        "trHe": "נֶה, פָּרָקָלוֹ, זֶסְטָאנֶטֶה טִין.",
+        "trEn": "Ne, parakaló, zestáneté tin.",
+        "alt": [
+          "Ναι, ζεστάνετέ την, παρακαλώ."
+        ]
+      },
+      {
+        "char": [
+          "Θέλετε ζάχαρη στη ζεστή σοκολάτα;",
+          "thélete záchari sti zestí sokoláta?",
+          "תרצו סוכר בשוקו החם?",
+          "Would you like sugar in the hot chocolate?"
+        ],
+        "sayHe": "בלי סוכר, בבקשה",
+        "sayEn": "Without sugar, please",
+        "expect": "Χωρίς ζάχαρη, παρακαλώ.",
+        "trHe": "חוֹרִיס זָאחָרִי, פָּרָקָלוֹ.",
+        "trEn": "Chorís záchari, parakaló.",
+        "alt": [
+          "Χωρίς ζάχαρη."
+        ]
+      },
+      {
+        "char": [
+          "Ωραία. Κάτι άλλο;",
+          "oréa. káti állo?",
+          "מעולה. משהו אחר?",
+          "Great. Anything else?"
+        ],
+        "sayHe": "לא, זה הכול, תודה",
+        "sayEn": "No, that is all, thank you",
+        "expect": "Όχι, αυτό είναι όλο, ευχαριστώ.",
+        "trHe": "אוֹחִי, אַבְטוֹ אִינֶה אוֹלוֹ, אֶפְחָרִיסְטוֹ.",
+        "trEn": "Óchi, aftó íne ólo, efcharistó.",
+        "alt": [
+          "Όχι, ευχαριστώ, αυτό είναι όλο."
+        ]
+      },
+      {
+        "char": [
+          "Τέλεια. Θα σας τα φέρω σε λίγο.",
+          "téleia. tha sas ta féro se lígo.",
+          "מעולה. אני אביא לך אותם בעוד רגע.",
+          "Great. I will bring them to you shortly."
+        ],
+        "sayHe": "תודה רבה!",
+        "sayEn": "Thank you very much!",
+        "expect": "Ευχαριστώ πολύ!",
+        "trHe": "אֶפְחָרִיסְטוֹ פּוֹלִי!",
+        "trEn": "Efcharistó polí!",
+        "alt": [
+          "Ευχαριστώ!"
+        ]
       }
     ]
   }
@@ -6167,9 +7808,10 @@ function drillPromptHTML(step) {
   const trFirst = state.lang === 'en'
     ? `<div class="rp-tr" dir="ltr">${esc(step.trEn)}</div><div class="rp-he">${esc(step.trHe)}</div>`
     : `<div class="rp-he">${esc(step.trHe)}</div><div class="rp-tr" dir="ltr">${esc(step.trEn)}</div>`;
+  const sayKey = d.scenario && d.scenario.feminine && state.lang === 'he' ? 'rpSayInGreekF' : 'rpSayInGreek';
   return `<div class="drill-prompt">
     <div class="drill-attempts">${esc(t('rpAttemptOf', { n: d.readyNext ? Math.min(d.attempts, 2) : Math.min(d.attempts + 1, 2) }))}</div>
-    <div class="drill-instruction">${esc(t('rpSayInGreek', { text: say }))}</div>
+    <div class="drill-instruction">${esc(t(sayKey, { text: say }))}</div>
     <div class="row" style="margin-top:10px">
       <button class="btn sm" type="button" data-drill-act="reveal">${esc(d.showAnswer ? t('rpHideAnswer') : t('rpShowAnswer'))}</button>
     </div>
