@@ -288,6 +288,14 @@ html[lang="en"] .word-tr,html[lang="en"] .word-he{direction:ltr;text-align:left}
 
 /* ---------- roleplay ---------- */
 .rp-scenarios{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}
+.rp-mode-switch{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+.rp-mode-switch .btn.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.rp-extra{margin-top:12px;border:1px dashed var(--line);border-radius:14px;padding:8px 12px}
+.rp-extra summary{cursor:pointer;font-weight:800;color:var(--brand-2);font-size:.88rem}
+.rp-custom{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.rp-custom label{font-weight:800;font-size:.86rem;color:var(--brand-2);flex:none}
+.rp-custom input{flex:1;min-width:180px;border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:#fff;font-size:.95rem}
+.rp-ai-correction{margin-top:9px;font-size:.83rem;background:#fdf2e4;border:1px solid #f0d5b3;color:#8a5620;border-radius:12px;padding:8px 10px;line-height:1.55}
 .rp-scenario{display:flex;gap:10px;align-items:flex-start;text-align:right;border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px;transition:.15s}
 .rp-scenario:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
 .rp-scenario .emoji{font-size:1.6rem;line-height:1;flex:none}
@@ -719,8 +727,23 @@ html[lang="en"] .tm-answer-he{text-align:left;direction:rtl}
 
     <div class="card" id="rpPickerCard">
       <h3 data-i18n="rpPickTitle">בחרו תרחיש</h3>
-      <p class="muted-sm" data-i18n="rpPickDesc">אחד עשר תרחישים מחיי היום־יום. בכל תרחיש עשרה שלבים: שומעים את הדמות, אומרים את המשפט הנכון ומתקדמים.</p>
+      <p class="muted-sm" data-i18n="rpPickDesc">שישה תרחישים מחיי היום־יום. בכל תרחיש 5–6 חילופי דברים: הדמות פותחת, אתם עונים בקול או במקלדת, ומקבלים רמזים בדרך.</p>
+      <div class="rp-mode-switch" id="rpModeSwitch" role="group" aria-label="מצב שיחה">
+        <button class="btn sm is-active" type="button" data-rp-mode="guided" data-i18n="rpModeGuided">תרגול מובנה (חינם)</button>
+        <button class="btn sm" type="button" data-rp-mode="ai" data-i18n="rpModeAi">שיחה חופשית עם AI</button>
+      </div>
+      <p class="hint" id="rpModeHint"></p>
       <div class="rp-scenarios" id="rpScenarios"></div>
+      <details class="rp-extra" id="rpExtraWrap">
+        <summary data-i18n="rpExtraScenarios">עוד תרחישים לתרגול</summary>
+        <div class="rp-scenarios" id="rpExtraScenarios"></div>
+      </details>
+      <div class="rp-custom">
+        <label for="rpCustomInput" data-i18n="rpCustomLabel">תרחיש משלכם</label>
+        <input id="rpCustomInput" type="text" autocomplete="off" data-i18n-ph="rpCustomPh" placeholder="למשל: אני קונה כרטיס אוטובוס ומבקש מידע על הקו…">
+        <button class="btn primary" id="rpCustomStart" type="button" data-i18n="rpCustomStart">התחל תרחיש מותאם</button>
+      </div>
+      <p class="hint" data-i18n="rpCustomHint">תרחיש חופשי לגמרי דורש מפתח API בהגדרות (OpenAI או Gemini). בלי מפתח אפשר לבחור אחד מששת התרחישים המוכנים.</p>
     </div>
 
     <div class="card" id="drillCard" hidden>
@@ -760,6 +783,29 @@ html[lang="en"] .tm-answer-he{text-align:left;direction:rtl}
       </div>
       <div class="rp-done" id="drillDone" hidden></div>
       <p class="hint" data-i18n="rpMicHint">אפשר לענות בקול עם המיקרופון (זיהוי דיבור ביוונית, ללא כפילות מילים) או להקליד. אפשר לחשוף את התשובה הנכונה בכל רגע.</p>
+    </div>
+
+    <div class="card" id="rpAiCard" hidden>
+      <div class="rp-chat-head">
+        <div>
+          <span class="eyebrow" data-i18n="rpAiEyebrow">שיחה חופשית עם הדמות</span>
+          <h3 id="rpAiTitle">—</h3>
+        </div>
+        <div class="row">
+          <span class="rp-mode ai" id="rpAiMode" data-i18n="rpAiModeBadge">AI</span>
+          <button class="btn sm" id="rpAiRestart" type="button" data-i18n-html="rpRestart">↺ התחל מחדש</button>
+          <button class="btn sm" id="rpAiChange" type="button" data-i18n="rpBackToScenarios">בחירת תרחיש אחר</button>
+        </div>
+      </div>
+      <div class="rp-chat" id="rpAiHistory"></div>
+      <div class="rp-input" id="rpAiInputRow">
+        <button class="mic sm" id="rpAiMic" type="button" aria-label="לחצו ואמרו ביוונית" data-i18n-aria="rpMicAria">🎤</button>
+        <input id="rpAiInput" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-ph="rpTypePh" placeholder="הקלידו או אמרו את המשפט ביוונית…">
+        <button class="btn primary" id="rpAiSend" type="button" data-i18n="rpAiSend">שלח</button>
+      </div>
+      <div class="rp-transcript" id="rpAiTranscript" aria-live="polite"></div>
+      <div class="feedback" id="rpAiFeedback" role="status"></div>
+      <p class="hint" data-i18n="rpAiHint">הדמות מנהלת שיחה חופשית ומתקנת בעדינות. אפשר לענות בקול, לקבל רמזים ולהשמיע כל משפט שוב לאט.</p>
     </div>
   </section>
 
@@ -907,7 +953,7 @@ html[lang="en"] .tm-answer-he{text-align:left;direction:rtl}
   </section>
 
   <div class="foot">
-    יוונית בקלות · לימוד בשיטת TPRS · ההקראה: OpenAI TTS (כשמוגדר מפתח) או Web Speech API · זיהוי הדיבור: Web Speech API של הדפדפן<br>
+    יוונית בקלות · לימוד בשיטת TPRS · ההקראה: OpenAI TTS (כשמוגדר מפתח), Google Translate TTS או Web Speech API · זיהוי הדיבור: Web Speech API של הדפדפן<br>
     כל הנתונים נשמרים מקומית בדפדפן שלכם בלבד.
   </div>
 </main>
@@ -969,6 +1015,16 @@ html[lang="en"] .tm-answer-he{text-align:left;direction:rtl}
       </select>
     </label>
     <p class="hint" data-i18n="ttsHint">כשספק ה־AI הוא OpenAI ומפתח תקין הוזן, ההקראה משתמשת ב־OpenAI TTS (מודל tts-1) בקול ובקצב שנבחרו. בלי מפתח או בשגיאת רשת — הקראה מובנית של הדפדפן (el-GR).</p>
+
+    <label class="field">
+      <span data-i18n="ttsEngineLabel">מנוע הקראה מועדף</span>
+      <select id="setTtsEngine">
+        <option value="auto" data-i18n="ttsEngineAuto">אוטומטי — מעדיף קול טבעי</option>
+        <option value="google" data-i18n="ttsEngineGoogle">Google TTS חינמי — אנושי וצלול בכל דפדפן</option>
+        <option value="local" data-i18n="ttsEngineLocal">קול המערכת המקומי</option>
+      </select>
+    </label>
+    <p class="hint" data-i18n="ttsEngineHint">במצב אוטומטי: OpenAI אם הוזן מפתח, אחר כך קול ענן איכותי, ולבסוף Google TTS. במצב מקומי לא יופעל Google.</p>
 
     <label class="field">
       <span data-i18n="greekVoiceLabel">קול יווני לדפדפן (el-GR)</span>
@@ -3533,6 +3589,11 @@ const UI_STRINGS = {
     voiceEcho: 'echo — גברית, צעירה',
     voiceFable: 'fable — ניטרלית, סיפורית',
     ttsHint: 'כשספק ה־AI הוא OpenAI ומפתח תקין הוזן, ההקראה משתמשת ב־OpenAI TTS (מודל tts-1) בקול ובקצב שנבחרו. בלי מפתח או בשגיאת רשת — הקראה מובנית של הדפדפן (el-GR).',
+    ttsEngineLabel: 'מנוע הקראה מועדף',
+    ttsEngineAuto: 'אוטומטי — מעדיף קול טבעי',
+    ttsEngineGoogle: 'Google TTS חינמי — אנושי וצלול בכל דפדפן',
+    ttsEngineLocal: 'קול המערכת המקומי',
+    ttsEngineHint: 'במצב אוטומטי: OpenAI אם הוזן מפתח, אחר כך קול ענן איכותי, ולבסוף Google TTS. במצב מקומי לא יופעל Google.',
     greekVoiceLabel: 'קול יווני לדפדפן (el-GR)',
     greekVoiceAuto: 'אוטומטי — הקול הטבעי הטוב ביותר',
     greekVoiceHint: 'הבחירה נשמרת ומשמשת גם במצב נהיגה. מומלץ לבחור Microsoft Athina/Nestoras Online (Natural) אם הם מופיעים ברשימה.',
@@ -3647,7 +3708,11 @@ const UI_STRINGS = {
     noKey: 'חסר מפתח API',
     ttsModeOpenai: 'OpenAI TTS · מודל tts-1 · קול {voice}',
     ttsModeBrowser: 'הקראה מובנית של הדפדפן',
+    ttsModeGoogle: 'Google Translate TTS (חינמי)',
+    ttsModeLocal: 'קול המערכת המקומי',
     voiceHintOpenai: 'הקראה: OpenAI TTS (קול {voice}) — עם גיבוי אוטומטי לקול הדפדפן.',
+    voiceHintGoogle: 'הקראה: Google Translate TTS — קטעים קצרים עם גיבוי אוטומטי לקול הדפדפן.',
+    voiceHintLocal: 'הקראה: קול המערכת המקומי של הדפדפן.',
     voiceHintNoSynth: 'אין מנוע הקראה בדפדפן. הוסיפו מפתח OpenAI בהגדרות להקראה באיכות גבוהה.',
     voiceHintVoice: 'קול הקראה: {name}',
     voiceHintInstall: 'טיפ: להתקנת קול יווני — הגדרות המערכת ← שפה ודיבור ← הוספת יוונית.',
@@ -3668,9 +3733,32 @@ const UI_STRINGS = {
     mainTabVerbs: '🧪 מעבדת הפעלים החכמה (10/10)',
     rpEyebrow: 'תרגול דיבור מודרך',
     rpTitle: 'סימולטור שיחות — תרגול דיבור מודרך',
-    rpDesc: 'בכל שלב הדמות אומרת משפט ביוונית, ואתם מקבלים הנחיה מדויקת מה לומר. אומרים בקול או מקלידים, מקבלים בדיקה חכמה ושני ניסיונות — ואז ממשיכים הלאה.',
+    rpDesc: 'בחרו תרחיש, דברו עם הדמות ביוונית וקבלו רמזים בדרך. במצב החינמי יש עץ שיחה מובנה; עם מפתח API הדמות מנהלת שיחה חופשית ומתקנת בעדינות.',
     rpPickTitle: 'בחרו תרחיש',
-    rpPickDesc: 'אחד עשר תרחישים מחיי היום־יום. בכל תרחיש עשרה שלבים: שומעים את הדמות, אומרים את המשפט הנכון ומתקדמים.',
+    rpPickDesc: 'שישה תרחישים מחיי היום־יום. בכל תרחיש 5–6 חילופי דברים: הדמות פותחת, אתם עונים בקול או במקלדת, ומקבלים רמזים בדרך.',
+    rpModeGuided: 'תרגול מובנה (חינם)',
+    rpModeAi: 'שיחה חופשית עם AI',
+    rpModeHintGuided: 'מצב חינמי: עץ שיחה מובנה עם 5–6 חילופי דברים, בדיקת תשובה ורמזים.',
+    rpModeHintAi: 'מצב AI: הדמות מנהלת שיחה חופשית בזמן אמת. דורש מפתח API בהגדרות.',
+    rpModeHintAiNoKey: 'כדי לפתוח שיחה חופשית עם AI הוסיפו מפתח API בהגדרות. בינתיים אפשר להשתמש בתרגול המובנה החינמי.',
+    rpExtraScenarios: 'עוד תרחישים לתרגול',
+    rpCustomLabel: 'תרחיש משלכם',
+    rpCustomPh: 'למשל: אני קונה כרטיס אוטובוס ומבקש מידע על הקו…',
+    rpCustomStart: 'התחל תרחיש מותאם',
+    rpCustomHint: 'תרחיש חופשי לגמרי דורש מפתח API בהגדרות (OpenAI או Gemini). בלי מפתח אפשר לבחור אחד מששת התרחישים המוכנים.',
+    rpCustomNoKey: 'כדי לתרגל תרחיש מותאם אישית צריך מפתח API. אפשר להתחיל בתרחיש מובנה בחינם.',
+    rpCustomEmpty: 'כתבו קודם תרחיש קצר משלכם.',
+    rpAiEyebrow: 'שיחה חופשית עם הדמות',
+    rpAiModeBadge: 'AI',
+    rpAiSend: 'שלח',
+    rpAiThinking: 'הדמות חושבת…',
+    rpAiError: 'לא הצלחתי לקבל תשובה מהדמות. בדקו את המפתח והחיבור ונסו שוב.',
+    rpAiHint: 'הדמות מנהלת שיחה חופשית ומתקנת בעדינות. אפשר לענות בקול, לקבל רמזים ולהשמיע כל משפט שוב לאט.',
+    rpHintBtn: '💡 תן לי רמז לתגובה',
+    rpHideHint: '🙈 הסתר רמזים',
+    rpHintTitle: 'אפשרויות טבעיות לתגובה',
+    rpHintSpeak: '🔊 השמע',
+    rpCorrectionTitle: 'תיקון עדין:',
     rpBackToScenarios: 'בחירת תרחיש אחר',
     rpRestart: '↺ התחל מחדש',
     rpReplay: '🔊 השמעה חוזרת',
@@ -3883,6 +3971,11 @@ const UI_STRINGS = {
     voiceEcho: 'echo — male, young',
     voiceFable: 'fable — neutral, storytelling',
     ttsHint: 'When the provider is OpenAI and a valid key is set, narration uses OpenAI TTS (model tts-1) with the chosen voice and speed. Without a key or on a network error — the browser built-in Greek voice (el-GR).',
+    ttsEngineLabel: 'Preferred narration engine',
+    ttsEngineAuto: 'Automatic — prefer a natural voice',
+    ttsEngineGoogle: 'Free Google TTS — natural and clear in any browser',
+    ttsEngineLocal: 'Local system voice',
+    ttsEngineHint: 'Automatic mode: OpenAI when a key is set, then a quality cloud voice, and finally Google TTS. Local mode never uses Google.',
     greekVoiceLabel: 'Greek browser voice (el-GR)',
     greekVoiceAuto: 'Automatic — best natural voice',
     greekVoiceHint: 'The choice is saved and also used in driving mode. Prefer Microsoft Athina/Nestoras Online (Natural) when available.',
@@ -3997,7 +4090,11 @@ const UI_STRINGS = {
     noKey: 'Missing API key',
     ttsModeOpenai: 'OpenAI TTS · model tts-1 · voice {voice}',
     ttsModeBrowser: 'Built-in browser narration',
+    ttsModeGoogle: 'Google Translate TTS (free)',
+    ttsModeLocal: 'Local system voice',
     voiceHintOpenai: 'Narration: OpenAI TTS (voice {voice}) — with automatic fallback to the browser voice.',
+    voiceHintGoogle: 'Narration: Google Translate TTS — short chunks with automatic browser voice fallback.',
+    voiceHintLocal: 'Narration: the browser local system voice.',
     voiceHintNoSynth: 'No narration engine in this browser. Add an OpenAI key in Settings for high-quality audio.',
     voiceHintVoice: 'Narration voice: {name}',
     voiceHintInstall: 'Tip: to install a Greek voice — system settings → language & speech → add Greek.',
@@ -4018,9 +4115,32 @@ const UI_STRINGS = {
     mainTabVerbs: '🧪 Smart Verb Lab (10/10)',
     rpEyebrow: 'Guided speaking drill',
     rpTitle: 'Conversation simulator — guided speaking drill',
-    rpDesc: 'At every step the character says a Greek line, and you get a clear instruction for the exact sentence to say. Answer by voice or typing, get a smart check and two attempts — then move on.',
+    rpDesc: 'Pick a scenario, talk to the character in Greek and get hints along the way. Free mode uses a built-in dialogue tree; with an API key the character holds a fully free conversation and gives gentle corrections.',
     rpPickTitle: 'Choose a scenario',
-    rpPickDesc: 'Eleven everyday situations. Each scenario has ten steps: hear the character, say the right sentence and move on.',
+    rpPickDesc: 'Six everyday situations. Each scenario has 5–6 exchanges: the character opens, you answer by voice or typing, and hints are there when you need them.',
+    rpModeGuided: 'Built-in practice (free)',
+    rpModeAi: 'Free conversation with AI',
+    rpModeHintGuided: 'Free mode: a built-in dialogue tree with 5–6 exchanges, answer checking and hints.',
+    rpModeHintAi: 'AI mode: the character holds a free, real-time conversation. Requires an API key in Settings.',
+    rpModeHintAiNoKey: 'To open a free AI conversation, add an API key in Settings. Meanwhile you can use the free built-in practice.',
+    rpExtraScenarios: 'More practice scenarios',
+    rpCustomLabel: 'Your own scenario',
+    rpCustomPh: 'For example: I am buying a bus ticket and asking about the route…',
+    rpCustomStart: 'Start custom scenario',
+    rpCustomHint: 'A fully free custom scenario requires an API key in Settings (OpenAI or Gemini). Without a key you can choose one of the six ready scenarios.',
+    rpCustomNoKey: 'A custom scenario needs an API key. You can start a built-in scenario for free.',
+    rpCustomEmpty: 'Write a short scenario first.',
+    rpAiEyebrow: 'Free conversation with the character',
+    rpAiModeBadge: 'AI',
+    rpAiSend: 'Send',
+    rpAiThinking: 'The character is thinking…',
+    rpAiError: 'I could not get a reply from the character. Check the key and connection and try again.',
+    rpAiHint: 'The character holds a free conversation and corrects gently. Answer by voice, ask for hints, and replay any sentence slowly.',
+    rpHintBtn: '💡 Give me a hint for my reply',
+    rpHideHint: '🙈 Hide hints',
+    rpHintTitle: 'Natural reply options',
+    rpHintSpeak: '🔊 Hear it',
+    rpCorrectionTitle: 'Gentle correction:',
     rpBackToScenarios: 'Choose another scenario',
     rpRestart: '↺ Start over',
     rpReplay: '🔊 Replay',
@@ -4228,9 +4348,11 @@ const state = {
   wordCtx: { word: '', sentence: '' },
   quiz: { i: 0, results: [], done: false },
   retell: { text: '', resultHtml: '' },
-  settings: { provider: 'openai', key: '', model: '', ttsVoice: 'nova', greekVoice: '', hebrewVoice: '' },
+  settings: { provider: 'openai', key: '', model: '', ttsVoice: 'nova', ttsEngine: 'auto', greekVoice: '', hebrewVoice: '' },
   custom: [],
-  drill: { scenario: null, step: 0, attempts: 0, showAnswer: false, showTr: false, done: false, readyNext: false, history: [], pending: null, feedback: null, missing: [] },
+  drill: { scenario: null, step: 0, attempts: 0, showAnswer: false, showTr: false, showHints: false, done: false, readyNext: false, history: [], pending: null, feedback: null, missing: [] },
+  rpMode: 'guided',
+  rpAi: { active: false, scenarioId: '', custom: '', title: '', sub: '', emoji: '🗣️', messages: [], hints: [], busy: false, error: '', showTr: false, showHints: false },
   time: { mode: 'mixed', queue: [], i: 0, attempts: 0, showAnswer: false, readyNext: false, feedback: null, missing: [], correct: 0, answered: 0, done: false, pending: null },
   verbLab: {
     started: false, family: 's', mode: 'normal', step: 0, srs: {}, currentKey: null, chain: [], chainIndex: -1,
@@ -4252,6 +4374,7 @@ function loadStore() {
         key: d.settings.key || '',
         model: d.settings.model || '',
         ttsVoice: d.settings.ttsVoice || 'nova',
+        ttsEngine: d.settings.ttsEngine || 'auto',
         greekVoice: d.settings.greekVoice || '',
         hebrewVoice: d.settings.hebrewVoice || ''
       };
@@ -4566,6 +4689,152 @@ function useOpenAiTts() {
   return s.provider === 'openai' || /^sk-/.test(s.key);
 }
 
+function ttsEngine() {
+  const engine = state.settings && state.settings.ttsEngine;
+  return engine === 'google' || engine === 'local' ? engine : 'auto';
+}
+
+function isQualityVoice(voice) {
+  return !!voice && /online|natural|athina|nestoras|hila|avri|google/i.test(
+    String(voice.name || '') + ' ' + String(voice.voiceURI || '')
+  );
+}
+
+function qualityVoiceForLang(lang) {
+  const code = String(lang || '').toLowerCase();
+  if (/^el/.test(code)) return greekVoice();
+  if (/^(he|iw)/.test(code)) return hebrewVoice();
+  return voiceForLang(lang);
+}
+
+function hasQualityVoice(lang) {
+  return isQualityVoice(qualityVoiceForLang(lang));
+}
+
+function googleTtsLang(lang) {
+  const code = String(lang || '').toLowerCase();
+  return /^el/.test(code) ? 'el' : /^(he|iw)/.test(code) ? 'iw' : 'en';
+}
+
+function googleTtsSupported(lang) {
+  return /^(el|he|iw)/i.test(String(lang || ''));
+}
+
+function shouldUseGoogleTts(lang) {
+  const engine = ttsEngine();
+  if (engine === 'local' || !googleTtsSupported(lang)) return false;
+  if (engine === 'google') return true;
+  return !hasQualityVoice(lang);
+}
+
+function splitGoogleTtsText(text, max = 180) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return [];
+  const sentences = clean.match(/[^.!?;·…]+[.!?;·…]*/g) || [clean];
+  const out = [];
+  const push = (part) => {
+    const s = String(part || '').trim();
+    if (s) out.push(s);
+  };
+  for (let sentence of sentences) {
+    sentence = sentence.trim();
+    while (sentence.length > max) {
+      let cut = -1;
+      for (let i = max; i > 0; i--) {
+        if (/[,،:：;]/.test(sentence[i])) { cut = i + 1; break; }
+      }
+      if (cut < 40) cut = sentence.lastIndexOf(' ', max);
+      if (cut < 40) cut = max;
+      push(sentence.slice(0, cut));
+      sentence = sentence.slice(cut).trim();
+    }
+    push(sentence);
+  }
+  return out;
+}
+
+function googleTtsUrl(chunk, lang, rate) {
+  const speed = Math.round(Math.max(0.3, Math.min(1.6, rate || 1)) * 100) / 100;
+  return 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='
+    + googleTtsLang(lang) + '&ttsspeed=' + speed + '&q=' + encodeURIComponent(chunk);
+}
+
+let googleTtsRun = 0;
+let googleAudioEl = null;
+let googleAudioFinish = null;
+
+function googleAudioPlayer() {
+  if (googleAudioEl && googleAudioEl.isConnected) return googleAudioEl;
+  if (!document.body) return null;
+  const frame = document.createElement('iframe');
+  frame.setAttribute('aria-hidden', 'true');
+  frame.setAttribute('tabindex', '-1');
+  frame.style.cssText = 'position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none';
+  document.body.appendChild(frame);
+  const doc = frame.contentDocument;
+  if (!doc) return null;
+  doc.open();
+  doc.write('<!doctype html><meta name="referrer" content="no-referrer"><audio id="gtts" preload="auto"></audio>');
+  doc.close();
+  googleAudioEl = doc.getElementById('gtts');
+  return googleAudioEl;
+}
+
+function stopGoogleAudio() {
+  if (googleAudioFinish) googleAudioFinish(false);
+  if (!googleAudioEl) return;
+  try {
+    googleAudioEl.pause();
+    googleAudioEl.removeAttribute('src');
+    googleAudioEl.load();
+  } catch (e) { /* noop */ }
+}
+
+function playGoogleChunk(url) {
+  return new Promise((resolve) => {
+    const audio = googleAudioPlayer();
+    if (!audio) { resolve(false); return; }
+    let settled = false;
+    const finish = (ok) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      audio.removeEventListener('ended', onEnded);
+      audio.removeEventListener('error', onError);
+      if (googleAudioFinish === finish) googleAudioFinish = null;
+      if (!ok) { try { audio.pause(); } catch (e) { /* noop */ } }
+      resolve(ok);
+    };
+    const onEnded = () => finish(true);
+    const onError = () => finish(false);
+    const timer = setTimeout(() => finish(false), 12000);
+    googleAudioFinish = finish;
+    audio.addEventListener('ended', onEnded);
+    audio.addEventListener('error', onError);
+    try {
+      audio.pause();
+      audio.src = url;
+      audio.load();
+      const played = audio.play();
+      if (played && typeof played.catch === 'function') played.catch(() => finish(false));
+    } catch (e) {
+      finish(false);
+    }
+  });
+}
+
+async function playGoogleTts(text, lang, rate) {
+  const chunks = splitGoogleTtsText(text);
+  if (!chunks.length) return false;
+  const run = ++googleTtsRun;
+  for (const chunk of chunks) {
+    if (run !== googleTtsRun) return false;
+    const ok = await playGoogleChunk(googleTtsUrl(chunk, lang, rate));
+    if (!ok || run !== googleTtsRun) return false;
+  }
+  return run === googleTtsRun;
+}
+
 function ttsVoiceName() {
   return (state.settings && state.settings.ttsVoice) || 'nova';
 }
@@ -4699,16 +4968,31 @@ function notifyAudioBlocked() {
 }
 
 function updateTtsMode() {
+  const engine = ttsEngine();
   const el = $('#ttsMode');
   if (el) {
-    el.textContent = useOpenAiTts()
-      ? t('ttsModeOpenai', { voice: ttsVoiceName() })
-      : t('ttsModeBrowser');
+    if (engine === 'google') {
+      el.textContent = t('ttsModeGoogle');
+    } else if (engine === 'local') {
+      el.textContent = t('ttsModeLocal');
+    } else if (useOpenAiTts()) {
+      el.textContent = t('ttsModeOpenai', { voice: ttsVoiceName() });
+    } else if (shouldUseGoogleTts('el-GR')) {
+      el.textContent = t('ttsModeGoogle');
+    } else {
+      el.textContent = t('ttsModeBrowser');
+    }
   }
   const hint = $('#voiceHint');
   if (hint) {
-    if (useOpenAiTts()) {
+    if (engine === 'google') {
+      hint.textContent = t('voiceHintGoogle');
+    } else if (engine === 'local') {
+      hint.textContent = t('voiceHintLocal');
+    } else if (useOpenAiTts()) {
       hint.textContent = t('voiceHintOpenai', { voice: ttsVoiceName() });
+    } else if (shouldUseGoogleTts('el-GR')) {
+      hint.textContent = t('voiceHintGoogle');
     } else if (!synth) {
       hint.textContent = t('voiceHintNoSynth');
     } else {
@@ -4756,7 +5040,9 @@ async function speak(text, opts = {}) {
   await prepareSpeechLang(lang);
   if (my !== speakToken) return;
 
-  if (useOpenAiTts() && Date.now() >= ttsFailUntil) {
+  const engine = ttsEngine();
+  const googleFirst = shouldUseGoogleTts(lang);
+  if (engine !== 'google' && engine !== 'local' && useOpenAiTts() && Date.now() >= ttsFailUntil) {
     try {
       const url = await waitWithCancel(getOpenAiAudio(clean, rate));
       if (my !== speakToken || !url) return;
@@ -4771,6 +5057,13 @@ async function speak(text, opts = {}) {
     }
   }
   if (my !== speakToken) return;
+
+  if (googleFirst) {
+    const played = await playGoogleTts(clean, lang, rate);
+    if (my !== speakToken) return;
+    if (played) return;
+  }
+
   await speakBrowser(clean, { rate: rate, lang });
 }
 
@@ -4869,6 +5162,8 @@ function speakBrowser(text, opts = {}) {
 
 function cancelAllSpeech() {
   speakToken++;
+  googleTtsRun++;
+  stopGoogleAudio();
   activeSpeechLang = '';
   cancelTtsWaiters();
   stopAudio();
@@ -4897,8 +5192,9 @@ function highlight(i) {
 
 async function readStory(rate) {
   if (!state.story) return;
-  if (!synth && !useOpenAiTts()) { toast(t('noSpeechSupport'), 'error'); return; }
-  if (!useOpenAiTts() && synth && !greekVoice() && !warnedNoVoice) {
+  const googleFallback = shouldUseGoogleTts('el-GR');
+  if (!synth && !useOpenAiTts() && !googleFallback) { toast(t('noSpeechSupport'), 'error'); return; }
+  if (!useOpenAiTts() && !googleFallback && synth && !greekVoice() && !warnedNoVoice) {
     warnedNoVoice = true;
     toast(t('noGreekVoiceToast'), 'error');
   }
@@ -5671,6 +5967,50 @@ async function callAIText(prompt) {
   return (data && data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : '').trim();
 }
 
+async function callAITextWithSystem(system, prompt, temperature = 0.8) {
+  const { provider, key, model } = state.settings;
+  if (!key) throw new Error(t('noKey'));
+  if (provider === 'gemini') {
+    const m = model || 'gemini-2.0-flash';
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(key)}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: { temperature }
+      })
+    });
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      throw new Error(`Gemini ${res.status}${errText ? ': ' + errText.slice(0, 200) : ''}`);
+    }
+    const data = await res.json();
+    const cand = data && data.candidates && data.candidates[0];
+    const parts = cand && cand.content ? cand.content.parts : null;
+    return Array.isArray(parts) ? parts.map((p) => p.text || '').join('').trim() : '';
+  }
+  const res = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+    body: JSON.stringify({
+      model: model || 'gpt-4o-mini',
+      temperature,
+      messages: [
+        { role: 'system', content: system },
+        { role: 'user', content: prompt }
+      ]
+    })
+  });
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(`OpenAI ${res.status}${errText ? ': ' + errText.slice(0, 200) : ''}`);
+  }
+  const data = await res.json();
+  return (data && data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : '').trim();
+}
+
 async function evaluateRetellAI(text) {
   const box = $('#retellResult');
   const btn = $('#btnRetellEval');
@@ -6093,6 +6433,7 @@ function openSettings() {
   $('#setKey').value = state.settings.key || '';
   $('#setModel').value = state.settings.model || '';
   $('#setTtsVoice').value = state.settings.ttsVoice || 'nova';
+  $('#setTtsEngine').value = state.settings.ttsEngine || 'auto';
   refreshVoices();
   const gv = $('#setGreekVoice');
   if (gv) gv.value = state.settings.greekVoice || '';
@@ -6106,6 +6447,7 @@ function saveSettings() {
   state.settings.key = $('#setKey').value.trim();
   state.settings.model = $('#setModel').value.trim();
   state.settings.ttsVoice = $('#setTtsVoice').value || 'nova';
+  state.settings.ttsEngine = $('#setTtsEngine').value || 'auto';
   const gv = $('#setGreekVoice');
   if (gv && !gv.disabled) state.settings.greekVoice = gv.value || '';
   const hv = $('#setHebrewVoice');
@@ -6114,7 +6456,10 @@ function saveSettings() {
   saveStore();
   refreshVoices();
   updateTtsMode();
-  rpUpdateModeBadges();
+  if (!state.settings.key && state.rpAi.active) { rpAiStop(); renderRoleplay(); }
+  if (!state.settings.key && state.rpMode === 'ai') rpSetMode('guided');
+  const rpModeHintEl = $('#rpModeHint');
+  if (rpModeHintEl) rpModeHintEl.textContent = rpModeHintText();
   toast(t('savedToast'));
   closeOverlay('settingsModal');
 }
@@ -6124,7 +6469,10 @@ function clearKey() {
   $('#setKey').value = '';
   saveStore();
   updateTtsMode();
-  rpUpdateModeBadges();
+  if (state.rpAi.active) { rpAiStop(); renderRoleplay(); }
+  if (state.rpMode === 'ai') rpSetMode('guided');
+  const rpModeHintEl = $('#rpModeHint');
+  if (rpModeHintEl) rpModeHintEl.textContent = rpModeHintText();
   toast(t('keyCleared'));
 }
 
@@ -6283,6 +6631,25 @@ function bindEvents() {
       drillCheck();
     }
   });
+  const rpAiCard = $('#rpAiCard');
+  if (rpAiCard) rpAiCard.addEventListener('click', onRpAiClick);
+  const rpAiSendBtn = $('#rpAiSend');
+  if (rpAiSendBtn) rpAiSendBtn.addEventListener('click', rpAiSend);
+  const rpAiInput = $('#rpAiInput');
+  if (rpAiInput) rpAiInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      rpAiSend();
+    }
+  });
+  const rpAiMicBtn = $('#rpAiMic');
+  if (rpAiMicBtn) rpAiMicBtn.addEventListener('click', toggleRpAiMic);
+  const rpAiRestartBtn = $('#rpAiRestart');
+  if (rpAiRestartBtn) rpAiRestartBtn.addEventListener('click', rpAiRestart);
+  const rpAiChangeBtn = $('#rpAiChange');
+  if (rpAiChangeBtn) rpAiChangeBtn.addEventListener('click', rpAiChange);
+  const rpExtra = $('#rpExtraWrap');
+  if (rpExtra) rpExtra.addEventListener('toggle', () => { if (rpExtra.open) renderExtraRoleplayScenarios(); });
 
   const tmPanel = $('#panel-time');
   if (tmPanel) tmPanel.addEventListener('click', onTimeClick);
@@ -8653,14 +9020,52 @@ function rpTxt(pair) {
   return state.lang === 'en' ? (pair[1] || pair[0]) : pair[0];
 }
 
+let rpExtraRendered = false;
+
+function roleplayScenarioCard(s) {
+  return `<button class="rp-scenario" type="button" data-rp-start="${esc(s.id)}">
+      <span class="emoji" aria-hidden="true">${s.emoji}</span>
+      <span><span class="t">${esc(rpTxt(s.title))}</span><span class="s">${esc(rpTxt(s.sub))}</span></span>
+    </button>`;
+}
+
 function renderRoleplayScenarios() {
   const box = $('#rpScenarios');
   if (!box) return;
-  box.innerHTML = DRILL_SCENARIOS.map((s) => `
-    <button class="rp-scenario" type="button" data-rp-start="${esc(s.id)}">
-      <span class="emoji" aria-hidden="true">${s.emoji}</span>
-      <span><span class="t">${esc(rpTxt(s.title))}</span><span class="s">${esc(rpTxt(s.sub))}</span></span>
-    </button>`).join('');
+  box.innerHTML = DRILL_SCENARIOS.slice(0, 6).map(roleplayScenarioCard).join('');
+  rpExtraRendered = false;
+  const extra = $('#rpExtraScenarios');
+  if (extra) extra.innerHTML = '';
+  const extraWrap = $('#rpExtraWrap');
+  if (extraWrap && extraWrap.open) renderExtraRoleplayScenarios();
+  const hint = $('#rpModeHint');
+  if (hint) hint.textContent = rpModeHintText();
+}
+
+function renderExtraRoleplayScenarios() {
+  if (rpExtraRendered) return;
+  const box = $('#rpExtraScenarios');
+  if (!box) return;
+  box.innerHTML = DRILL_SCENARIOS.slice(6).map(roleplayScenarioCard).join('');
+  rpExtraRendered = true;
+}
+
+function rpModeHintText() {
+  if (state.rpMode !== 'ai') return t('rpModeHintGuided');
+  return state.settings.key ? t('rpModeHintAi') : t('rpModeHintAiNoKey');
+}
+
+function rpSetMode(mode) {
+  const next = mode === 'ai' ? 'ai' : 'guided';
+  if (next === 'ai' && !state.settings.key) {
+    rpSetMode('guided');
+    toast(t('rpModeHintAiNoKey'));
+    return;
+  }
+  state.rpMode = next;
+  $$('#rpModeSwitch [data-rp-mode]').forEach((b) => b.classList.toggle('is-active', b.dataset.rpMode === next));
+  const hint = $('#rpModeHint');
+  if (hint) hint.textContent = rpModeHintText();
 }
 
 /* ---------- answer matching ---------- */
@@ -8985,9 +9390,35 @@ function drillAnswerText(step) {
   }).join('');
 }
 
+function drillHintOptions(step) {
+  const options = [step.expect].concat(Array.isArray(step.alt) ? step.alt : []).slice(0, 3);
+  return options.map((el, i) => ({
+    el,
+    trHe: i === 0 ? (step.trHe || translitHeSentence(el)) : translitHeSentence(el),
+    trEn: i === 0 ? (step.trEn || translitSentence(el)) : translitSentence(el),
+    he: step.sayHe || '',
+    en: step.sayEn || ''
+  }));
+}
+
+function drillHintsHTML(step) {
+  const options = drillHintOptions(step);
+  if (!options.length) return '';
+  return `<div class="rp-hints">
+    <div class="rp-name">${esc(t('rpHintTitle'))}</div>
+    ${options.map((h, i) => `<div class="rp-hint">
+      <div class="rp-el el" dir="ltr">${esc(h.el)}</div>
+      <div class="rp-he">${esc(state.lang === 'en' ? h.trEn : h.trHe)}</div>
+      <div class="rp-en">${esc(state.lang === 'en' ? h.en : h.he)}</div>
+      <div class="rp-actions"><button class="btn sm" type="button" data-drill-act="speak-hint" data-hint-index="${i}">${esc(t('rpHintSpeak'))}</button></div>
+    </div>`).join('')}
+  </div>`;
+}
+
 function drillCharHTML(step, sc) {
   const line = step.char;
   const showTr = state.drill.showTr;
+  const showHints = state.drill.showHints;
   return `<div class="rp-msg char">
     <div class="rp-avatar" aria-hidden="true">${sc.emoji}</div>
     <div class="rp-bubble">
@@ -9000,7 +9431,9 @@ function drillCharHTML(step, sc) {
         <button class="btn sm" type="button" data-drill-act="speak">${esc(t('rpReplay'))}</button>
         <button class="btn sm" type="button" data-drill-act="slow">${esc(t('rpSlow'))}</button>
         <button class="btn sm" type="button" data-drill-act="tr">${esc(showTr ? t('rpHideTranslate') : t('rpTranslate'))}</button>
+        <button class="btn sm" type="button" data-drill-act="hint">${esc(showHints ? t('rpHideHint') : t('rpHintBtn'))}</button>
       </div>
+      ${showHints ? drillHintsHTML(step) : ''}
     </div>
   </div>`;
 }
@@ -9102,6 +9535,16 @@ function renderDrill() {
 function renderRoleplay() {
   renderRoleplayScenarios();
   renderDrill();
+  if (state.rpAi.active) {
+    const picker = $('#rpPickerCard');
+    const drill = $('#drillCard');
+    if (picker) picker.hidden = true;
+    if (drill) drill.hidden = true;
+    rpAiRender();
+  } else {
+    const aiCard = $('#rpAiCard');
+    if (aiCard) aiCard.hidden = true;
+  }
 }
 
 /* ---------- drill flow ---------- */
@@ -9109,13 +9552,15 @@ function drillStart(scenario) {
   if (!scenario) return;
   handsFreeStop(true);
   stopRoleplayMic();
+  rpAiStop();
   cancelAllSpeech();
   const d = state.drill;
-  d.scenario = scenario;
+  d.scenario = { ...scenario, steps: scenario.steps.slice(0, 6) };
   d.step = 0;
   d.attempts = 0;
   d.showAnswer = false;
   d.showTr = false;
+  d.showHints = false;
   d.done = false;
   d.readyNext = false;
   d.history = [];
@@ -9209,6 +9654,7 @@ function drillRestart() {
 function drillChange() {
   handsFreeStop(true);
   stopRoleplayMic();
+  rpAiStop();
   cancelAllSpeech();
   const d = state.drill;
   d.scenario = null;
@@ -9233,10 +9679,22 @@ function drillReveal() {
 }
 
 function onRoleplayClick(e) {
+  const modeBtn = e.target.closest('[data-rp-mode]');
+  if (modeBtn) {
+    rpSetMode(modeBtn.dataset.rpMode);
+    return;
+  }
+  if (e.target.closest('#rpCustomStart')) {
+    rpStartCustom();
+    return;
+  }
   const start = e.target.closest('[data-rp-start]');
   if (start) {
     const sc = DRILL_SCENARIOS.find((s) => s.id === start.dataset.rpStart);
-    if (sc) drillStart(sc);
+    if (sc) {
+      if (state.rpMode === 'ai') rpAiStart(sc);
+      else drillStart(sc);
+    }
     return;
   }
   const act = e.target.closest('[data-drill-act]');
@@ -9245,6 +9703,14 @@ function onRoleplayClick(e) {
   if (a === 'speak') drillSpeakChar(false);
   else if (a === 'slow') drillSpeakChar(true);
   else if (a === 'tr') { state.drill.showTr = !state.drill.showTr; renderDrill(); }
+  else if (a === 'hint') { state.drill.showHints = !state.drill.showHints; renderDrill(); }
+  else if (a === 'speak-hint') {
+    const d = state.drill;
+    const step = d.scenario && d.scenario.steps[d.step];
+    const idx = Number(act.dataset.hintIndex || 0);
+    const opt = step ? drillHintOptions(step)[idx] : null;
+    if (opt) { cancelAllSpeech(); speak(opt.el, { rate: state.rate }); }
+  }
   else if (a === 'reveal') drillReveal();
   else if (a === 'speak-answer') drillSpeakExpected(false);
 }
@@ -9356,6 +9822,408 @@ function toggleRoleplayMic() {
   const input = $('#drillInput');
   if (input) input.placeholder = t('rpListening');
   startDrillRecognition();
+}
+
+/* ---------- AI free conversation ---------- */
+function rpAiLine(raw) {
+  if (typeof raw === 'string') {
+    return { el: raw.trim(), tr: '', trHe: '', he: '', en: '', correction: '' };
+  }
+  const obj = raw && typeof raw === 'object' ? raw : {};
+  return {
+    el: String(obj.el || '').trim(),
+    tr: String(obj.tr || obj.trEn || '').trim(),
+    trHe: String(obj.trHe || obj.tr || '').trim(),
+    he: String(obj.he || '').trim(),
+    en: String(obj.en || '').trim(),
+    correction: String(obj.correction || '').trim()
+  };
+}
+
+function rpAiParse(raw) {
+  let obj = null;
+  try { obj = extractJson(raw); } catch (e) { /* not JSON */ }
+  if (!obj) return { line: { el: String(raw || '').trim(), tr: '', trHe: '', he: '', en: '', correction: '' }, hints: [] };
+  const reply = obj.reply && typeof obj.reply === 'object' ? obj.reply : { el: obj.reply || '' };
+  const line = rpAiLine(reply);
+  line.correction = String(obj.correction || obj.feedback || '').trim();
+  const hints = (Array.isArray(obj.hints) ? obj.hints : [])
+    .map((h) => rpAiLine(h))
+    .filter((h) => h.el)
+    .slice(0, 3);
+  return { line, hints };
+}
+
+function rpAiSystemPrompt() {
+  const lang = state.lang === 'en' ? 'English' : 'Hebrew';
+  return `You are a warm, natural Greek conversation partner in a role-play for a ${lang}-speaking beginner (A1-A2).
+Stay in character and move the scene forward naturally. Every Greek reply must be short: one or two simple sentences.
+Do not switch languages inside the Greek reply. You may gently correct the student only when there is a clear mistake; otherwise leave "correction" empty.
+Return strict JSON only, with exactly this shape:
+{"reply":{"el":"natural Greek reply","tr":"phonetic transliteration in Latin letters","trHe":"phonetic transliteration in Hebrew letters","he":"Hebrew translation","en":"English translation"},"correction":"gentle correction in ${lang}, or empty","hints":[{"el":"natural Greek reply option","tr":"Latin transliteration","trHe":"Hebrew transliteration","he":"Hebrew translation","en":"English translation"}]}
+Give 2-3 hints that the student could naturally say next. No markdown, no extra keys.`;
+}
+
+function rpAiScenarioText() {
+  const ai = state.rpAi;
+  if (ai.custom) return ai.custom;
+  return ai.title + (ai.sub ? ' — ' + ai.sub : '');
+}
+
+function rpAiHistoryText() {
+  return state.rpAi.messages.map((m) => (m.role === 'user' ? 'Student' : 'Character') + ': ' + m.el).join('\n');
+}
+
+function rpAiOpeningPrompt() {
+  return `Scenario: ${rpAiScenarioText()}
+Start the conversation now as the Greek character. Say one short, natural opening line that fits the setting and invites the student to reply. Give 2-3 natural reply options for the student in "hints".`;
+}
+
+function rpAiTurnPrompt() {
+  return `Scenario: ${rpAiScenarioText()}
+Conversation so far:
+${rpAiHistoryText()}
+
+Reply as the character to the student's last message. Keep it short and natural, and give 2-3 natural Greek reply options for the student's next turn.`;
+}
+
+function rpAiBubbleHTML(m, idx, isLast) {
+  const ai = state.rpAi;
+  if (m.role === 'user') {
+    return `<div class="rp-msg user">
+      <div class="rp-avatar" aria-hidden="true">🧑</div>
+      <div class="rp-bubble"><div class="rp-name">${esc(state.lang === 'en' ? 'You' : 'אתם')}</div>
+      <div class="rp-el el" dir="ltr">${esc(m.el)}</div></div>
+    </div>`;
+  }
+  const showTr = ai.showTr;
+  const showHints = ai.showHints;
+  const hints = isLast && showHints && Array.isArray(m.hints) ? m.hints : [];
+  return `<div class="rp-msg char">
+    <div class="rp-avatar" aria-hidden="true">${ai.emoji || '🗣️'}</div>
+    <div class="rp-bubble">
+      <div class="rp-name">${esc(ai.title || '—')}</div>
+      <div class="rp-el el" dir="ltr">${esc(m.el)}</div>
+      ${showTr ? `<div class="rp-tr" dir="ltr">${esc(state.lang === 'en' ? (m.tr || m.trHe) : (m.trHe || m.tr))}</div>
+      <div class="rp-he">${esc(m.he)}</div><div class="rp-en">${esc(m.en)}</div>` : ''}
+      ${m.correction ? `<div class="rp-ai-correction"><b>${esc(t('rpCorrectionTitle'))}</b> ${esc(m.correction)}</div>` : ''}
+      <div class="rp-actions">
+        <button class="btn sm" type="button" data-rp-ai-act="speak" data-msg-index="${idx}">${esc(t('rpReplay'))}</button>
+        <button class="btn sm" type="button" data-rp-ai-act="slow" data-msg-index="${idx}">${esc(t('rpSlow'))}</button>
+        <button class="btn sm" type="button" data-rp-ai-act="tr">${esc(showTr ? t('rpHideTranslate') : t('rpTranslate'))}</button>
+        ${isLast && Array.isArray(m.hints) && m.hints.length ? `<button class="btn sm" type="button" data-rp-ai-act="hint">${esc(showHints ? t('rpHideHint') : t('rpHintBtn'))}</button>` : ''}
+      </div>
+      ${hints.length ? `<div class="rp-hints"><div class="rp-name">${esc(t('rpHintTitle'))}</div>${hints.map((h, i) => `<div class="rp-hint">
+        <div class="rp-el el" dir="ltr">${esc(h.el)}</div>
+        <div class="rp-he">${esc(state.lang === 'en' ? (h.tr || h.trHe) : (h.trHe || h.tr))}</div>
+        <div class="rp-en">${esc(state.lang === 'en' ? h.en : h.he)}</div>
+        <div class="rp-actions"><button class="btn sm" type="button" data-rp-ai-act="speak-hint" data-msg-index="${idx}" data-hint-index="${i}">${esc(t('rpHintSpeak'))}</button></div>
+      </div>`).join('')}</div>` : ''}
+    </div>
+  </div>`;
+}
+
+function rpAiRender() {
+  const ai = state.rpAi;
+  const card = $('#rpAiCard');
+  if (!card) return;
+  card.hidden = !ai.active;
+  const title = $('#rpAiTitle');
+  if (title) title.textContent = ai.title || '—';
+  const hist = $('#rpAiHistory');
+  if (hist) {
+    hist.innerHTML = ai.messages.map((m, i) => rpAiBubbleHTML(m, i, i === ai.messages.length - 1)).join('');
+    hist.scrollTop = hist.scrollHeight;
+  }
+  const fb = $('#rpAiFeedback');
+  if (fb) {
+    if (ai.busy) { fb.className = 'feedback warn show'; fb.innerHTML = `<div class="fb-title">${esc(t('rpAiThinking'))}</div>`; }
+    else if (ai.error) { fb.className = 'feedback warn show'; fb.innerHTML = `<div class="fb-title">${esc(ai.error)}</div>`; }
+    else { fb.className = 'feedback'; fb.innerHTML = ''; }
+  }
+  const input = $('#rpAiInput');
+  const send = $('#rpAiSend');
+  const mic = $('#rpAiMic');
+  if (input) input.disabled = ai.busy;
+  if (send) send.disabled = ai.busy;
+  if (mic) mic.disabled = ai.busy || !SR;
+}
+
+function rpAiSpeakMsg(idx, slow) {
+  const m = state.rpAi.messages[idx];
+  if (!m || m.role !== 'assistant' || !m.el) return;
+  cancelAllSpeech();
+  speak(m.el, { rate: slow ? 0.6 : state.rate });
+}
+
+function rpAiSpeakHint(msgIdx, hintIdx) {
+  const m = state.rpAi.messages[msgIdx];
+  const h = m && m.hints ? m.hints[hintIdx] : null;
+  if (!h || !h.el) return;
+  cancelAllSpeech();
+  speak(h.el, { rate: state.rate });
+}
+
+function rpAiStop() {
+  const ai = state.rpAi;
+  if (!ai) return;
+  ai.active = false;
+  ai.busy = false;
+  ai.messages = [];
+  ai.hints = [];
+  ai.error = '';
+  stopRpAiMic();
+  const card = $('#rpAiCard');
+  if (card) card.hidden = true;
+}
+
+function rpAiBegin(opts) {
+  if (!state.settings.key) {
+    toast(t('rpModeHintAiNoKey'), 'error');
+    rpSetMode('guided');
+    return;
+  }
+  rpAiStop();
+  stopRoleplayMic();
+  handsFreeStop(true);
+  cancelAllSpeech();
+  unlockAudio();
+  const ai = state.rpAi;
+  ai.active = true;
+  ai.scenarioId = opts.id || '';
+  ai.custom = opts.custom || '';
+  ai.title = opts.title || opts.custom || '';
+  ai.sub = opts.sub || '';
+  ai.emoji = opts.emoji || '🗣️';
+  ai.messages = [];
+  ai.hints = [];
+  ai.busy = false;
+  ai.error = '';
+  ai.showTr = false;
+  ai.showHints = false;
+  const picker = $('#rpPickerCard');
+  const drill = $('#drillCard');
+  if (picker) picker.hidden = true;
+  if (drill) drill.hidden = true;
+  const input = $('#rpAiInput');
+  if (input) input.value = '';
+  rpAiRender();
+  rpAiOpening();
+}
+
+function rpAiStart(sc) {
+  if (!sc) return;
+  rpAiBegin({ id: sc.id, title: rpTxt(sc.title), sub: rpTxt(sc.sub), emoji: sc.emoji });
+}
+
+function rpStartCustom() {
+  const input = $('#rpCustomInput');
+  const text = input ? input.value.trim() : '';
+  if (!text) { toast(t('rpCustomEmpty'), 'error'); return; }
+  if (!state.settings.key) { toast(t('rpCustomNoKey'), 'error'); return; }
+  rpAiBegin({ id: 'custom', title: text, custom: text, emoji: '✨' });
+}
+
+async function rpAiOpening() {
+  const ai = state.rpAi;
+  if (!ai.active || ai.busy) return;
+  ai.busy = true;
+  ai.error = '';
+  rpAiRender();
+  try {
+    const raw = await callAITextWithSystem(rpAiSystemPrompt(), rpAiOpeningPrompt(), 0.9);
+    if (!ai.active) return;
+    const parsed = rpAiParse(raw);
+    ai.showHints = false;
+    ai.messages.push({ role: 'assistant', ...parsed.line, hints: parsed.hints });
+    ai.hints = parsed.hints;
+    ai.busy = false;
+    rpAiRender();
+    rpAiSpeakMsg(ai.messages.length - 1, false);
+  } catch (e) {
+    if (!ai.active) return;
+    ai.busy = false;
+    ai.error = t('rpAiError');
+    rpAiRender();
+  }
+}
+
+async function rpAiSend() {
+  const ai = state.rpAi;
+  if (!ai.active || ai.busy) return;
+  const input = $('#rpAiInput');
+  const text = input ? input.value.trim() : '';
+  if (!text) { toast(t('rpEmpty'), 'error'); return; }
+  stopRpAiMic();
+  unlockAudio();
+  ai.messages.push({ role: 'user', el: text, tr: '', trHe: '', he: '', en: '', correction: '', hints: [] });
+  ai.hints = [];
+  ai.busy = true;
+  ai.error = '';
+  if (input) input.value = '';
+  rpAiRender();
+  try {
+    const raw = await callAITextWithSystem(rpAiSystemPrompt(), rpAiTurnPrompt(), 0.85);
+    if (!ai.active) return;
+    const parsed = rpAiParse(raw);
+    ai.showHints = false;
+    ai.messages.push({ role: 'assistant', ...parsed.line, hints: parsed.hints });
+    ai.hints = parsed.hints;
+    ai.busy = false;
+    rpAiRender();
+    rpAiSpeakMsg(ai.messages.length - 1, false);
+  } catch (e) {
+    if (!ai.active) return;
+    ai.busy = false;
+    ai.error = t('rpAiError');
+    rpAiRender();
+  }
+}
+
+function rpAiRestart() {
+  const ai = state.rpAi;
+  if (!ai.active) return;
+  if (ai.scenarioId === 'custom') rpAiBegin({ id: 'custom', title: ai.custom, custom: ai.custom, emoji: '✨' });
+  else {
+    const sc = DRILL_SCENARIOS.find((s) => s.id === ai.scenarioId);
+    if (sc) rpAiStart(sc);
+  }
+}
+
+function rpAiChange() {
+  rpAiStop();
+  stopRoleplayMic();
+  cancelAllSpeech();
+  const d = state.drill;
+  d.scenario = null;
+  d.step = 0;
+  d.attempts = 0;
+  d.done = false;
+  d.readyNext = false;
+  d.history = [];
+  d.pending = null;
+  d.feedback = null;
+  d.missing = [];
+  renderDrill();
+}
+
+function onRpAiClick(e) {
+  const act = e.target.closest('[data-rp-ai-act]');
+  if (!act) return;
+  const a = act.dataset.rpAiAct;
+  const idx = Number(act.dataset.msgIndex || 0);
+  if (a === 'speak') rpAiSpeakMsg(idx, false);
+  else if (a === 'slow') rpAiSpeakMsg(idx, true);
+  else if (a === 'tr') { state.rpAi.showTr = !state.rpAi.showTr; rpAiRender(); }
+  else if (a === 'hint') { state.rpAi.showHints = !state.rpAi.showHints; rpAiRender(); }
+  else if (a === 'speak-hint') rpAiSpeakHint(idx, Number(act.dataset.hintIndex || 0));
+}
+
+/* ---------- AI chat microphone (same de-duplication) ---------- */
+let rpAiRecog = null;
+let rpAiListening = false;
+
+function stopRpAiMicUI() {
+  const btn = $('#rpAiMic');
+  if (btn) btn.classList.remove('is-listening');
+  const tr = $('#rpAiTranscript');
+  if (tr) { tr.textContent = ''; tr.classList.remove('is-interim'); }
+  const input = $('#rpAiInput');
+  if (input && SR) input.placeholder = t('rpTypePh');
+}
+
+function stopRpAiMic() {
+  rpAiListening = false;
+  try { if (rpAiRecog) rpAiRecog.stop(); } catch (e) { /* noop */ }
+  rpAiRecog = null;
+  stopRpAiMicUI();
+}
+
+function rpAiCommitSpeech(txt) {
+  const input = $('#rpAiInput');
+  if (!input) return;
+  const merged = mergeTranscript(input.value, txt);
+  if (merged === null) return;
+  input.value = merged;
+}
+
+function startRpAiRecognition() {
+  if (!SR || !rpAiListening) return;
+  rpAiRecog = new SR();
+  rpAiRecog.lang = 'el-GR';
+  rpAiRecog.interimResults = true;
+  rpAiRecog.continuous = false;
+  rpAiRecog.maxAlternatives = 1;
+  let gotFinal = false;
+  const tr = $('#rpAiTranscript');
+
+  rpAiRecog.onresult = (ev) => {
+    let interim = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const r = ev.results[i];
+      const txt = r[0] ? r[0].transcript : '';
+      if (r.isFinal) {
+        if (!gotFinal) { gotFinal = true; rpAiCommitSpeech(txt); }
+      } else {
+        interim += txt + ' ';
+      }
+    }
+    if (tr) {
+      tr.textContent = interim.trim();
+      tr.classList.toggle('is-interim', !!interim.trim());
+    }
+    if (gotFinal) {
+      rpAiListening = false;
+      try { rpAiRecog && rpAiRecog.stop(); } catch (e) { /* noop */ }
+      stopRpAiMicUI();
+      rpAiSend();
+    }
+  };
+
+  rpAiRecog.onerror = (ev) => {
+    const err = ev.error;
+    if (err === 'no-speech' || err === 'aborted') {
+      if (err === 'no-speech' && tr) tr.textContent = t('micNoSpeech');
+      return;
+    }
+    if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'audio-capture') {
+      stopRpAiMic();
+      toast(err === 'audio-capture' ? t('micStartFail') : t('micDenied'), 'error');
+    } else if (err === 'network') {
+      stopRpAiMic();
+      toast(t('micNetwork'), 'error');
+    }
+  };
+
+  rpAiRecog.onend = () => {
+    if (rpAiListening && !gotFinal) stopRpAiMicUI();
+  };
+
+  try { rpAiRecog.start(); } catch (e) {
+    rpAiListening = false;
+    stopRpAiMicUI();
+    toast(t('micStartFail'), 'error');
+  }
+}
+
+function toggleRpAiMic() {
+  if (!SR) { toast(t('rpMicUnsupported'), 'error'); return; }
+  if (rpAiListening) { stopRpAiMic(); return; }
+  const ai = state.rpAi;
+  if (!ai.active || ai.busy) return;
+  cancelAllSpeech();
+  try { if (synth) synth.cancel(); } catch (e) { /* noop */ }
+  if (listening) { try { recog && recog.stop(); } catch (e) { /* noop */ } }
+  if (retellListening) stopRetellMic();
+  if (drillListening) stopRoleplayMic();
+  rpAiListening = true;
+  const btn = $('#rpAiMic');
+  if (btn) btn.classList.add('is-listening');
+  const tr = $('#rpAiTranscript');
+  if (tr) { tr.textContent = ''; tr.classList.add('is-interim'); }
+  const input = $('#rpAiInput');
+  if (input) input.placeholder = t('rpListening');
+  startRpAiRecognition();
 }
 
 /* =========================================================
