@@ -351,6 +351,52 @@ html[lang="en"] .drill-instruction{text-align:left}
 .driving-stop:active{transform:translateY(1px)}
 body.driving-on{padding-bottom:170px}
 
+/* ---------- time machine ---------- */
+.tm-toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.tm-toolbar-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tm-score{font-size:.82rem;font-weight:800;color:var(--brand-2);background:var(--brand-soft);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.tm-progress{height:8px;border-radius:999px;background:#eee7da;overflow:hidden;margin:14px 0 4px}
+.tm-progress > i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#2f7a68,#4aa78f);transition:width .35s ease}
+.tm-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 10px}
+.tm-verb{font-size:.84rem;font-weight:800;color:#8a5620;background:var(--accent-soft);border-radius:999px;padding:4px 11px}
+.tm-present-card{border:1px solid #cfe5dd;background:linear-gradient(145deg,#f3faf7,#fff);border-radius:18px;padding:16px}
+.tm-label{font-size:.73rem;font-weight:800;letter-spacing:.03em;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:3px 10px;display:inline-block;margin-bottom:9px}
+.tm-greek{font-size:1.38rem;line-height:1.55;font-weight:800;color:#17242b;text-align:left}
+.tm-tr{font-size:.86rem;color:var(--accent);font-weight:800;margin-top:5px;direction:rtl;text-align:right}
+.tm-he{font-size:.93rem;color:#4d5c64;margin-top:5px;direction:rtl;text-align:right}
+.tm-en{font-size:.84rem;color:var(--muted);margin-top:2px;direction:ltr;text-align:left}
+.tm-present-card .btn{margin-top:12px}
+.tm-ask{border:1px solid #e3d6bf;background:#fdf8ef;border-radius:16px;padding:13px 14px;margin-top:14px}
+.tm-ask-title{font-size:1.04rem;font-weight:900;color:var(--brand-2);line-height:1.55}
+.tm-ask-hint{font-size:.83rem;color:#6b6255;margin-top:3px;line-height:1.5}
+.tm-ask .drill-attempts{margin:9px 0 0}
+.tm-input input{font-size:1rem}
+.tm-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tm-answer{margin-top:14px;border:1px solid #d9cfbe;border-radius:16px;background:#fff;padding:14px 15px;animation:fade .25s ease}
+.tm-answer-title{font-size:.75rem;font-weight:800;letter-spacing:.03em;color:#8a5620;background:var(--accent-soft);border-radius:999px;padding:3px 10px;display:inline-block;margin-bottom:9px}
+.tm-answer-sentence{font-size:1.16rem;font-weight:800;line-height:1.6;color:#17242b;text-align:left}
+.tm-answer-sentence mark{background:#ffe2b8;color:#7a3f00;border-radius:5px;padding:0 3px}
+.tm-answer-tr{font-size:.84rem;color:var(--accent);font-weight:800;margin-top:6px;direction:rtl;text-align:right}
+.tm-answer-he{font-size:.92rem;color:#4d5c64;margin-top:3px;direction:rtl;text-align:right}
+.tm-answer-en{font-size:.84rem;color:var(--muted);margin-top:2px;direction:ltr;text-align:left}
+.tm-forms-title{font-size:.78rem;font-weight:800;color:var(--muted);margin-top:13px;padding-top:11px;border-top:1px dashed #d9cfbe}
+.tm-forms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.tm-form{border:1px solid var(--line);border-radius:13px;background:#f8f5ef;padding:9px 10px;text-align:center}
+.tm-form span{display:block;font-size:.7rem;font-weight:800;color:var(--muted);margin-bottom:3px}
+.tm-form b{display:block;font-size:1.02rem;color:#243239;line-height:1.4}
+.tm-form.is-target{background:#fff3df;border-color:#e5b170;box-shadow:0 0 0 2px rgba(229,177,112,.18)}
+.tm-form.is-target b{color:#8a5620}
+.tm-done{margin-top:14px;border:1px solid #cfe5dd;background:var(--brand-soft);border-radius:16px;padding:15px;color:#1c5346;font-size:.94rem;line-height:1.65;font-weight:700}
+.tm-done .btn{margin-top:11px}
+html[lang="en"] .tm-greek{text-align:left}
+html[lang="en"] .tm-tr,html[lang="en"] .tm-answer-tr{text-align:left;direction:ltr}
+html[lang="en"] .tm-he{text-align:left;direction:rtl}
+html[lang="en"] .tm-answer-he{text-align:left;direction:rtl}
+@media (max-width:560px){
+  .tm-forms{grid-template-columns:1fr}
+  .tm-greek{font-size:1.22rem}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:760px){
   .grid-2{grid-template-columns:1fr}
@@ -408,6 +454,7 @@ body.driving-on{padding-bottom:170px}
   <div class="wrap" role="tablist">
     <button class="main-tab is-active" type="button" role="tab" aria-selected="true" data-view-tab="stories" data-i18n-html="mainTabStories">📖 לימוד סיפורים</button>
     <button class="main-tab" type="button" role="tab" aria-selected="false" data-view-tab="roleplay" data-i18n-html="mainTabRoleplay">🗣️ סימולטור שיחות (Roleplay)</button>
+    <button class="main-tab" type="button" role="tab" aria-selected="false" data-view-tab="time" data-i18n-html="mainTabTime">⏳ מכונת הזמן (תרגול זמנים)</button>
   </div>
 </nav>
 
@@ -663,6 +710,76 @@ body.driving-on{padding-bottom:170px}
       </div>
       <div class="rp-done" id="drillDone" hidden></div>
       <p class="hint" data-i18n="rpMicHint">אפשר לענות בקול עם המיקרופון (זיהוי דיבור ביוונית, ללא כפילות מילים) או להקליד. אפשר לחשוף את התשובה הנכונה בכל רגע.</p>
+    </div>
+  </section>
+
+  <!-- ================= TIME MACHINE: TENSE PRACTICE ================= -->
+  <section class="panel" id="panel-time" aria-labelledby="h-time" hidden>
+    <div class="hero card">
+      <div>
+        <span class="eyebrow" data-i18n="tmEyebrow">מכונת הזמן</span>
+        <h2 id="h-time" data-i18n="tmTitle">מכונת הזמן — הווה, עבר ועתיד</h2>
+        <p data-i18n="tmDesc">שלושים פעלים יומיומיים ברמת A1–A2. בכל תור תראו ותשמעו משפט בהווה, ותצטרכו להגיד אותו בעבר או בעתיד. שני ניסיונות, תעתיק, תרגום והדגשה של שינוי הפועל.</p>
+      </div>
+      <div class="hero-emoji" aria-hidden="true">⏳</div>
+    </div>
+
+    <div class="card">
+      <div class="tm-toolbar">
+        <div class="tm-toolbar-group">
+          <span class="seg-label" data-i18n="tmModeLabel">סוג תרגול</span>
+          <div class="seg" role="group" aria-label="Tense practice mode">
+            <button class="seg-btn is-active" type="button" data-tm-mode="mixed" data-i18n="tmModeMixed">מעורב</button>
+            <button class="seg-btn" type="button" data-tm-mode="past" data-i18n="tmModePast">עבר</button>
+            <button class="seg-btn" type="button" data-tm-mode="future" data-i18n="tmModeFuture">עתיד</button>
+          </div>
+        </div>
+        <div class="row">
+          <span class="tm-score" id="tmScore">—</span>
+          <button class="btn sm" id="tmRestart" type="button" data-i18n="tmRestart">↺ התחל מחדש</button>
+        </div>
+      </div>
+
+      <div class="tm-progress" aria-hidden="true"><i id="tmBar"></i></div>
+
+      <div id="tmExercise">
+        <div class="tm-top">
+          <span class="eyebrow" id="tmCounter">—</span>
+          <span class="tm-verb" id="tmVerb">—</span>
+        </div>
+
+        <div class="tm-present-card">
+          <div class="tm-label" data-i18n="tmPresentLabel">Σήμερα · הווה (Ενεστώτας)</div>
+          <div class="tm-greek el" id="tmPresentEl" dir="ltr">—</div>
+          <div class="tm-tr" id="tmPresentTr">—</div>
+          <div class="tm-he" id="tmPresentHe">—</div>
+          <div class="tm-en" id="tmPresentEn">—</div>
+          <button class="btn sm" id="tmSpeakPresent" type="button" data-i18n="tmSpeakPresent">🔊 השמע את המשפט בהווה</button>
+        </div>
+
+        <div class="tm-ask">
+          <div class="tm-ask-title" id="tmAskTitle">—</div>
+          <div class="tm-ask-hint" id="tmAskHint">—</div>
+          <span class="drill-attempts" id="tmAttempts">—</span>
+        </div>
+
+        <div class="rp-input tm-input">
+          <button class="mic sm" id="tmMicBtn" type="button" aria-label="לחצו ואמרו את המשפט ביוונית" data-i18n-aria="tmMicAria">🎤</button>
+          <input id="tmInput" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-ph="tmInputPh" placeholder="אמרו או הקלידו את המשפט ביוונית…">
+          <button class="btn primary" id="tmCheck" type="button" data-i18n="tmCheck">בדוק תשובה</button>
+        </div>
+        <div class="rp-transcript" id="tmTranscript" aria-live="polite"></div>
+        <div class="feedback" id="tmFeedback" role="status"></div>
+
+        <div class="tm-actions">
+          <button class="btn sm" id="tmShowAnswer" type="button" data-i18n="tmShowAnswer">👁 הצג תשובה</button>
+          <button class="btn primary" id="tmNext" type="button" data-i18n="tmNext" hidden>המשך לתרגיל הבא</button>
+        </div>
+
+        <div class="tm-answer" id="tmAnswer" hidden></div>
+      </div>
+
+      <div class="tm-done" id="tmDone" hidden></div>
     </div>
   </section>
 
@@ -2091,6 +2208,53 @@ function translitEl(word) {
   return out;
 }
 
+/* Sentence-level transliteration for the time-machine cards. */
+function translitSentence(text) {
+  return String(text || '').replace(/[\u0370-\u03FF\u1F00-\u1FFF]+/g, (w) => translitEl(w));
+}
+
+function translitHeWord(word) {
+  let w = String(word || '').toLowerCase();
+  try { w = w.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) { /* noop */ }
+  const map = {
+    α: 'א', β: 'ב', γ: 'ג', δ: 'ד', ε: 'א', ζ: 'ז', η: 'י', θ: 'ת', ι: 'י',
+    κ: 'ק', λ: 'ל', μ: 'מ', ν: 'נ', ξ: 'קס', ο: 'ו', π: 'פ', ρ: 'ר',
+    σ: 'ס', ς: 'ס', τ: 'ט', υ: 'י', φ: 'פ', χ: 'ח', ψ: 'פס', ω: 'ו'
+  };
+  const digraphs = [
+    ['ου', 'ו'], ['μπ', 'ב'], ['ντ', 'ד'], ['γκ', 'ג'], ['γγ', 'נג'],
+    ['τσ', 'צ'], ['τζ', 'ג׳'], ['αι', 'א'], ['ει', 'י'], ['οι', 'י'], ['υι', 'י']
+  ];
+  let out = '';
+  let i = 0;
+  while (i < w.length) {
+    const two = w.slice(i, i + 2);
+    if (two === 'αυ' || two === 'ευ') {
+      const voiceless = 'θκξπστφχψς'.includes(w[i + 2] || '');
+      out += voiceless ? 'אפ' : 'אב';
+      i += 2;
+      continue;
+    }
+    const dg = digraphs.find((d) => d[0] === two);
+    if (dg) { out += dg[1]; i += 2; continue; }
+    const ch = w[i];
+    if (i === w.length - 1 && (ch === 'α' || ch === 'ε')) { out += 'ה'; i += 1; continue; }
+    if (map[ch] !== undefined) {
+      if (ch === 'γ') {
+        const next = w[i + 1] || '';
+        const pair = w.slice(i + 1, i + 3);
+        out += ('εηι'.includes(next) || ['αι', 'ει', 'οι'].includes(pair)) ? 'י' : 'ג';
+      } else out += map[ch];
+    } else if (/[a-z0-9]/.test(ch)) out += ch;
+    i += 1;
+  }
+  return out;
+}
+
+function translitHeSentence(text) {
+  return String(text || '').replace(/[\u0370-\u03FF\u1F00-\u1FFF]+/g, (w) => translitHeWord(w));
+}
+
 const LEX = {};
 Object.keys(LEXICON).forEach((k) => {
   const old = LEXICON[k];
@@ -3353,6 +3517,7 @@ const UI_STRINGS = {
     subjectGeneral: 'כללי',
     mainTabStories: '📖 לימוד סיפורים',
     mainTabRoleplay: '🗣️ סימולטור שיחות (Roleplay)',
+    mainTabTime: '⏳ מכונת הזמן (תרגול זמנים)',
     rpEyebrow: 'תרגול דיבור מודרך',
     rpTitle: 'סימולטור שיחות — תרגול דיבור מודרך',
     rpDesc: 'בכל שלב הדמות אומרת משפט ביוונית, ואתם מקבלים הנחיה מדויקת מה לומר. אומרים בקול או מקלידים, מקבלים בדיקה חכמה ושני ניסיונות — ואז ממשיכים הלאה.',
@@ -3399,7 +3564,51 @@ const UI_STRINGS = {
     hfPhaseRepeat: 'חזרו על המשפט',
     hfPhaseNormal: 'שוב, במהירות רגילה',
     hfDone: 'מצב הנהיגה הסתיים. כל הכבוד!',
-    hfStopped: 'מצב הנהיגה הופסק.'
+    hfStopped: 'מצב הנהיגה הופסק.',
+    tmEyebrow: 'מכונת הזמן',
+    tmTitle: 'מכונת הזמן — הווה, עבר ועתיד',
+    tmDesc: 'שלושים פעלים יומיומיים ברמת A1–A2. בכל תור תראו ותשמעו משפט בהווה, ותצטרכו להגיד אותו בעבר או בעתיד. שני ניסיונות, תעתיק, תרגום והדגשה של שינוי הפועל.',
+    tmModeLabel: 'סוג תרגול',
+    tmModeMixed: 'מעורב',
+    tmModePast: 'עבר',
+    tmModeFuture: 'עתיד',
+    tmRestart: '↺ התחל מחדש',
+    tmScore: 'ציון: {c} מתוך {a}',
+    tmCounter: 'תרגיל {i} מתוך {n}',
+    tmPresentLabel: 'Σήμερα · הווה (Ενεστώτας)',
+    tmPastLabel: 'Χθες · עבר פשוט (Αόριστος)',
+    tmFutureLabel: 'Αύριο · עתיד (Μέλλοντας)',
+    tmAskPast: 'איך אומרים את זה בעבר?',
+    tmAskFuture: 'איך אומרים את זה בעתיד?',
+    tmAskPastHint: 'אותו משפט, אבל עם Χθες בהתחלה.',
+    tmAskFutureHint: 'אותו משפט, אבל עם Αύριο בהתחלה.',
+    tmInputPh: 'אמרו או הקלידו את המשפט ביוונית…',
+    tmCheck: 'בדוק תשובה',
+    tmShowAnswer: '👁 הצג תשובה',
+    tmNext: 'המשך לתרגיל הבא',
+    tmEmpty: 'לא שמעתי כלום — נסו שוב או הקלידו את המשפט.',
+    tmCorrect: '✅ מעולה! בדיוק כך אומרים את זה.',
+    tmAlmost: 'כמעט! נסו שוב — יש לכם עוד ניסיון אחד.',
+    tmAnswerWas: 'התשובה הנכונה:',
+    tmHeard: 'מה שזוהה:',
+    tmMissing: 'מילים שחסרות:',
+    tmRevealFeedback: 'התשובה הנכונה מוצגת למטה. קראו אותה בקול ונסו שוב בתרגיל הבא.',
+    tmAnswerTitle: 'התשובה הנכונה',
+    tmFormsTitle: 'שינוי הפועל',
+    tmPresentShort: 'הווה',
+    tmPastShort: 'עבר',
+    tmFutureShort: 'עתיד',
+    tmAttemptOf: 'ניסיון {n} מתוך 2',
+    tmSpeakPresent: '🔊 השמע את המשפט בהווה',
+    tmSpeakTarget: '🔊 השמע את התשובה',
+    tmMicAria: 'לחצו ואמרו את המשפט ביוונית',
+    tmListening: 'מקשיב… אמרו את המשפט',
+    tmDoneTitle: '🎉 סיימת את מכונת הזמן!',
+    tmDoneBody: 'ענית נכון על {c} מתוך {n} תרגילים. אפשר להתחיל סבב חדש או לעבור למצב עבר/עתיד בלבד.',
+    tmDoneRestart: 'התחל סבב חדש',
+    tmTrLabel: 'תעתיק',
+    tmVerbLabel: 'פועל',
+    tmNoMic: 'הדפדפן לא תומך בזיהוי דיבור — אפשר להקליד.'
   },
   en: {
     skip: 'Skip to content',
@@ -3602,6 +3811,7 @@ const UI_STRINGS = {
     subjectGeneral: 'General',
     mainTabStories: '📖 Story learning',
     mainTabRoleplay: '🗣️ Roleplay simulator',
+    mainTabTime: '⏳ Time machine (tense practice)',
     rpEyebrow: 'Guided speaking drill',
     rpTitle: 'Conversation simulator — guided speaking drill',
     rpDesc: 'At every step the character says a Greek line, and you get a clear instruction for the exact sentence to say. Answer by voice or typing, get a smart check and two attempts — then move on.',
@@ -3648,7 +3858,51 @@ const UI_STRINGS = {
     hfPhaseRepeat: 'Repeat the sentence',
     hfPhaseNormal: 'Again, at normal speed',
     hfDone: 'Driving mode finished. Well done!',
-    hfStopped: 'Driving mode stopped.'
+    hfStopped: 'Driving mode stopped.',
+    tmEyebrow: 'Time machine',
+    tmTitle: 'Time machine — present, past and future',
+    tmDesc: 'Thirty everyday verbs at A1–A2. Each round shows and reads a present-tense sentence, and you say it in the past or future. Two attempts, transliteration, translation and a visual highlight of the verb change.',
+    tmModeLabel: 'Practice mode',
+    tmModeMixed: 'Mixed',
+    tmModePast: 'Past',
+    tmModeFuture: 'Future',
+    tmRestart: '↺ Start over',
+    tmScore: 'Score: {c} of {a}',
+    tmCounter: 'Exercise {i} of {n}',
+    tmPresentLabel: 'Σήμερα · Present (Ενεστώτας)',
+    tmPastLabel: 'Χθες · Simple past (Αόριστος)',
+    tmFutureLabel: 'Αύριο · Future (Μέλλοντας)',
+    tmAskPast: 'How do you say this in the past?',
+    tmAskFuture: 'How do you say this in the future?',
+    tmAskPastHint: 'The same sentence, but starting with Χθες.',
+    tmAskFutureHint: 'The same sentence, but starting with Αύριο.',
+    tmInputPh: 'Say or type the sentence in Greek…',
+    tmCheck: 'Check answer',
+    tmShowAnswer: '👁 Show answer',
+    tmNext: 'Next exercise',
+    tmEmpty: 'I did not hear anything — try again or type the sentence.',
+    tmCorrect: '✅ Excellent! That is exactly how it is said.',
+    tmAlmost: 'Almost! Try again — you have one more attempt.',
+    tmAnswerWas: 'The correct answer:',
+    tmHeard: 'The microphone heard:',
+    tmMissing: 'Missing words:',
+    tmRevealFeedback: 'The correct answer is shown below. Read it aloud and try again on the next exercise.',
+    tmAnswerTitle: 'The correct answer',
+    tmFormsTitle: 'Verb change',
+    tmPresentShort: 'Present',
+    tmPastShort: 'Past',
+    tmFutureShort: 'Future',
+    tmAttemptOf: 'Attempt {n} of 2',
+    tmSpeakPresent: '🔊 Hear the present sentence',
+    tmSpeakTarget: '🔊 Hear the answer',
+    tmMicAria: 'Tap and say the sentence in Greek',
+    tmListening: 'Listening… say the sentence',
+    tmDoneTitle: '🎉 Time machine complete!',
+    tmDoneBody: 'You answered {c} of {n} exercises correctly. Start a new round or switch to past-only or future-only practice.',
+    tmDoneRestart: 'Start a new round',
+    tmTrLabel: 'Transliteration',
+    tmVerbLabel: 'Verb',
+    tmNoMic: 'This browser does not support speech recognition — you can type.'
   }
 };
 
@@ -3688,6 +3942,7 @@ function setLang(lang, opts = {}) {
   renderLevelFilter();
   updateLibraryCount();
   renderRoleplay();
+  renderTime();
   if (state.story) {
     state.quiet = true;
     state.retell.resultHtml = '';
@@ -3723,7 +3978,8 @@ const state = {
   retell: { text: '', resultHtml: '' },
   settings: { provider: 'openai', key: '', model: '', ttsVoice: 'nova' },
   custom: [],
-  drill: { scenario: null, step: 0, attempts: 0, showAnswer: false, showTr: false, done: false, readyNext: false, history: [], pending: null, feedback: null, missing: [] }
+  drill: { scenario: null, step: 0, attempts: 0, showAnswer: false, showTr: false, done: false, readyNext: false, history: [], pending: null, feedback: null, missing: [] },
+  time: { mode: 'mixed', queue: [], i: 0, attempts: 0, showAnswer: false, readyNext: false, feedback: null, missing: [], correct: 0, answered: 0, done: false, pending: null }
 };
 
 const STOPWORDS = new Set(['ο', 'η', 'το', 'οι', 'τα', 'τον', 'την', 'τη', 'τους', 'τις', 'ενα', 'εναν', 'μια', 'και', 'σε', 'στο', 'στη', 'στην', 'στον', 'στις', 'στους', 'με', 'για', 'απο', 'να', 'θα', 'δεν', 'μου', 'σου', 'του', 'της', 'μας', 'σας', 'ειναι', 'ειμαι', 'εισαι', 'εχει', 'εχω', 'αυτο', 'αυτη', 'αυτος', 'ολα', 'ολοι']);
@@ -5520,7 +5776,7 @@ function toast(msg, type) {
    misc actions
    ========================================================= */
 function applyRateUI() {
-  $$('.seg-btn').forEach((b) => {
+  $$('.seg-btn[data-rate]').forEach((b) => {
     b.classList.toggle('is-active', Number(b.dataset.rate) === Number(state.rate));
   });
 }
@@ -5657,13 +5913,28 @@ function bindEvents() {
     }
   });
 
+  const tmPanel = $('#panel-time');
+  if (tmPanel) tmPanel.addEventListener('click', onTimeClick);
+  $('#tmRestart').addEventListener('click', tmRestart);
+  $('#tmCheck').addEventListener('click', tmCheck);
+  $('#tmMicBtn').addEventListener('click', toggleTimeMic);
+  $('#tmShowAnswer').addEventListener('click', tmReveal);
+  $('#tmNext').addEventListener('click', tmNext);
+  $('#tmSpeakPresent').addEventListener('click', tmSpeakPresent);
+  $('#tmInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      tmCheck();
+    }
+  });
+
   $('#btnRead').addEventListener('click', () => {
     if (speaking) cancelAllSpeech();
     else readStory();
   });
   $('#btnStop').addEventListener('click', () => cancelAllSpeech());
 
-  $$('.seg-btn').forEach((b) => b.addEventListener('click', () => {
+  $$('.seg-btn[data-rate]').forEach((b) => b.addEventListener('click', () => {
     state.rate = Number(b.dataset.rate) || 1;
     applyRateUI();
     saveStore();
@@ -5745,6 +6016,135 @@ const RP_FIELDS = ['el', 'tr', 'he', 'en'];
      trHe   — phonetic transliteration in Hebrew letters
      trEn   — phonetic transliteration in Latin letters
      alt    — optional additional accepted Greek phrasings */
+const TIME_EXERCISES = [
+  { id: 'drink', icon: '☕', verb: { present: 'πίνω', past: 'ήπια', future: 'θα πιω', he: 'לשתות', en: 'to drink' },
+    present: { el: 'Σήμερα πίνω καφέ.', he: 'היום אני שותה קפה.', en: 'Today I drink coffee.' },
+    past: { el: 'Χθες ήπια καφέ.', he: 'אתמול שתיתי קפה.', en: 'Yesterday I drank coffee.' },
+    future: { el: 'Αύριο θα πιω καφέ.', he: 'מחר אשתה קפה.', en: 'Tomorrow I will drink coffee.' } },
+  { id: 'eat', icon: '🍞', verb: { present: 'τρώω', past: 'έφαγα', future: 'θα φάω', he: 'לאכול', en: 'to eat' },
+    present: { el: 'Σήμερα τρώω ψωμί.', he: 'היום אני אוכל לחם.', en: 'Today I eat bread.' },
+    past: { el: 'Χθες έφαγα ψωμί.', he: 'אתמול אכלתי לחם.', en: 'Yesterday I ate bread.' },
+    future: { el: 'Αύριο θα φάω ψωμί.', he: 'מחר אוכל לחם.', en: 'Tomorrow I will eat bread.' } },
+  { id: 'go', icon: '🏫', verb: { present: 'πηγαίνω', past: 'πήγα', future: 'θα πάω', he: 'ללכת', en: 'to go' },
+    present: { el: 'Σήμερα πηγαίνω στο σχολείο.', he: 'היום אני הולך לבית הספר.', en: 'Today I go to school.' },
+    past: { el: 'Χθες πήγα στο σχολείο.', he: 'אתמול הלכתי לבית הספר.', en: 'Yesterday I went to school.' },
+    future: { el: 'Αύριο θα πάω στο σχολείο.', he: 'מחר אלך לבית הספר.', en: 'Tomorrow I will go to school.' } },
+  { id: 'buy', icon: '🛒', verb: { present: 'αγοράζω', past: 'αγόρασα', future: 'θα αγοράσω', he: 'לקנות', en: 'to buy' },
+    present: { el: 'Σήμερα αγοράζω γάλα.', he: 'היום אני קונה חלב.', en: 'Today I buy milk.' },
+    past: { el: 'Χθες αγόρασα γάλα.', he: 'אתמול קניתי חלב.', en: 'Yesterday I bought milk.' },
+    future: { el: 'Αύριο θα αγοράσω γάλα.', he: 'מחר אקנה חלב.', en: 'Tomorrow I will buy milk.' } },
+  { id: 'see', icon: '🌊', verb: { present: 'βλέπω', past: 'είδα', future: 'θα δω', he: 'לראות', en: 'to see' },
+    present: { el: 'Σήμερα βλέπω τη θάλασσα.', he: 'היום אני רואה את הים.', en: 'Today I see the sea.' },
+    past: { el: 'Χθες είδα τη θάλασσα.', he: 'אתמול ראיתי את הים.', en: 'Yesterday I saw the sea.' },
+    future: { el: 'Αύριο θα δω τη θάλασσα.', he: 'מחר אראה את הים.', en: 'Tomorrow I will see the sea.' } },
+  { id: 'say', icon: '💬', verb: { present: 'λέω', past: 'είπα', future: 'θα πω', he: 'להגיד', en: 'to say' },
+    present: { el: 'Σήμερα λέω την αλήθεια.', he: 'היום אני אומר את האמת.', en: 'Today I tell the truth.' },
+    past: { el: 'Χθες είπα την αλήθεια.', he: 'אתמול אמרתי את האמת.', en: 'Yesterday I told the truth.' },
+    future: { el: 'Αύριο θα πω την αλήθεια.', he: 'מחר אגיד את האמת.', en: 'Tomorrow I will tell the truth.' } },
+  { id: 'come', icon: '🏠', verb: { present: 'έρχομαι', past: 'ήρθα', future: 'θα έρθω', he: 'לבוא', en: 'to come' },
+    present: { el: 'Σήμερα έρχομαι στο σπίτι.', he: 'היום אני בא הביתה.', en: 'Today I come home.' },
+    past: { el: 'Χθες ήρθα στο σπίτι.', he: 'אתמול באתי הביתה.', en: 'Yesterday I came home.' },
+    future: { el: 'Αύριο θα έρθω στο σπίτι.', he: 'מחר אבוא הביתה.', en: 'Tomorrow I will come home.' } },
+  { id: 'take', icon: '🚌', verb: { present: 'παίρνω', past: 'πήρα', future: 'θα πάρω', he: 'לקחת', en: 'to take' },
+    present: { el: 'Σήμερα παίρνω το λεωφορείο.', he: 'היום אני לוקח את האוטובוס.', en: 'Today I take the bus.' },
+    past: { el: 'Χθες πήρα το λεωφορείο.', he: 'אתמול לקחתי את האוטובוס.', en: 'Yesterday I took the bus.' },
+    future: { el: 'Αύριο θα πάρω το λεωφορείο.', he: 'מחר אקח את האוטובוס.', en: 'Tomorrow I will take the bus.' } },
+  { id: 'pay', icon: '🧾', verb: { present: 'πληρώνω', past: 'πλήρωσα', future: 'θα πληρώσω', he: 'לשלם', en: 'to pay' },
+    present: { el: 'Σήμερα πληρώνω τον λογαριασμό.', he: 'היום אני משלם את החשבון.', en: 'Today I pay the bill.' },
+    past: { el: 'Χθες πλήρωσα τον λογαριασμό.', he: 'אתמול שילמתי את החשבון.', en: 'Yesterday I paid the bill.' },
+    future: { el: 'Αύριο θα πληρώσω τον λογαριασμό.', he: 'מחר אשלם את החשבון.', en: 'Tomorrow I will pay the bill.' } },
+  { id: 'sleep', icon: '🛏️', verb: { present: 'κοιμάμαι', past: 'κοιμήθηκα', future: 'θα κοιμηθώ', he: 'לישון', en: 'to sleep' },
+    present: { el: 'Σήμερα κοιμάμαι νωρίς.', he: 'היום אני ישן מוקדם.', en: 'Today I sleep early.' },
+    past: { el: 'Χθες κοιμήθηκα νωρίς.', he: 'אתמול ישנתי מוקדם.', en: 'Yesterday I slept early.' },
+    future: { el: 'Αύριο θα κοιμηθώ νωρίς.', he: 'מחר אישן מוקדם.', en: 'Tomorrow I will sleep early.' } },
+  { id: 'work', icon: '💼', verb: { present: 'δουλεύω', past: 'δούλεψα', future: 'θα δουλέψω', he: 'לעבוד', en: 'to work' },
+    present: { el: 'Σήμερα δουλεύω στο γραφείο.', he: 'היום אני עובד במשרד.', en: 'Today I work at the office.' },
+    past: { el: 'Χθες δούλεψα στο γραφείο.', he: 'אתמול עבדתי במשרד.', en: 'Yesterday I worked at the office.' },
+    future: { el: 'Αύριο θα δουλέψω στο γραφείο.', he: 'מחר אעבוד במשרד.', en: 'Tomorrow I will work at the office.' } },
+  { id: 'talk', icon: '👥', verb: { present: 'μιλάω', past: 'μίλησα', future: 'θα μιλήσω', he: 'לדבר', en: 'to talk' },
+    present: { el: 'Σήμερα μιλάω με τον φίλο μου.', he: 'היום אני מדבר עם החבר שלי.', en: 'Today I talk with my friend.' },
+    past: { el: 'Χθες μίλησα με τον φίλο μου.', he: 'אתמול דיברתי עם החבר שלי.', en: 'Yesterday I talked with my friend.' },
+    future: { el: 'Αύριο θα μιλήσω με τον φίλο μου.', he: 'מחר אדבר עם החבר שלי.', en: 'Tomorrow I will talk with my friend.' } },
+  { id: 'read', icon: '📖', verb: { present: 'διαβάζω', past: 'διάβασα', future: 'θα διαβάσω', he: 'לקרוא', en: 'to read' },
+    present: { el: 'Σήμερα διαβάζω ένα βιβλίο.', he: 'היום אני קורא ספר.', en: 'Today I read a book.' },
+    past: { el: 'Χθες διάβασα ένα βιβλίο.', he: 'אתמול קראתי ספר.', en: 'Yesterday I read a book.' },
+    future: { el: 'Αύριο θα διαβάσω ένα βιβλίο.', he: 'מחר אקרא ספר.', en: 'Tomorrow I will read a book.' } },
+  { id: 'write', icon: '✉️', verb: { present: 'γράφω', past: 'έγραψα', future: 'θα γράψω', he: 'לכתוב', en: 'to write' },
+    present: { el: 'Σήμερα γράφω ένα γράμμα.', he: 'היום אני כותב מכתב.', en: 'Today I write a letter.' },
+    past: { el: 'Χθες έγραψα ένα γράμμα.', he: 'אתמול כתבתי מכתב.', en: 'Yesterday I wrote a letter.' },
+    future: { el: 'Αύριο θα γράψω ένα γράμμα.', he: 'מחר אכתוב מכתב.', en: 'Tomorrow I will write a letter.' } },
+  { id: 'listen', icon: '🎵', verb: { present: 'ακούω', past: 'άκουσα', future: 'θα ακούσω', he: 'להקשיב', en: 'to listen' },
+    present: { el: 'Σήμερα ακούω μουσική.', he: 'היום אני מקשיב למוזיקה.', en: 'Today I listen to music.' },
+    past: { el: 'Χθες άκουσα μουσική.', he: 'אתמול הקשבתי למוזיקה.', en: 'Yesterday I listened to music.' },
+    future: { el: 'Αύριο θα ακούσω μουσική.', he: 'מחר אקשיב למוזיקה.', en: 'Tomorrow I will listen to music.' } },
+  { id: 'learn', icon: '🇬🇷', verb: { present: 'μαθαίνω', past: 'έμαθα', future: 'θα μάθω', he: 'ללמוד', en: 'to learn' },
+    present: { el: 'Σήμερα μαθαίνω ελληνικά.', he: 'היום אני לומד יוונית.', en: 'Today I learn Greek.' },
+    past: { el: 'Χθες έμαθα ελληνικά.', he: 'אתמול למדתי יוונית.', en: 'Yesterday I learned Greek.' },
+    future: { el: 'Αύριο θα μάθω ελληνικά.', he: 'מחר אלמד יוונית.', en: 'Tomorrow I will learn Greek.' } },
+  { id: 'play', icon: '⚽', verb: { present: 'παίζω', past: 'έπαιξα', future: 'θα παίξω', he: 'לשחק', en: 'to play' },
+    present: { el: 'Σήμερα παίζω με τα παιδιά.', he: 'היום אני משחק עם הילדים.', en: 'Today I play with the children.' },
+    past: { el: 'Χθες έπαιξα με τα παιδιά.', he: 'אתמול שיחקתי עם הילדים.', en: 'Yesterday I played with the children.' },
+    future: { el: 'Αύριο θα παίξω με τα παιδιά.', he: 'מחר אשחק עם הילדים.', en: 'Tomorrow I will play with the children.' } },
+  { id: 'open', icon: '🪟', verb: { present: 'ανοίγω', past: 'άνοιξα', future: 'θα ανοίξω', he: 'לפתוח', en: 'to open' },
+    present: { el: 'Σήμερα ανοίγω το παράθυρο.', he: 'היום אני פותח את החלון.', en: 'Today I open the window.' },
+    past: { el: 'Χθες άνοιξα το παράθυρο.', he: 'אתמול פתחתי את החלון.', en: 'Yesterday I opened the window.' },
+    future: { el: 'Αύριο θα ανοίξω το παράθυρο.', he: 'מחר אפתח את החלון.', en: 'Tomorrow I will open the window.' } },
+  { id: 'close', icon: '🚪', verb: { present: 'κλείνω', past: 'έκλεισα', future: 'θα κλείσω', he: 'לסגור', en: 'to close' },
+    present: { el: 'Σήμερα κλείνω την πόρτα.', he: 'היום אני סוגר את הדלת.', en: 'Today I close the door.' },
+    past: { el: 'Χθες έκλεισα την πόρτα.', he: 'אתמול סגרתי את הדלת.', en: 'Yesterday I closed the door.' },
+    future: { el: 'Αύριο θα κλείσω την πόρτα.', he: 'מחר אסגור את הדלת.', en: 'Tomorrow I will close the door.' } },
+  { id: 'give', icon: '🎁', verb: { present: 'δίνω', past: 'έδωσα', future: 'θα δώσω', he: 'לתת', en: 'to give' },
+    present: { el: 'Σήμερα δίνω ένα δώρο.', he: 'היום אני נותן מתנה.', en: 'Today I give a gift.' },
+    past: { el: 'Χθες έδωσα ένα δώρο.', he: 'אתמול נתתי מתנה.', en: 'Yesterday I gave a gift.' },
+    future: { el: 'Αύριο θα δώσω ένα δώρο.', he: 'מחר אתן מתנה.', en: 'Tomorrow I will give a gift.' } },
+  { id: 'find', icon: '🔑', verb: { present: 'βρίσκω', past: 'βρήκα', future: 'θα βρω', he: 'למצוא', en: 'to find' },
+    present: { el: 'Σήμερα βρίσκω τα κλειδιά.', he: 'היום אני מוצא את המפתחות.', en: 'Today I find the keys.' },
+    past: { el: 'Χθες βρήκα τα κλειδιά.', he: 'אתמול מצאתי את המפתחות.', en: 'Yesterday I found the keys.' },
+    future: { el: 'Αύριο θα βρω τα κλειδιά.', he: 'מחר אמצא את המפתחות.', en: 'Tomorrow I will find the keys.' } },
+  { id: 'wait', icon: '🕒', verb: { present: 'περιμένω', past: 'περίμενα', future: 'θα περιμένω', he: 'לחכות', en: 'to wait' },
+    present: { el: 'Σήμερα περιμένω το λεωφορείο.', he: 'היום אני מחכה לאוטובוס.', en: 'Today I wait for the bus.' },
+    past: { el: 'Χθες περίμενα το λεωφορείο.', he: 'אתמול חיכיתי לאוטובוס.', en: 'Yesterday I waited for the bus.' },
+    future: { el: 'Αύριο θα περιμένω το λεωφορείο.', he: 'מחר אחכה לאוטובוס.', en: 'Tomorrow I will wait for the bus.' } },
+  { id: 'need', icon: '🤝', verb: { present: 'χρειάζομαι', past: 'χρειάστηκα', future: 'θα χρειαστώ', he: 'להזדקק', en: 'to need' },
+    present: { el: 'Σήμερα χρειάζομαι βοήθεια.', he: 'היום אני צריך עזרה.', en: 'Today I need help.' },
+    past: { el: 'Χθες χρειάστηκα βοήθεια.', he: 'אתמול הייתי צריך עזרה.', en: 'Yesterday I needed help.' },
+    future: { el: 'Αύριο θα χρειαστώ βοήθεια.', he: 'מחר אצטרך עזרה.', en: 'Tomorrow I will need help.' } },
+  { id: 'want', icon: '💧', verb: { present: 'θέλω', past: 'ήθελα', future: 'θα θέλω', he: 'לרצות', en: 'to want' },
+    present: { el: 'Σήμερα θέλω ένα νερό.', he: 'היום אני רוצה מים.', en: 'Today I want water.' },
+    past: { el: 'Χθες ήθελα ένα νερό.', he: 'אתמול רציתי מים.', en: 'Yesterday I wanted water.' },
+    future: { el: 'Αύριο θα θέλω ένα νερό.', he: 'מחר ארצה מים.', en: 'Tomorrow I will want water.' } },
+  { id: 'know', icon: '❓', verb: { present: 'ξέρω', past: 'ήξερα', future: 'θα ξέρω', he: 'לדעת', en: 'to know' },
+    present: { el: 'Σήμερα ξέρω την απάντηση.', he: 'היום אני יודע את התשובה.', en: 'Today I know the answer.' },
+    past: { el: 'Χθες ήξερα την απάντηση.', he: 'אתמול ידעתי את התשובה.', en: 'Yesterday I knew the answer.' },
+    future: { el: 'Αύριο θα ξέρω την απάντηση.', he: 'מחר אדע את התשובה.', en: 'Tomorrow I will know the answer.' } },
+  { id: 'leave', icon: '🚶', verb: { present: 'φεύγω', past: 'έφυγα', future: 'θα φύγω', he: 'לצאת', en: 'to leave' },
+    present: { el: 'Σήμερα φεύγω από το σπίτι.', he: 'היום אני יוצא מהבית.', en: 'Today I leave the house.' },
+    past: { el: 'Χθες έφυγα από το σπίτι.', he: 'אתמול יצאתי מהבית.', en: 'Yesterday I left the house.' },
+    future: { el: 'Αύριο θα φύγω από το σπίτι.', he: 'מחר אצא מהבית.', en: 'Tomorrow I will leave the house.' } },
+  { id: 'return', icon: '🔁', verb: { present: 'γυρίζω', past: 'γύρισα', future: 'θα γυρίσω', he: 'לחזור', en: 'to return' },
+    present: { el: 'Σήμερα γυρίζω στο σπίτι.', he: 'היום אני חוזר הביתה.', en: 'Today I return home.' },
+    past: { el: 'Χθες γύρισα στο σπίτι.', he: 'אתמול חזרתי הביתה.', en: 'Yesterday I returned home.' },
+    future: { el: 'Αύριο θα γυρίσω στο σπίτι.', he: 'מחר אחזור הביתה.', en: 'Tomorrow I will return home.' } },
+  { id: 'cook', icon: '🍳', verb: { present: 'μαγειρεύω', past: 'μαγείρεψα', future: 'θα μαγειρέψω', he: 'לבשל', en: 'to cook' },
+    present: { el: 'Σήμερα μαγειρεύω φαγητό.', he: 'היום אני מבשל אוכל.', en: 'Today I cook food.' },
+    past: { el: 'Χθες μαγείρεψα φαγητό.', he: 'אתמול בישלתי אוכל.', en: 'Yesterday I cooked food.' },
+    future: { el: 'Αύριο θα μαγειρέψω φαγητό.', he: 'מחר אבשל אוכל.', en: 'Tomorrow I will cook food.' } },
+  { id: 'wash', icon: '🍽️', verb: { present: 'πλένω', past: 'έπλυνα', future: 'θα πλύνω', he: 'לשטוף', en: 'to wash' },
+    present: { el: 'Σήμερα πλένω τα πιάτα.', he: 'היום אני שוטף את הכלים.', en: 'Today I wash the dishes.' },
+    past: { el: 'Χθες έπλυνα τα πιάτα.', he: 'אתמול שטפתי את הכלים.', en: 'Yesterday I washed the dishes.' },
+    future: { el: 'Αύριο θα πλύνω τα πιάτα.', he: 'מחר אשטוף את הכלים.', en: 'Tomorrow I will wash the dishes.' } },
+  { id: 'clean', icon: '🧹', verb: { present: 'καθαρίζω', past: 'καθάρισα', future: 'θα καθαρίσω', he: 'לנקות', en: 'to clean' },
+    present: { el: 'Σήμερα καθαρίζω το δωμάτιο.', he: 'היום אני מנקה את החדר.', en: 'Today I clean the room.' },
+    past: { el: 'Χθες καθάρισα το δωμάτιο.', he: 'אתמול ניקיתי את החדר.', en: 'Yesterday I cleaned the room.' },
+    future: { el: 'Αύριο θα καθαρίσω το δωμάτιο.', he: 'מחר אנקה את החדר.', en: 'Tomorrow I will clean the room.' } },
+].map((x) => {
+  ['present', 'past', 'future'].forEach((k) => {
+    x[k].trHe = translitHeSentence(x[k].el);
+    x[k].trEn = translitSentence(x[k].el);
+  });
+  return x;
+});
+
 const DRILL_SCENARIOS = [
   {
     "id": "cafe",
@@ -8432,6 +8832,402 @@ function toggleRoleplayMic() {
   startDrillRecognition();
 }
 
+/* =========================================================
+   time machine — tense practice
+   ========================================================= */
+let tmRecog = null;
+let tmListening = false;
+let tmSpeakTimer = null;
+
+function tmScheduleSpeak(ms) {
+  if (tmSpeakTimer) clearTimeout(tmSpeakTimer);
+  tmSpeakTimer = setTimeout(() => {
+    tmSpeakTimer = null;
+    if (state.view === 'time' && !state.time.done) tmSpeakPresent();
+  }, ms);
+}
+
+function tmFindCard(id) {
+  return TIME_EXERCISES.find((x) => x.id === id) || null;
+}
+
+function tmBuildQueue(mode) {
+  return TIME_EXERCISES.map((card) => ({
+    id: card.id,
+    tense: mode === 'past' || mode === 'future' ? mode : (Math.random() < 0.5 ? 'past' : 'future')
+  }));
+}
+
+function tmCurrent() {
+  const st = state.time;
+  const q = st.queue[st.i];
+  if (!q) return null;
+  const card = tmFindCard(q.id);
+  if (!card) return null;
+  return { card, tense: q.tense, target: card[q.tense] };
+}
+
+function tmFormLabel(key) {
+  if (key === 'past') return t('tmPastShort');
+  if (key === 'future') return t('tmFutureShort');
+  return t('tmPresentShort');
+}
+
+function tmHighlight(text, target) {
+  const raw = String(text || '');
+  const idx = target ? raw.indexOf(target) : -1;
+  if (idx < 0) return esc(raw);
+  return esc(raw.slice(0, idx)) + `<mark>${esc(target)}</mark>` + esc(raw.slice(idx + target.length));
+}
+
+function tmScore(cur, said) {
+  const res = drillScore(cur.target.el, said);
+  const verbOk = norm(said).includes(norm(cur.card.verb[cur.tense]));
+  return { ...res, ok: res.score >= 0.85 && verbOk, verbOk };
+}
+
+function tmAnswerHTML(cur) {
+  const card = cur.card;
+  const tense = cur.tense;
+  const target = cur.target;
+  const forms = ['present', 'past', 'future'].map((k) => (
+    `<div class="tm-form ${k === tense ? 'is-target' : ''}">
+      <span>${esc(tmFormLabel(k))}</span>
+      <b class="el" dir="ltr">${esc(card.verb[k])}</b>
+    </div>`
+  )).join('');
+  return `<div class="tm-answer-title">${esc(t('tmAnswerTitle'))}</div>
+    <div class="tm-answer-sentence el" dir="ltr">${tmHighlight(target.el, card.verb[tense])}</div>
+    <div class="tm-answer-tr">${esc(t('tmTrLabel'))}: ${esc(target.trHe)} · ${esc(target.trEn)}</div>
+    <div class="tm-answer-he">${esc(target.he)}</div>
+    <div class="tm-answer-en">${esc(target.en)}</div>
+    <div class="tm-forms-title">${esc(t('tmFormsTitle'))}</div>
+    <div class="tm-forms">${forms}</div>`;
+}
+
+function tmSpeakPresent() {
+  const cur = tmCurrent();
+  if (!cur) return;
+  if (tmSpeakTimer) { clearTimeout(tmSpeakTimer); tmSpeakTimer = null; }
+  cancelAllSpeech();
+  speak(cur.card.present.el, { rate: 1 });
+}
+
+function tmSpeakTarget() {
+  const cur = tmCurrent();
+  if (!cur) return;
+  if (tmSpeakTimer) { clearTimeout(tmSpeakTimer); tmSpeakTimer = null; }
+  cancelAllSpeech();
+  speak(cur.target.el, { rate: 1 });
+}
+
+function tmStart(mode, opts = {}) {
+  const st = state.time;
+  st.mode = ['past', 'future'].includes(mode) ? mode : 'mixed';
+  st.queue = tmBuildQueue(st.mode);
+  st.i = 0;
+  st.attempts = 0;
+  st.showAnswer = false;
+  st.readyNext = false;
+  st.feedback = null;
+  st.missing = [];
+  st.correct = 0;
+  st.answered = 0;
+  st.done = false;
+  st.pending = null;
+  stopTimeMic();
+  cancelAllSpeech();
+  const input = $('#tmInput');
+  if (input) input.value = '';
+  renderTime();
+  if (opts.speak !== false) tmScheduleSpeak(220);
+}
+
+function tmRestart() {
+  tmStart(state.time.mode, { speak: true });
+}
+
+function tmSetMode(mode) {
+  if (!['mixed', 'past', 'future'].includes(mode)) return;
+  tmStart(mode, { speak: true });
+}
+
+function renderTime() {
+  const st = state.time;
+  const exercise = $('#tmExercise');
+  const done = $('#tmDone');
+  if (!exercise || !done) return;
+  if (!st.queue.length) st.queue = tmBuildQueue(st.mode);
+
+  $$('[data-tm-mode]').forEach((b) => b.classList.toggle('is-active', b.dataset.tmMode === st.mode));
+  const score = $('#tmScore');
+  if (score) score.textContent = t('tmScore', { c: st.correct, a: st.answered });
+  const bar = $('#tmBar');
+  if (bar) bar.style.width = `${st.done ? 100 : Math.round((st.i / Math.max(1, st.queue.length)) * 100)}%`;
+
+  if (st.done) {
+    exercise.hidden = true;
+    done.hidden = false;
+    done.innerHTML = `<div>${esc(t('tmDoneTitle'))}</div>
+      <div style="font-weight:600;font-size:.87rem;margin-top:4px">${esc(t('tmDoneBody', { c: st.correct, n: st.queue.length }))}</div>
+      <button class="btn primary" type="button" data-tm-act="restart">${esc(t('tmDoneRestart'))}</button>`;
+    return;
+  }
+
+  exercise.hidden = false;
+  done.hidden = true;
+  const cur = tmCurrent();
+  if (!cur) return;
+  const card = cur.card;
+  const tense = cur.tense;
+
+  $('#tmCounter').textContent = t('tmCounter', { i: st.i + 1, n: st.queue.length });
+  $('#tmVerb').textContent = `${card.icon} ${card.verb.present} · ${state.lang === 'en' ? card.verb.en : card.verb.he}`;
+  $('#tmPresentEl').textContent = card.present.el;
+  $('#tmPresentTr').textContent = t('tmTrLabel') + ': ' + card.present.trHe + ' · ' + card.present.trEn;
+  $('#tmPresentHe').textContent = card.present.he;
+  $('#tmPresentEn').textContent = card.present.en;
+
+  $('#tmAskTitle').textContent = t(tense === 'past' ? 'tmAskPast' : 'tmAskFuture');
+  $('#tmAskHint').textContent = t(tense === 'past' ? 'tmAskPastHint' : 'tmAskFutureHint');
+  $('#tmAttempts').textContent = st.readyNext ? t('rpProgressDone') : t('tmAttemptOf', { n: Math.min(st.attempts + 1, 2) });
+
+  const input = $('#tmInput');
+  const check = $('#tmCheck');
+  const mic = $('#tmMicBtn');
+  const locked = st.readyNext;
+  if (input) input.disabled = locked;
+  if (check) check.disabled = locked;
+  if (mic) mic.disabled = locked || !SR;
+
+  const show = $('#tmShowAnswer');
+  if (show) show.hidden = st.showAnswer;
+  const next = $('#tmNext');
+  if (next) next.hidden = !st.readyNext;
+
+  const fb = $('#tmFeedback');
+  if (fb) {
+    if (st.feedback) {
+      fb.className = 'feedback show ' + st.feedback.kind;
+      fb.innerHTML = st.feedback.html;
+    } else {
+      fb.className = 'feedback';
+      fb.innerHTML = '';
+    }
+  }
+
+  const answer = $('#tmAnswer');
+  if (answer) {
+    answer.hidden = !st.showAnswer;
+    answer.innerHTML = st.showAnswer ? tmAnswerHTML(cur) : '';
+  }
+}
+
+function tmReveal() {
+  const st = state.time;
+  const cur = tmCurrent();
+  if (!cur || st.done || st.readyNext) return;
+  stopTimeMic();
+  st.answered++;
+  st.showAnswer = true;
+  st.readyNext = true;
+  st.feedback = {
+    kind: 'warn',
+    html: `<div class="fb-title">${esc(t('tmRevealFeedback'))}</div>`
+  };
+  renderTime();
+  tmSpeakTarget();
+}
+
+function tmCheck() {
+  const st = state.time;
+  const cur = tmCurrent();
+  if (!cur || st.done || st.readyNext) return;
+  const input = $('#tmInput');
+  const said = (input ? input.value : '').trim();
+  if (!said) { toast(t('tmEmpty'), 'error'); return; }
+  stopTimeMic();
+  cancelAllSpeech();
+
+  const res = tmScore(cur, said);
+  st.attempts++;
+  st.missing = res.missingWords;
+
+  if (res.ok) {
+    st.correct++;
+    st.answered++;
+    st.showAnswer = true;
+    st.readyNext = true;
+    st.pending = { id: cur.card.id, tense: cur.tense, said, ok: true };
+    st.feedback = {
+      kind: 'ok',
+      html: `<div class="fb-title">${esc(t('tmCorrect'))}</div><div style="margin-top:4px" dir="ltr">${esc(said)}</div>`
+    };
+    renderTime();
+    tmSpeakTarget();
+    return;
+  }
+
+  if (st.attempts === 1) {
+    st.feedback = {
+      kind: 'warn',
+      html: `<div class="fb-title">${esc(t('tmAlmost'))}</div>
+        <div style="margin-top:6px">${esc(t('tmHeard'))} <b dir="ltr">${esc(said)}</b></div>
+        ${st.missing.length ? `<div style="margin-top:6px">${esc(t('tmMissing'))} ${st.missing.map((w) => `<span class="miss-chip" dir="ltr">${esc(w)}</span>`).join(' ')}</div>` : ''}`
+    };
+    renderTime();
+    return;
+  }
+
+  st.answered++;
+  st.showAnswer = true;
+  st.readyNext = true;
+  st.pending = { id: cur.card.id, tense: cur.tense, said, ok: false };
+  st.feedback = {
+    kind: 'warn',
+    html: `<div class="fb-title">${esc(t('tmAnswerWas'))}</div>
+      <div style="margin-top:6px">${esc(t('tmHeard'))} <b dir="ltr">${esc(said)}</b></div>`
+  };
+  renderTime();
+  tmSpeakTarget();
+}
+
+function tmNext() {
+  const st = state.time;
+  if (!st.queue.length || st.done) return;
+  stopTimeMic();
+  cancelAllSpeech();
+  st.i++;
+  st.attempts = 0;
+  st.showAnswer = false;
+  st.readyNext = false;
+  st.feedback = null;
+  st.missing = [];
+  st.pending = null;
+  const input = $('#tmInput');
+  if (input) input.value = '';
+  if (st.i >= st.queue.length) {
+    st.done = true;
+    renderTime();
+    return;
+  }
+  renderTime();
+  tmScheduleSpeak(0);
+}
+
+function stopTimeMicUI() {
+  const btn = $('#tmMicBtn');
+  if (btn) btn.classList.remove('is-listening');
+  const tr = $('#tmTranscript');
+  if (tr) { tr.textContent = ''; tr.classList.remove('is-interim'); }
+  const input = $('#tmInput');
+  if (input && SR) input.placeholder = t('tmInputPh');
+}
+
+function stopTimeMic() {
+  tmListening = false;
+  try { if (tmRecog) tmRecog.stop(); } catch (e) { /* noop */ }
+  tmRecog = null;
+  stopTimeMicUI();
+}
+
+function tmCommitSpeech(txt) {
+  const input = $('#tmInput');
+  if (!input) return;
+  const merged = mergeTranscript(input.value, txt);
+  if (merged === null) return;
+  input.value = merged;
+}
+
+function startTimeRecognition() {
+  if (!SR || !tmListening) return;
+  tmRecog = new SR();
+  tmRecog.lang = 'el-GR';
+  tmRecog.interimResults = true;
+  tmRecog.continuous = false;
+  tmRecog.maxAlternatives = 1;
+  let gotFinal = false;
+
+  const tr = $('#tmTranscript');
+
+  tmRecog.onresult = (ev) => {
+    let interim = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const r = ev.results[i];
+      const txt = r[0] ? r[0].transcript : '';
+      if (r.isFinal) {
+        if (!gotFinal) { gotFinal = true; tmCommitSpeech(txt); }
+      } else {
+        interim += txt + ' ';
+      }
+    }
+    if (tr) {
+      tr.textContent = interim.trim();
+      tr.classList.toggle('is-interim', !!interim.trim());
+    }
+    if (gotFinal) {
+      tmListening = false;
+      try { tmRecog && tmRecog.stop(); } catch (e) { /* noop */ }
+      stopTimeMicUI();
+      tmCheck();
+    }
+  };
+
+  tmRecog.onerror = (ev) => {
+    const err = ev.error;
+    if (err === 'no-speech' || err === 'aborted') {
+      if (err === 'no-speech' && tr) tr.textContent = t('micNoSpeech');
+      return;
+    }
+    if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'audio-capture') {
+      stopTimeMic();
+      toast(err === 'audio-capture' ? t('micStartFail') : t('micDenied'), 'error');
+    } else if (err === 'network') {
+      stopTimeMic();
+      toast(t('micNetwork'), 'error');
+    }
+  };
+
+  tmRecog.onend = () => {
+    if (tmListening && !gotFinal) stopTimeMicUI();
+  };
+
+  try { tmRecog.start(); } catch (e) {
+    tmListening = false;
+    stopTimeMicUI();
+    toast(t('micStartFail'), 'error');
+  }
+}
+
+function toggleTimeMic() {
+  if (!SR) { toast(t('tmNoMic'), 'error'); return; }
+  if (tmListening) { stopTimeMic(); return; }
+  const st = state.time;
+  if (st.done || st.readyNext) return;
+
+  cancelAllSpeech();
+  try { if (synth) synth.cancel(); } catch (e) { /* noop */ }
+  if (listening) { try { recog && recog.stop(); } catch (e) { /* noop */ } }
+  if (retellListening) stopRetellMic();
+  if (drillListening) stopRoleplayMic();
+
+  tmListening = true;
+  const btn = $('#tmMicBtn');
+  if (btn) btn.classList.add('is-listening');
+  const tr = $('#tmTranscript');
+  if (tr) { tr.textContent = ''; tr.classList.add('is-interim'); }
+  const input = $('#tmInput');
+  if (input) input.placeholder = t('tmListening');
+  startTimeRecognition();
+}
+
+function onTimeClick(e) {
+  const modeBtn = e.target.closest('[data-tm-mode]');
+  if (modeBtn) { tmSetMode(modeBtn.dataset.tmMode); return; }
+  const act = e.target.closest('[data-tm-act]');
+  if (act && act.dataset.tmAct === 'restart') tmRestart();
+}
+
 /* ---------- main view switching ---------- */
 function syncViewTabs() {
   $$('[data-view-tab]').forEach((b) => {
@@ -8442,26 +9238,34 @@ function syncViewTabs() {
 }
 
 function showView(view) {
-  const v = view === 'roleplay' ? 'roleplay' : 'stories';
+  const v = view === 'roleplay' ? 'roleplay' : view === 'time' ? 'time' : 'stories';
   if (v === state.view) { syncViewTabs(); return; }
-  if (v === 'roleplay') {
+  if (v !== 'stories') {
     cancelAllSpeech();
     if (retellListening) stopRetellMic();
     if (listening) { try { recog && recog.stop(); } catch (e) { /* noop */ } }
   }
-  if (v === 'stories' && state.view === 'roleplay') {
+  if (state.view === 'roleplay' && v !== 'roleplay') {
     stopRoleplayMic();
     handsFreeStop(true);
+  }
+  if (state.view === 'time' && v !== 'time') {
+    stopTimeMic();
+    cancelAllSpeech();
   }
 
   state.view = v;
   syncViewTabs();
   const stepper = $('#stepperWrap');
-  if (stepper) stepper.hidden = v === 'roleplay';
+  if (stepper) stepper.hidden = v !== 'stories';
 
   if (v === 'roleplay') {
     $$('.panel').forEach((p) => { p.hidden = p.id !== 'panel-roleplay'; });
     renderRoleplay();
+  } else if (v === 'time') {
+    $$('.panel').forEach((p) => { p.hidden = p.id !== 'panel-time'; });
+    renderTime();
+    tmScheduleSpeak(250);
   } else {
     goStep(state.step);
   }
@@ -8487,6 +9291,7 @@ function init() {
   goStep(1);
   syncViewTabs();
   renderRoleplay();
+  renderTime();
 
   if (!micSupported()) {
     const mic = $('#btnMic');
