@@ -977,6 +977,14 @@ html[lang="en"] .tm-answer-he{text-align:left;direction:rtl}
     </label>
     <p class="hint" data-i18n="greekVoiceHint">הבחירה נשמרת ומשמשת גם במצב נהיגה. מומלץ לבחור Microsoft Athina/Nestoras Online (Natural) אם הם מופיעים ברשימה.</p>
 
+    <label class="field">
+      <span data-i18n="hebrewVoiceLabel">קול עברי לדפדפן (he-IL)</span>
+      <select id="setHebrewVoice">
+        <option value="" data-i18n="hebrewVoiceAuto">אוטומטי — הקול הטבעי הטוב ביותר</option>
+      </select>
+    </label>
+    <p class="hint" data-i18n="hebrewVoiceHint">הבחירה נשמרת ומשמשת גם במצב נהיגה. מומלץ לבחור Microsoft Hila/Avri Online (Natural) אם הם מופיעים ברשימה.</p>
+
     <p class="hint" data-i18n="privacyHint">🔒 המפתח נשמר רק בדפדפן שלכם (localStorage) ונשלח ישירות לספק שבחרתם. אין שרת ביניים.</p>
 
     <div class="voice-box">
@@ -3528,6 +3536,10 @@ const UI_STRINGS = {
     greekVoiceAuto: 'אוטומטי — הקול הטבעי הטוב ביותר',
     greekVoiceHint: 'הבחירה נשמרת ומשמשת גם במצב נהיגה. מומלץ לבחור Microsoft Athina/Nestoras Online (Natural) אם הם מופיעים ברשימה.',
     greekVoiceNone: 'לא נמצאו קולות יווניים בדפדפן — נסו לרענן או להתקין קול יווני במערכת.',
+    hebrewVoiceLabel: 'קול עברי לדפדפן (he-IL)',
+    hebrewVoiceAuto: 'אוטומטי — הקול הטבעי הטוב ביותר',
+    hebrewVoiceHint: 'הבחירה נשמרת ומשמשת גם במצב נהיגה. מומלץ לבחור Microsoft Hila/Avri Online (Natural) אם הם מופיעים ברשימה.',
+    hebrewVoiceNone: 'לא נמצאו קולות עבריים בדפדפן — נסו לרענן או להתקין קול עברי במערכת.',
     privacyHint: '🔒 המפתח נשמר רק בדפדפן שלכם (localStorage) ונשלח ישירות לספק שבחרתם. אין שרת ביניים.',
     ttsModeLabel: 'מצב הקראה:',
     browserVoiceLabel: 'קול הדפדפן:',
@@ -3872,6 +3884,10 @@ const UI_STRINGS = {
     greekVoiceAuto: 'Automatic — best natural voice',
     greekVoiceHint: 'The choice is saved and also used in driving mode. Prefer Microsoft Athina/Nestoras Online (Natural) when available.',
     greekVoiceNone: 'No Greek voices found in this browser — try refreshing or install a Greek voice in the system settings.',
+    hebrewVoiceLabel: 'Hebrew browser voice (he-IL)',
+    hebrewVoiceAuto: 'Automatic — best natural voice',
+    hebrewVoiceHint: 'The choice is saved and also used in driving mode. Prefer Microsoft Hila/Avri Online (Natural) when available.',
+    hebrewVoiceNone: 'No Hebrew voices found in this browser — try refreshing or install a Hebrew voice in the system settings.',
     privacyHint: '🔒 The key is stored only in your browser (localStorage) and sent directly to the provider you chose. No middle server.',
     ttsModeLabel: 'Narration mode:',
     browserVoiceLabel: 'Browser voice:',
@@ -4207,7 +4223,7 @@ const state = {
   wordCtx: { word: '', sentence: '' },
   quiz: { i: 0, results: [], done: false },
   retell: { text: '', resultHtml: '' },
-  settings: { provider: 'openai', key: '', model: '', ttsVoice: 'nova', greekVoice: '' },
+  settings: { provider: 'openai', key: '', model: '', ttsVoice: 'nova', greekVoice: '', hebrewVoice: '' },
   custom: [],
   drill: { scenario: null, step: 0, attempts: 0, showAnswer: false, showTr: false, done: false, readyNext: false, history: [], pending: null, feedback: null, missing: [] },
   time: { mode: 'mixed', queue: [], i: 0, attempts: 0, showAnswer: false, readyNext: false, feedback: null, missing: [], correct: 0, answered: 0, done: false, pending: null },
@@ -4231,7 +4247,8 @@ function loadStore() {
         key: d.settings.key || '',
         model: d.settings.model || '',
         ttsVoice: d.settings.ttsVoice || 'nova',
-        greekVoice: d.settings.greekVoice || ''
+        greekVoice: d.settings.greekVoice || '',
+        hebrewVoice: d.settings.hebrewVoice || ''
       };
     }
     if (d && Array.isArray(d.custom)) state.custom = d.custom.filter((s) => s && s.id && Array.isArray(s.sentences));
@@ -4329,15 +4346,22 @@ function voiceKey(v) {
   return v ? String(v.voiceURI || v.name || '') : '';
 }
 
-function voiceScore(v) {
+function voiceScore(v, lang) {
   const text = String((v && v.name) || '') + ' ' + String((v && v.voiceURI) || '');
+  const code = String(lang || '').toLowerCase().replace('_', '-');
   let score = 0;
-  if (/online/i.test(text)) score += 100;
-  if (/natural/i.test(text)) score += 80;
-  if (/athina|nestoras/i.test(text)) score += 60;
-  if (/microsoft/i.test(text)) score += 30;
-  if (/google/i.test(text)) score += 10;
+  if (/natural/i.test(text)) score += 120;
+  if (/online/i.test(text)) score += 110;
+  if (/google/i.test(text)) score += 90;
+  if (/microsoft/i.test(text)) score += 40;
   if (v && v.localService === false) score += 20;
+  if (/^el/i.test(code)) {
+    if (/athina|nestoras/i.test(text)) score += 100;
+  } else if (/^(he|iw)/i.test(code)) {
+    if (/hila|avri/i.test(text)) score += 100;
+  } else if (/^en/i.test(code)) {
+    if (/aria|jenny|guy/i.test(text)) score += 100;
+  }
   return score;
 }
 
@@ -4347,6 +4371,30 @@ function voiceLang(v) {
 
 function greekVoiceList() {
   return (voices || []).filter((v) => /^el/i.test(voiceLang(v)) || /greek|ελλην/i.test(String(v.name || '')));
+}
+
+function hebrewVoiceList() {
+  return (voices || []).filter((v) => /^(he|iw)(-|$)/i.test(voiceLang(v)) || /hebrew|עברית|hila|avri/i.test(String(v.name || '')));
+}
+
+function sameVoiceFamily(v, lang) {
+  const code = voiceLang(v);
+  const target = String(lang || '').toLowerCase().replace('_', '-');
+  const a = code.split('-')[0];
+  const b = target.split('-')[0];
+  if (a === b) return true;
+  return ['he', 'iw'].includes(a) && ['he', 'iw'].includes(b);
+}
+
+function sameExactVoiceLang(v, lang) {
+  const code = voiceLang(v);
+  const target = String(lang || '').toLowerCase().replace('_', '-');
+  if (code === target) return true;
+  const a = code.split('-');
+  const b = target.split('-');
+  if (['he', 'iw'].includes(a[0]) && ['he', 'iw'].includes(b[0])) return a[1] === b[1];
+  if (a[0] === 'en' && b[0] === 'en' && ['us', 'gb'].includes(b[1])) return ['us', 'gb'].includes(a[1]);
+  return false;
 }
 
 function pickVoiceForLang(lang, preferred) {
@@ -4359,43 +4407,53 @@ function pickVoiceForLang(lang, preferred) {
   const list = voices || [];
   if (!list.length) return null;
   const target = String(lang || '').toLowerCase().replace('_', '-');
-  const prefix = target.split('-')[0];
-  const exact = list.filter((v) => voiceLang(v) === target);
-  const pool = exact.length ? exact : list.filter((v) => voiceLang(v).startsWith(prefix));
+  const exact = list.filter((v) => sameExactVoiceLang(v, target));
+  const pool = exact.length ? exact : list.filter((v) => sameVoiceFamily(v, target));
   if (!pool.length) return null;
   const wanted = String(preferred || '');
   if (wanted) {
     const hit = list.find((v) => voiceKey(v) === wanted || String(v.name || '') === wanted);
-    if (hit && (!prefix || voiceLang(hit).startsWith(prefix))) return hit;
+    if (hit && sameVoiceFamily(hit, target)) return hit;
   }
-  return pool.slice().sort((a, b) => voiceScore(b) - voiceScore(a))[0];
+  return pool.slice().sort((a, b) => voiceScore(b, target) - voiceScore(a, target))[0];
 }
 
 function greekVoice() {
   return pickVoiceForLang('el-GR', state.settings && state.settings.greekVoice);
 }
 
+function hebrewVoice() {
+  return pickVoiceForLang('he-IL', state.settings && state.settings.hebrewVoice);
+}
+
 function voiceForLang(lang) {
-  return pickVoiceForLang(lang, '');
+  return /^(he|iw)(-|$)/i.test(String(lang || '')) ? hebrewVoice() : pickVoiceForLang(lang, '');
+}
+
+function fillVoiceSelect(id, list, saved, autoKey, noneKey, lang) {
+  const sel = $(id);
+  if (!sel) return;
+  const current = sel.value;
+  const sorted = (list || []).slice().sort((a, b) => voiceScore(b, lang) - voiceScore(a, lang) || String(a.name || '').localeCompare(String(b.name || '')));
+  const opts = [`<option value="">${esc(t(autoKey))}</option>`];
+  sorted.forEach((v) => {
+    const key = voiceKey(v);
+    if (!key) return;
+    opts.push(`<option value="${esc(key)}">${esc(v.name || key)} (${esc(v.lang || lang)})</option>`);
+  });
+  if (!sorted.length) opts.push(`<option value="" disabled>${esc(t(noneKey))}</option>`);
+  sel.innerHTML = opts.join('');
+  const wanted = current || saved;
+  sel.value = sorted.some((v) => voiceKey(v) === wanted) ? wanted : '';
+  sel.disabled = !sorted.length;
 }
 
 function fillGreekVoiceSelect() {
-  const sel = $('#setGreekVoice');
-  if (!sel) return;
-  const current = sel.value;
-  const saved = (state.settings && state.settings.greekVoice) || '';
-  const list = greekVoiceList().slice().sort((a, b) => voiceScore(b) - voiceScore(a) || String(a.name || '').localeCompare(String(b.name || '')));
-  const opts = [`<option value="">${esc(t('greekVoiceAuto'))}</option>`];
-  list.forEach((v) => {
-    const key = voiceKey(v);
-    if (!key) return;
-    opts.push(`<option value="${esc(key)}">${esc(v.name || key)} (${esc(v.lang || 'el-GR')})</option>`);
-  });
-  if (!list.length) opts.push(`<option value="" disabled>${esc(t('greekVoiceNone'))}</option>`);
-  sel.innerHTML = opts.join('');
-  const wanted = current || saved;
-  sel.value = list.some((v) => voiceKey(v) === wanted) ? wanted : '';
-  sel.disabled = !list.length;
+  fillVoiceSelect('#setGreekVoice', greekVoiceList(), state.settings && state.settings.greekVoice, 'greekVoiceAuto', 'greekVoiceNone', 'el-GR');
+}
+
+function fillHebrewVoiceSelect() {
+  fillVoiceSelect('#setHebrewVoice', hebrewVoiceList(), state.settings && state.settings.hebrewVoice, 'hebrewVoiceAuto', 'hebrewVoiceNone', 'he-IL');
 }
 
 /* ---------- OpenAI TTS (tts-1) with in-session cache ---------- */
@@ -4660,11 +4718,13 @@ function refreshVoices() {
     const vi = $('#voiceInfo');
     if (vi) vi.textContent = t('voiceInfoNoSynth');
     fillGreekVoiceSelect();
+    fillHebrewVoiceSelect();
     updateTtsMode();
     return;
   }
   voices = synth.getVoices() || [];
   fillGreekVoiceSelect();
+  fillHebrewVoiceSelect();
   const v = greekVoice();
   const info = $('#voiceInfo');
   if (info) info.textContent = v ? t('voiceInfoFound', { name: v.name, lang: v.lang }) : t('voiceInfoMissing');
@@ -6031,6 +6091,8 @@ function openSettings() {
   refreshVoices();
   const gv = $('#setGreekVoice');
   if (gv) gv.value = state.settings.greekVoice || '';
+  const hv = $('#setHebrewVoice');
+  if (hv) hv.value = state.settings.hebrewVoice || '';
   openOverlay('settingsModal');
 }
 
@@ -6041,6 +6103,8 @@ function saveSettings() {
   state.settings.ttsVoice = $('#setTtsVoice').value || 'nova';
   const gv = $('#setGreekVoice');
   if (gv && !gv.disabled) state.settings.greekVoice = gv.value || '';
+  const hv = $('#setHebrewVoice');
+  if (hv && !hv.disabled) state.settings.hebrewVoice = hv.value || '';
   ttsFailUntil = 0;
   saveStore();
   refreshVoices();
