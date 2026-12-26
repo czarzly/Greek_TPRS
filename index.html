@@ -396,6 +396,54 @@ html[lang="en"] .tm-answer-he{text-align:left;direction:rtl}
   .tm-forms{grid-template-columns:1fr}
   .tm-greek{font-size:1.22rem}
 }
+/* ---------- smart verb lab ---------- */
+.vl-section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.vl-family-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.vl-family{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:7px;min-height:170px}
+.vl-family:hover{border-color:#b9d7cc;transform:translateY(-1px)}
+.vl-family.is-active{border-color:var(--brand);background:#f2fbf7;box-shadow:0 0 0 2px rgba(47,122,104,.12)}
+.vl-family-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.84rem;font-weight:900;color:var(--brand-2)}
+.vl-family-count{font-size:.72rem;color:var(--muted);background:#f4f1ea;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.vl-family p{font-size:.75rem;color:var(--muted);line-height:1.5;margin:0}
+.vl-example{font-size:.88rem;font-weight:900;color:#4d5c64;white-space:nowrap;overflow:auto;padding:2px 0}
+.vl-root{color:#2563eb}
+.vl-end{color:#d97706}
+.vl-family .btn{align-self:flex-start;margin-top:auto}
+.vl-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.vl-progress{height:9px;border-radius:999px;background:#eee9df;overflow:hidden;margin:10px 0 12px}
+.vl-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#35836f,#7cc4ab);border-radius:999px;transition:width .25s}
+.vl-mode-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+.vl-chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.vl-chain-hint{font-size:.76rem;color:var(--muted);font-weight:700;margin-inline-end:2px}
+.vl-chain-chip{border-radius:999px;padding:4px 9px;background:#f4f1ea;color:var(--muted);font-size:.74rem;font-weight:800}
+.vl-chain-chip.is-active{background:var(--brand-soft);color:var(--brand-2)}
+.vl-chain-chip.is-done{background:#e2f3ea;color:#2f7a68}
+.vl-chain-arrow{color:#b3a99a;font-weight:900}
+.vl-question{background:#fbfaf6;border:1px solid #eee9df;border-radius:16px;padding:14px;margin-top:10px}
+.vl-tense{font-size:.78rem;font-weight:900;color:var(--brand);margin-bottom:6px}
+.vl-sentence{font-size:1.45rem;font-weight:900;color:#22313a;line-height:1.5}
+.vl-blank{display:inline-block;min-width:84px;border-bottom:2px solid #d97706;color:#d97706;text-align:center;letter-spacing:.08em}
+.vl-translation{margin-top:8px;font-size:.84rem;color:var(--muted);line-height:1.6}
+.vl-translation .vl-en{margin-top:2px}
+.vl-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.vl-option{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font-size:1rem;font-weight:800;color:#22313a;cursor:pointer;text-align:center;direction:ltr}
+.vl-option:hover{border-color:var(--brand);background:#f4fbf8}
+.vl-input{margin-top:2px}
+.vl-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.vl-answer{margin-top:14px;border:1px solid #f0d9ad;border-radius:14px;padding:12px;background:#fff8ea}
+.vl-answer-title{font-size:.76rem;font-weight:900;color:#8a5b09;margin-bottom:5px}
+.vl-answer-form{font-size:1.35rem;font-weight:900;color:var(--brand-2);margin-bottom:4px}
+.vl-answer-sentence{font-size:1.02rem;font-weight:800;color:#22313a;margin-bottom:5px}
+.vl-answer-sentence mark{background:#fff0b8;border-radius:5px;padding:0 3px;color:inherit}
+.vl-answer-tr{font-size:.83rem;color:var(--muted);line-height:1.5}
+.vl-answer .btn{margin-top:8px}
+.vl-hint-rule{margin-top:5px;font-size:.78rem;color:#6f6453;line-height:1.5}
+@media (max-width:900px){.vl-family-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){
+  .vl-family-grid{grid-template-columns:1fr}
+  .vl-options{grid-template-columns:1fr}
+  .vl-sentence{font-size:1.24rem}
+}
 
 /* ---------- responsive ---------- */
 @media (max-width:760px){
@@ -455,6 +503,7 @@ html[lang="en"] .tm-answer-he{text-align:left;direction:rtl}
     <button class="main-tab is-active" type="button" role="tab" aria-selected="true" data-view-tab="stories" data-i18n-html="mainTabStories">📖 לימוד סיפורים</button>
     <button class="main-tab" type="button" role="tab" aria-selected="false" data-view-tab="roleplay" data-i18n-html="mainTabRoleplay">🗣️ סימולטור שיחות (Roleplay)</button>
     <button class="main-tab" type="button" role="tab" aria-selected="false" data-view-tab="time" data-i18n-html="mainTabTime">⏳ מכונת הזמן (תרגול זמנים)</button>
+    <button class="main-tab" type="button" role="tab" aria-selected="false" data-view-tab="verbs" data-i18n-html="mainTabVerbs">🧪 מעבדת הפעלים החכמה (10/10)</button>
   </div>
 </nav>
 
@@ -780,6 +829,79 @@ html[lang="en"] .tm-answer-he{text-align:left;direction:rtl}
       </div>
 
       <div class="tm-done" id="tmDone" hidden></div>
+    </div>
+  </section>
+
+  <!-- ================= SMART VERB LAB ================= -->
+  <section class="panel" id="panel-verbs" aria-labelledby="h-verbs" hidden>
+    <div class="hero card">
+      <div>
+        <span class="eyebrow" data-i18n="vlEyebrow">מעבדת פעלים</span>
+        <h2 id="h-verbs" data-i18n="vlTitle">מעבדת הפעלים החכמה — 24 פעלים, 4 משפחות, 72 צורות</h2>
+        <p data-i18n="vlDesc">בוחרים משפחת שינוי, רואים את הגזע בכחול ואת הסיומת בכתום, ומתרגלים השלמה קצרה עם עוגן זמן וגוף. מנוע SRS חכם מחזיר צורות שסומנו לחיזוק עד לשליטה מלאה.</p>
+      </div>
+      <div class="hero-emoji" aria-hidden="true">🧪</div>
+    </div>
+
+    <div class="card">
+      <div class="vl-section-head">
+        <div>
+          <h3 data-i18n="vlFamiliesTitle">4 משפחות שינוי</h3>
+          <p class="muted-sm" data-i18n="vlFamiliesDesc">לחצו על כרטיסייה כדי לסנן. בכל כרטיסייה: החוק, גזע בכחול, סיומת בכתום וכפתור האזנה.</p>
+        </div>
+        <button class="btn sm" id="vlAllFamilies" type="button" data-i18n="vlShowAll">כל 24 הפעלים</button>
+      </div>
+      <div class="vl-family-grid" id="vlFamilies"></div>
+    </div>
+
+    <div class="card" id="vlPracticeCard">
+      <div class="vl-toolbar">
+        <div>
+          <span class="eyebrow" id="vlCounter">—</span>
+          <h3 id="vlVerbTitle">—</h3>
+        </div>
+        <span class="tm-score" id="vlMastery">—</span>
+      </div>
+      <div class="vl-progress" aria-hidden="true"><i id="vlBar"></i></div>
+
+      <div class="vl-mode-row">
+        <span class="seg-label" data-i18n="vlModeLabel">סוג אימון</span>
+        <div class="seg" role="group" aria-label="Verb practice mode">
+          <button class="seg-btn is-active" type="button" data-vl-mode="normal" data-i18n="vlModeNormal">אימון רגיל</button>
+          <button class="seg-btn" type="button" data-vl-mode="chain" data-i18n="vlModeChain">מצב שרשרת זמן</button>
+        </div>
+      </div>
+
+      <div class="vl-chain" id="vlChain" hidden></div>
+
+      <div class="vl-question">
+        <div class="vl-tense" id="vlTenseLabel">—</div>
+        <div class="vl-sentence el" id="vlSentence" dir="ltr">—</div>
+        <div class="vl-translation" id="vlTranslation">—</div>
+      </div>
+
+      <div class="vl-options" id="vlOptions"></div>
+
+      <div class="rp-input vl-input">
+        <button class="mic sm" id="vlMicBtn" type="button" aria-label="אמרו את הצורה ביוונית" data-i18n-aria="vlMicAria">🎤</button>
+        <input id="vlInput" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-ph="vlTypePh" placeholder="הקלידו או אמרו את הצורה ביוונית…">
+        <button class="btn primary" id="vlCheck" type="button" data-i18n="vlCheck">בדוק תשובה</button>
+      </div>
+      <div class="rp-transcript" id="vlTranscript" aria-live="polite"></div>
+      <div class="feedback" id="vlFeedback" role="status"></div>
+
+      <div class="vl-actions">
+        <button class="btn sm" id="vlHintBtn" type="button" data-i18n="vlHintBtn">💡 רמז</button>
+        <button class="btn sm" id="vlShowAnswer" type="button" data-i18n="vlShowAnswer">👁 הצג תשובה</button>
+        <button class="btn primary" id="vlNext" type="button" data-i18n="vlNext" hidden>המשך</button>
+      </div>
+
+      <div class="vl-answer" id="vlAnswer" hidden></div>
+
+      <div class="driving-start-wrap" id="vlDriveWrap">
+        <button class="driving-start" id="vlDriveStart" type="button" data-i18n="vlDriveStart">🚗 תרגל פעלים לחיזוק בנסיעה</button>
+        <p class="driving-hint" data-i18n="vlDriveHint">מריץ את הצורות שסומנו לחיזוק בלולאה קולית אוטומטית.</p>
+      </div>
     </div>
   </section>
 
@@ -3530,6 +3652,7 @@ const UI_STRINGS = {
     mainTabStories: '📖 לימוד סיפורים',
     mainTabRoleplay: '🗣️ סימולטור שיחות (Roleplay)',
     mainTabTime: '⏳ מכונת הזמן (תרגול זמנים)',
+    mainTabVerbs: '🧪 מעבדת הפעלים החכמה (10/10)',
     rpEyebrow: 'תרגול דיבור מודרך',
     rpTitle: 'סימולטור שיחות — תרגול דיבור מודרך',
     rpDesc: 'בכל שלב הדמות אומרת משפט ביוונית, ואתם מקבלים הנחיה מדויקת מה לומר. אומרים בקול או מקלידים, מקבלים בדיקה חכמה ושני ניסיונות — ואז ממשיכים הלאה.',
@@ -3620,7 +3743,52 @@ const UI_STRINGS = {
     tmDoneRestart: 'התחל סבב חדש',
     tmTrLabel: 'תעתיק',
     tmVerbLabel: 'פועל',
-    tmNoMic: 'הדפדפן לא תומך בזיהוי דיבור — אפשר להקליד.'
+    tmNoMic: 'הדפדפן לא תומך בזיהוי דיבור — אפשר להקליד.',
+    vlEyebrow: 'מעבדת פעלים',
+    vlTitle: 'מעבדת הפעלים החכמה — 24 פעלים, 4 משפחות, 72 צורות',
+    vlDesc: 'בוחרים משפחת שינוי, רואים את הגזע בכחול ואת הסיומת בכתום, ומתרגלים השלמה קצרה עם עוגן זמן וגוף. מנוע SRS חכם מחזיר צורות שסומנו לחיזוק עד לשליטה מלאה.',
+    vlFamiliesTitle: '4 משפחות שינוי',
+    vlFamiliesDesc: 'לחצו על כרטיסייה כדי לסנן. בכל כרטיסייה: החוק, גזע בכחול, סיומת בכתום וכפתור האזנה.',
+    vlShowAll: 'כל 24 הפעלים',
+    vlListen: 'האזנה',
+    vlModeLabel: 'סוג אימון',
+    vlModeNormal: 'אימון רגיל',
+    vlModeChain: 'מצב שרשרת זמן',
+    vlMastery: 'שולט ב-{done} מתוך {total} צורות',
+    vlCounter: 'תרגיל {n}',
+    vlTensePresent: 'עכשיו · הווה',
+    vlTensePast: 'אתמול · עבר',
+    vlTenseFuture: 'מחר · עתיד',
+    vlTensePresentShort: 'הווה',
+    vlTensePastShort: 'עבר',
+    vlTenseFutureShort: 'עתיד',
+    vlChainHint: 'שרשרת: מחר → עכשיו → אתמול',
+    vlPromptLabel: 'השלימו את הצורה הנכונה:',
+    vlTypePh: 'הקלידו או אמרו את הצורה ביוונית…',
+    vlCheck: 'בדוק תשובה',
+    vlHintBtn: '💡 רמז',
+    vlShowAnswer: '👁 הצג תשובה',
+    vlNext: 'המשך',
+    vlCorrect: '✅ מעולה! הצורה נכונה.',
+    vlWrong: 'עוד לא. נסו שוב — שימו לב לגזע ולסיומת.',
+    vlAnswerWas: 'התשובה הנכונה:',
+    vlAnswerTitle: 'הצורה הנכונה',
+    vlHeard: 'המיקרופון שמע:',
+    vlHint: 'רמז:',
+    vlHintText: 'הצורה מתחילה ב־{root}… ויש בה {n} אותיות.',
+    vlHintFamily: 'חוק המשפחה: {rule}',
+    vlNoMic: 'אין תמיכה במיקרופון בדפדפן הזה — הקלידו את הצורה.',
+    vlListening: 'מקשיב… אמרו את הצורה',
+    vlMicAria: 'אמרו את הצורה ביוונית',
+    vlSpeakAnswer: '🔊 השמע את המשפט',
+    vlDriveStart: '🚗 תרגל פעלים לחיזוק בנסיעה',
+    vlDriveHint: 'מריץ את הצורות שסומנו לחיזוק בלולאה קולית אוטומטית.',
+    vlDriveNone: 'אין עדיין צורות מסומנות לחיזוק. טעו או בקשו רמז בתרגול, ואז נסו שוב.',
+    vlDriveStatus: 'חיזוק פעלים — צורה {i} מתוך {n}',
+    vlDriveDone: 'סבב חיזוק הפעלים הסתיים. כל הכבוד!',
+    vlDriveStopped: 'תרגול הפעלים בנסיעה הופסק.',
+    vlDriveInstruction: 'תגידו ביוונית את הפועל {verb} בזמן {tense}, גוף {person}.',
+    vlTypeFirst: 'הקלידו או אמרו קודם את הצורה.'
   },
   en: {
     skip: 'Skip to content',
@@ -3828,6 +3996,7 @@ const UI_STRINGS = {
     mainTabStories: '📖 Story learning',
     mainTabRoleplay: '🗣️ Roleplay simulator',
     mainTabTime: '⏳ Time machine (tense practice)',
+    mainTabVerbs: '🧪 Smart Verb Lab (10/10)',
     rpEyebrow: 'Guided speaking drill',
     rpTitle: 'Conversation simulator — guided speaking drill',
     rpDesc: 'At every step the character says a Greek line, and you get a clear instruction for the exact sentence to say. Answer by voice or typing, get a smart check and two attempts — then move on.',
@@ -3918,7 +4087,52 @@ const UI_STRINGS = {
     tmDoneRestart: 'Start a new round',
     tmTrLabel: 'Transliteration',
     tmVerbLabel: 'Verb',
-    tmNoMic: 'This browser does not support speech recognition — you can type.'
+    tmNoMic: 'This browser does not support speech recognition — you can type.',
+    vlEyebrow: 'Verb lab',
+    vlTitle: 'Smart Verb Lab — 24 verbs, 4 families, 72 forms',
+    vlDesc: 'Choose a change family, see the stem in blue and the ending in orange, and practise a short completion with a time anchor and a person. A smart SRS engine brings every form marked for reinforcement back until you master it.',
+    vlFamiliesTitle: '4 change families',
+    vlFamiliesDesc: 'Click a card to filter. Every card shows the rule, the stem in blue, the ending in orange, and a listen button.',
+    vlShowAll: 'All 24 verbs',
+    vlListen: 'Listen',
+    vlModeLabel: 'Practice mode',
+    vlModeNormal: 'Regular practice',
+    vlModeChain: 'Time chain mode',
+    vlMastery: 'Mastering {done} of {total} forms',
+    vlCounter: 'Exercise {n}',
+    vlTensePresent: 'Now · Present',
+    vlTensePast: 'Yesterday · Past',
+    vlTenseFuture: 'Tomorrow · Future',
+    vlTensePresentShort: 'Present',
+    vlTensePastShort: 'Past',
+    vlTenseFutureShort: 'Future',
+    vlChainHint: 'Chain: tomorrow → now → yesterday',
+    vlPromptLabel: 'Complete with the correct form:',
+    vlTypePh: 'Type or say the form in Greek…',
+    vlCheck: 'Check answer',
+    vlHintBtn: '💡 Hint',
+    vlShowAnswer: '👁 Show answer',
+    vlNext: 'Next',
+    vlCorrect: '✅ Excellent! That is the correct form.',
+    vlWrong: 'Not yet. Try again — check the stem and the ending.',
+    vlAnswerWas: 'The correct answer:',
+    vlAnswerTitle: 'The correct form',
+    vlHeard: 'The microphone heard:',
+    vlHint: 'Hint:',
+    vlHintText: 'The form starts with {root}… and has {n} letters.',
+    vlHintFamily: 'Family rule: {rule}',
+    vlNoMic: 'No microphone support in this browser — type the form.',
+    vlListening: 'Listening… say the form',
+    vlMicAria: 'Say the form in Greek',
+    vlSpeakAnswer: '🔊 Hear the sentence',
+    vlDriveStart: '🚗 Practise weak verbs while driving',
+    vlDriveHint: 'Runs the forms marked for reinforcement in an automatic audio loop.',
+    vlDriveNone: 'No forms are marked for reinforcement yet. Make a mistake or ask for a hint in practice, then try again.',
+    vlDriveStatus: 'Verb reinforcement — form {i} of {n}',
+    vlDriveDone: 'The verb reinforcement round is complete. Well done!',
+    vlDriveStopped: 'Driving verb practice stopped.',
+    vlDriveInstruction: 'Say in Greek the verb {verb} in {tense}, person {person}.',
+    vlTypeFirst: 'Type or say the form first.'
   }
 };
 
@@ -3959,6 +4173,7 @@ function setLang(lang, opts = {}) {
   updateLibraryCount();
   renderRoleplay();
   renderTime();
+  renderVerbLab();
   if (state.story) {
     state.quiet = true;
     state.retell.resultHtml = '';
@@ -3995,7 +4210,12 @@ const state = {
   settings: { provider: 'openai', key: '', model: '', ttsVoice: 'nova', greekVoice: '' },
   custom: [],
   drill: { scenario: null, step: 0, attempts: 0, showAnswer: false, showTr: false, done: false, readyNext: false, history: [], pending: null, feedback: null, missing: [] },
-  time: { mode: 'mixed', queue: [], i: 0, attempts: 0, showAnswer: false, readyNext: false, feedback: null, missing: [], correct: 0, answered: 0, done: false, pending: null }
+  time: { mode: 'mixed', queue: [], i: 0, attempts: 0, showAnswer: false, readyNext: false, feedback: null, missing: [], correct: 0, answered: 0, done: false, pending: null },
+  verbLab: {
+    started: false, family: 's', mode: 'normal', step: 0, srs: {}, currentKey: null, chain: [], chainIndex: -1,
+    attempts: 0, showAnswer: false, readyNext: false, hintUsed: false, feedback: null, heard: '', options: [],
+    drive: { active: false, runId: 0, sleepTimer: null, sleepResolve: null, wakeLock: null }
+  }
 };
 
 const STOPWORDS = new Set(['ο', 'η', 'το', 'οι', 'τα', 'τον', 'την', 'τη', 'τους', 'τις', 'ενα', 'εναν', 'μια', 'και', 'σε', 'στο', 'στη', 'στην', 'στον', 'στις', 'στους', 'με', 'για', 'απο', 'να', 'θα', 'δεν', 'μου', 'σου', 'του', 'της', 'μας', 'σας', 'ειναι', 'ειμαι', 'εισαι', 'εχει', 'εχω', 'αυτο', 'αυτη', 'αυτος', 'ολα', 'ολοι']);
@@ -5987,7 +6207,7 @@ function bindEvents() {
   $('#drillChange').addEventListener('click', drillChange);
   $('#drillNext').addEventListener('click', drillAdvance);
   $('#drivingStart').addEventListener('click', handsFreeStart);
-  $('#drivingStop').addEventListener('click', () => handsFreeStop());
+  $('#drivingStop').addEventListener('click', () => { vlDriveStop(); handsFreeStop(); });
   $('#drillInput').addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
@@ -6007,6 +6227,22 @@ function bindEvents() {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       tmCheck();
+    }
+  });
+
+  const vlPanel = $('#panel-verbs');
+  if (vlPanel) vlPanel.addEventListener('click', onVerbLabClick);
+  $('#vlCheck').addEventListener('click', vlCheck);
+  $('#vlMicBtn').addEventListener('click', toggleVerbLabMic);
+  $('#vlHintBtn').addEventListener('click', vlHint);
+  $('#vlShowAnswer').addEventListener('click', vlReveal);
+  $('#vlNext').addEventListener('click', vlAdvance);
+  $('#vlAllFamilies').addEventListener('click', () => vlSetFamily('all'));
+  $('#vlDriveStart').addEventListener('click', vlStartDriving);
+  $('#vlInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      vlCheck();
     }
   });
 
@@ -6226,6 +6462,112 @@ const TIME_EXERCISES = [
   });
   return x;
 });
+
+/* =========================================================
+   smart verb lab — 24 verbs · 4 families · 72 forms
+   ========================================================= */
+const VL_PERSONS = {
+  ego: { el: 'εγώ', he: 'אני', en: 'I' },
+  esy: { el: 'εσύ', he: 'אתה', en: 'you' },
+  autos: { el: 'αυτός', he: 'הוא', en: 'he' },
+  emeis: { el: 'εμείς', he: 'אנחנו', en: 'we' },
+  eseis: { el: 'εσείς', he: 'אתם', en: 'you' },
+  autoi: { el: 'αυτοί', he: 'הם', en: 'they' }
+};
+
+const VL_ANCHORS = {
+  present: { el: 'Τώρα', he: 'עכשיו', en: 'Now' },
+  past: { el: 'Χθες', he: 'אתמול', en: 'Yesterday' },
+  future: { el: 'Αύριο', he: 'מחר', en: 'Tomorrow' }
+};
+
+const VL_FAMILIES = [
+  {
+    id: 's',
+    titleHe: 'משפחת ה־Σ (־σα)',
+    titleEn: 'The Σ family (-σα)',
+    descHe: 'הגזע נשאר יציב, ובניין העבר מוסיף סיומת שמתחילה ב־σ: αγόρασα, έκλεισα, μίλησα. הסיומת משתנה לפי הגוף: σα / σες / σε / σαμε / σατε / σαν.',
+    descEn: 'The stem stays stable, and the past adds an ending that starts with σ: αγόρασα, έκλεισα, μίλησα. The ending changes by person: σα / σες / σε / σαμε / σατε / σαν.',
+    examples: [
+      { text: 'αγοράζω', root: 'αγοράζ', end: 'ω' },
+      { text: 'αγόρασα', root: 'αγόρα', end: 'σα' }
+    ]
+  },
+  {
+    id: 'p',
+    titleHe: 'משפחת ה־Ψ (־ψα)',
+    titleEn: 'The Ψ family (-ψα)',
+    descHe: 'כשהגזע מסתיים בצליל π / β / φ / εύ, העבר הופך אותו ל־ψ ומוסיף את סיומת העבר: δουλεύω → δούλεψα, γράφω → έγραψα.',
+    descEn: 'When the stem ends in a π / β / φ / εύ sound, the past turns it into ψ and adds the past ending: δουλεύω → δούλεψα, γράφω → έγραψα.',
+    examples: [
+      { text: 'δουλεύω', root: 'δουλεύ', end: 'ω' },
+      { text: 'δούλεψα', root: 'δούλε', end: 'ψα' }
+    ]
+  },
+  {
+    id: 'x',
+    titleHe: 'משפחת ה־Ξ (־ξα)',
+    titleEn: 'The Ξ family (-ξα)',
+    descHe: 'כשהגזע מסתיים בצליל κ / γ / χ / σσ, העבר הופך אותו ל־ξ ומוסיף את סיומת העבר: ανοίγω → άνοιξα, φτιάχνω → έφτιαξα.',
+    descEn: 'When the stem ends in a κ / γ / χ / σσ sound, the past turns it into ξ and adds the past ending: ανοίγω → άνοιξα, φτιάχνω → έφτιαξα.',
+    examples: [
+      { text: 'ανοίγω', root: 'ανοίγ', end: 'ω' },
+      { text: 'άνοιξα', root: 'άνοι', end: 'ξα' }
+    ]
+  },
+  {
+    id: 'irr',
+    titleHe: 'החריגים החיוניים',
+    titleEn: 'Essential irregulars',
+    descHe: 'אין כאן סיומת אחידה. כל פועל שומר על צורה משלו, ולכן לומדים כל אחת מהן בנפרד: πίνω → ήπια → θα πιω.',
+    descEn: 'There is no single ending here. Each verb keeps its own form, so learn each one separately: πίνω → ήπια → θα πιω.',
+    examples: [
+      { text: 'πίνω', root: 'πίν', end: 'ω' },
+      { text: 'ήπια', root: 'ήπι', end: 'α' },
+      { text: 'θα πιω', root: 'θα πι', end: 'ω' }
+    ]
+  }
+];
+
+const VL_VERBS = [
+  { id: 'agorazo', lemma: 'αγοράζω', family: 's', person: 'ego', he: 'לקנות', en: 'buy', obj: { el: 'ψωμί', he: 'לחם', en: 'bread' }, forms: { present: 'αγοράζω', past: 'αγόρασα', future: 'θα αγοράσω' } },
+  { id: 'plirono', lemma: 'πληρώνω', family: 's', person: 'esy', he: 'לשלם', en: 'pay', obj: { el: 'τον λογαριασμό', he: 'את החשבון', en: 'the bill' }, forms: { present: 'πληρώνεις', past: 'πλήρωσες', future: 'θα πληρώσεις' } },
+  { id: 'diavazo', lemma: 'διαβάζω', family: 's', person: 'autos', he: 'לקרוא', en: 'read', obj: { el: 'ένα βιβλίο', he: 'ספר', en: 'a book' }, forms: { present: 'διαβάζει', past: 'διάβασε', future: 'θα διαβάσει' } },
+  { id: 'archizo', lemma: 'αρχίζω', family: 's', person: 'emeis', he: 'להתחיל', en: 'start', obj: { el: 'δουλειά', he: 'עבודה', en: 'work' }, forms: { present: 'αρχίζουμε', past: 'αρχίσαμε', future: 'θα αρχίσουμε' } },
+  { id: 'klino', lemma: 'κλείνω', family: 's', person: 'eseis', he: 'לסגור', en: 'close', obj: { el: 'το μαγαζί', he: 'את החנות', en: 'the shop' }, forms: { present: 'κλείνετε', past: 'κλείσατε', future: 'θα κλείσετε' } },
+  { id: 'milao', lemma: 'μιλάω', family: 's', person: 'autoi', he: 'לדבר', en: 'speak', obj: { el: 'ελληνικά', he: 'יוונית', en: 'Greek' }, forms: { present: 'μιλάνε', past: 'μίλησαν', future: 'θα μιλήσουν' } },
+
+  { id: 'grafo', lemma: 'γράφω', family: 'p', person: 'ego', he: 'לכתוב', en: 'write', obj: { el: 'ένα γράμμα', he: 'מכתב', en: 'a letter' }, forms: { present: 'γράφω', past: 'έγραψα', future: 'θα γράψω' } },
+  { id: 'douleuo', lemma: 'δουλεύω', family: 'p', person: 'esy', he: 'לעבוד', en: 'work', obj: { el: 'πολύ', he: 'הרבה', en: 'a lot' }, forms: { present: 'δουλεύεις', past: 'δούλεψες', future: 'θα δουλέψεις' } },
+  { id: 'mageirevo', lemma: 'μαγειρεύω', family: 'p', person: 'autos', he: 'לבשל', en: 'cook', obj: { el: 'φαγητό', he: 'אוכל', en: 'food' }, forms: { present: 'μαγειρεύει', past: 'μαγείρεψε', future: 'θα μαγειρέψει' } },
+  { id: 'taxidevo', lemma: 'ταξιδεύω', family: 'p', person: 'emeis', he: 'לטייל', en: 'travel', obj: { el: 'στην Κρήτη', he: 'לכרתים', en: 'to Crete' }, forms: { present: 'ταξιδεύουμε', past: 'ταξιδέψαμε', future: 'θα ταξιδέψουμε' } },
+  { id: 'epistrefo', lemma: 'επιστρέφω', family: 'p', person: 'eseis', he: 'לחזור', en: 'return', obj: { el: 'σπίτι', he: 'הביתה', en: 'home' }, forms: { present: 'επιστρέφετε', past: 'επιστρέψατε', future: 'θα επιστρέψετε' } },
+  { id: 'kovo', lemma: 'κόβω', family: 'p', person: 'autoi', he: 'לחתוך', en: 'cut', obj: { el: 'το ψωμί', he: 'את הלחם', en: 'the bread' }, forms: { present: 'κόβουν', past: 'έκοψαν', future: 'θα κόψουν' } },
+
+  { id: 'anoigo', lemma: 'ανοίγω', family: 'x', person: 'ego', he: 'לפתוח', en: 'open', obj: { el: 'το παράθυρο', he: 'את החלון', en: 'the window' }, forms: { present: 'ανοίγω', past: 'άνοιξα', future: 'θα ανοίξω' } },
+  { id: 'ftiachno', lemma: 'φτιάχνω', family: 'x', person: 'esy', he: 'להכין', en: 'make', obj: { el: 'καφέ', he: 'קפה', en: 'coffee' }, forms: { present: 'φτιάχνεις', past: 'έφτιαξες', future: 'θα φτιάξεις' } },
+  { id: 'prosecho', lemma: 'προσέχω', family: 'x', person: 'autos', he: 'לשים לב', en: 'pay attention', obj: { el: 'τον δρόμο', he: 'לדרך', en: 'to the road' }, forms: { present: 'προσέχει', past: 'πρόσεξε', future: 'θα προσέξει' } },
+  { id: 'allazo', lemma: 'αλλάζω', family: 'x', person: 'emeis', he: 'לשנות', en: 'change', obj: { el: 'σχέδιο', he: 'תוכנית', en: 'a plan' }, forms: { present: 'αλλάζουμε', past: 'αλλάξαμε', future: 'θα αλλάξουμε' } },
+  { id: 'dialego', lemma: 'διαλέγω', family: 'x', person: 'eseis', he: 'לבחור', en: 'choose', obj: { el: 'γλυκό', he: 'קינוח', en: 'dessert' }, forms: { present: 'διαλέγετε', past: 'διαλέξατε', future: 'θα διαλέξετε' } },
+  { id: 'psachno', lemma: 'ψάχνω', family: 'x', person: 'autoi', he: 'לחפש', en: 'search', obj: { el: 'τα κλειδιά', he: 'את המפתחות', en: 'the keys' }, forms: { present: 'ψάχνουν', past: 'έψαξαν', future: 'θα ψάξουν' } },
+
+  { id: 'pao', lemma: 'πάω', family: 'irr', person: 'ego', he: 'ללכת', en: 'go', obj: { el: 'σπίτι', he: 'הביתה', en: 'home' }, forms: { present: 'πάω', past: 'πήγα', future: 'θα πάω' } },
+  { id: 'troo', lemma: 'τρώω', family: 'irr', person: 'esy', he: 'לאכול', en: 'eat', obj: { el: 'ψωμί', he: 'לחם', en: 'bread' }, forms: { present: 'τρως', past: 'έφαγες', future: 'θα φας' } },
+  { id: 'pino', lemma: 'πίνω', family: 'irr', person: 'autos', he: 'לשתות', en: 'drink', obj: { el: 'καφέ', he: 'קפה', en: 'coffee' }, forms: { present: 'πίνει', past: 'ήπιε', future: 'θα πιει' } },
+  { id: 'leo', lemma: 'λέω', family: 'irr', person: 'emeis', he: 'להגיד', en: 'say', obj: { el: 'την αλήθεια', he: 'את האמת', en: 'the truth' }, forms: { present: 'λέμε', past: 'είπαμε', future: 'θα πούμε' } },
+  { id: 'vlepo', lemma: 'βλέπω', family: 'irr', person: 'eseis', he: 'לראות', en: 'see', obj: { el: 'τη θάλασσα', he: 'את הים', en: 'the sea' }, forms: { present: 'βλέπετε', past: 'είδατε', future: 'θα δείτε' } },
+  { id: 'erchomai', lemma: 'έρχομαι', family: 'irr', person: 'autoi', he: 'לבוא', en: 'come', obj: { el: 'σπίτι', he: 'הביתה', en: 'home' }, forms: { present: 'έρχονται', past: 'ήρθαν', future: 'θα έρθουν' } }
+];
+
+const VL_ITEMS = VL_VERBS.flatMap((verb) => ['future', 'present', 'past'].map((tense) => ({
+  key: verb.id + '|' + verb.person + '|' + tense,
+  verb,
+  person: verb.person,
+  tense,
+  form: verb.forms[tense],
+  anchor: VL_ANCHORS[tense]
+})));
+
 
 const DRILL_SCENARIOS = [
   {
@@ -8422,6 +8764,7 @@ async function handsFreeStart() {
   const sc = state.drill.scenario;
   if (!sc) return;
   handsFreeStop(true);
+  vlDriveStop(true);
   stopRoleplayMic();
   cancelAllSpeech();
 
@@ -8601,7 +8944,7 @@ function renderDrill() {
   const active = !!d.scenario;
   picker.hidden = active;
   card.hidden = !active;
-  const hf = handsFree.active && active;
+  const hf = (handsFree.active && active) || !!(state.verbLab && state.verbLab.drive.active);
   const bar = $('#drivingBar');
   if (bar) bar.hidden = !hf;
   const startWrap = $('#drivingStartWrap');
@@ -9311,6 +9654,743 @@ function onTimeClick(e) {
   if (act && act.dataset.tmAct === 'restart') tmRestart();
 }
 
+/* =========================================================
+   smart verb lab — practice, adaptive SRS and driving loop
+   ========================================================= */
+const VL_SRS_KEY = 'tprs-greek-verb-lab-v1';
+let vlRecog = null;
+let vlListening = false;
+
+function vlLoadSRS() {
+  try {
+    const raw = localStorage.getItem(VL_SRS_KEY);
+    if (!raw) return {};
+    const d = JSON.parse(raw);
+    return d && typeof d === 'object' ? d : {};
+  } catch (e) { return {}; }
+}
+
+function vlSaveSRS() {
+  const st = state.verbLab;
+  try {
+    localStorage.setItem(VL_SRS_KEY, JSON.stringify({ srs: st.srs || {}, step: st.step || 0 }));
+  } catch (e) { /* storage unavailable */ }
+}
+
+function vlShuffle(arr) {
+  return (arr || []).slice().sort(() => Math.random() - 0.5);
+}
+
+function vlItemByKey(key) {
+  return VL_ITEMS.find((it) => it.key === key) || null;
+}
+
+function vlCurrentItem() {
+  return vlItemByKey(state.verbLab.currentKey);
+}
+
+function vlFamily(id) {
+  return VL_FAMILIES.find((f) => f.id === id) || null;
+}
+
+function vlFamilyTitle(fam) {
+  if (!fam) return '';
+  return state.lang === 'en' ? fam.titleEn : fam.titleHe;
+}
+
+function vlFamilyRule(fam) {
+  if (!fam) return '';
+  return state.lang === 'en' ? fam.descEn : fam.descHe;
+}
+
+function vlPerson(item) {
+  return VL_PERSONS[item.person] || VL_PERSONS.ego;
+}
+
+function vlTenseKey(tense) {
+  return tense === 'past' ? 'vlTensePast' : tense === 'future' ? 'vlTenseFuture' : 'vlTensePresent';
+}
+
+function vlTenseShortKey(tense) {
+  return tense === 'past' ? 'vlTensePastShort' : tense === 'future' ? 'vlTenseFutureShort' : 'vlTensePresentShort';
+}
+
+function vlMarkForm(text, root, end) {
+  const raw = String(text || '');
+  if (root && end && raw === root + end) {
+    return `<span class="vl-root">${esc(root)}</span><span class="vl-end">${esc(end)}</span>`;
+  }
+  return esc(raw);
+}
+
+function vlSentenceHTML(item) {
+  const p = vlPerson(item);
+  return `${esc(item.anchor.el)} ${esc(p.el)} <span class="vl-blank">_____</span> ${esc(item.verb.obj.el)}.`;
+}
+
+function vlFullSentence(item) {
+  const p = vlPerson(item);
+  return `${item.anchor.el} ${p.el} ${item.form} ${item.verb.obj.el}.`;
+}
+
+function vlPromptSpeech(item) {
+  const p = vlPerson(item);
+  return `${item.anchor.el} ${p.el} … ${item.verb.obj.el}.`;
+}
+
+function vlFullSentenceHTML(item) {
+  const full = vlFullSentence(item);
+  const idx = full.indexOf(item.form);
+  if (idx < 0) return esc(full);
+  return esc(full.slice(0, idx)) + '<mark>' + esc(item.form) + '</mark>' + esc(full.slice(idx + item.form.length));
+}
+
+function vlTranslationHTML(item) {
+  const p = vlPerson(item);
+  const he = `<div class="vl-he" dir="rtl">${esc(item.anchor.he)} ${esc(p.he)} _____ ${esc(item.verb.obj.he)}.</div>`;
+  const en = `<div class="vl-en" dir="ltr">${esc(item.anchor.en)} ${esc(p.en)} _____ ${esc(item.verb.obj.en)}.</div>`;
+  return state.lang === 'en' ? en + he : he + en;
+}
+
+function vlBuildOptions(item) {
+  const seen = new Set([norm(item.form)]);
+  const out = [];
+  const groups = [
+    VL_ITEMS.filter((x) => x.key !== item.key && x.tense === item.tense && x.person === item.person),
+    VL_ITEMS.filter((x) => x.key !== item.key && x.tense === item.tense),
+    VL_ITEMS.filter((x) => x.key !== item.key)
+  ];
+  for (const group of groups) {
+    for (const x of vlShuffle(group)) {
+      if (out.length >= 3) break;
+      const n = norm(x.form);
+      if (!n || seen.has(n)) continue;
+      seen.add(n);
+      out.push(x.form);
+    }
+    if (out.length >= 3) break;
+  }
+  return vlShuffle([item.form, ...out]);
+}
+
+function vlSetCurrent(item) {
+  const st = state.verbLab;
+  st.currentKey = item.key;
+  st.options = vlBuildOptions(item);
+  const input = $('#vlInput');
+  if (input) { input.value = ''; input.disabled = false; }
+  const tr = $('#vlTranscript');
+  if (tr) { tr.textContent = ''; tr.classList.remove('is-interim'); }
+}
+
+function vlPickNextItem() {
+  const st = state.verbLab;
+  const all = st.family === 'all' ? VL_ITEMS : VL_ITEMS.filter((it) => it.verb.family === st.family);
+  const recOf = (it) => st.srs[it.key] || null;
+  let pool = all.filter((it) => {
+    const r = recOf(it);
+    return r && r.boost && (r.due || 0) <= st.step;
+  });
+  if (!pool.length) {
+    const unseen = all.filter((it) => !recOf(it));
+    pool = unseen.length ? unseen : all.filter((it) => {
+      const r = recOf(it);
+      return !r || (r.streak || 0) < 2;
+    });
+  }
+  if (!pool.length) pool = all;
+  const noCurrent = pool.filter((it) => it.key !== st.currentKey);
+  const bag = noCurrent.length ? noCurrent : pool;
+  return bag[Math.floor(Math.random() * bag.length)] || VL_ITEMS[0];
+}
+
+function vlNext() {
+  const st = state.verbLab;
+  st.step = (Number(st.step) || 0) + 1;
+  st.attempts = 0;
+  st.showAnswer = false;
+  st.readyNext = false;
+  st.hintUsed = false;
+  st.feedback = null;
+  st.heard = '';
+  if (vlListening) stopVerbLabMic();
+
+  if (st.mode === 'chain' && st.chain && st.chain.length && st.chainIndex >= 0 && st.chainIndex < st.chain.length - 1) {
+    st.chainIndex++;
+    vlSetCurrent(st.chain[st.chainIndex]);
+  } else {
+    const seed = vlPickNextItem();
+    if (st.mode === 'chain') {
+      st.chain = ['future', 'present', 'past']
+        .map((tense) => VL_ITEMS.find((it) => it.verb.id === seed.verb.id && it.tense === tense))
+        .filter(Boolean);
+      st.chainIndex = 0;
+      vlSetCurrent(st.chain[0] || seed);
+    } else {
+      st.chain = [];
+      st.chainIndex = -1;
+      vlSetCurrent(seed);
+    }
+  }
+  vlSaveSRS();
+}
+
+function vlSetMode(mode) {
+  const st = state.verbLab;
+  const next = mode === 'chain' ? 'chain' : 'normal';
+  if (st.mode === next) { renderVerbLab(); return; }
+  if (st.drive.active) vlDriveStop(true);
+  st.mode = next;
+  st.chain = [];
+  st.chainIndex = -1;
+  vlNext();
+  renderVerbLab();
+}
+
+function vlSetFamily(family) {
+  const st = state.verbLab;
+  const next = family === 'all' || vlFamily(family) ? family : 'all';
+  if (st.family === next) { renderVerbLab(); return; }
+  if (st.drive.active) vlDriveStop(true);
+  st.family = next;
+  st.chain = [];
+  st.chainIndex = -1;
+  vlNext();
+  renderVerbLab();
+}
+
+function vlMarkBoost(item) {
+  const st = state.verbLab;
+  const rec = st.srs[item.key] || { streak: 0, boost: false, due: 0, seen: 0, misses: 0 };
+  rec.seen = (rec.seen || 0) + 1;
+  rec.streak = 0;
+  rec.boost = true;
+  rec.due = (st.step || 0) + 3;
+  rec.misses = (rec.misses || 0) + 1;
+  st.srs[item.key] = rec;
+  vlSaveSRS();
+  return rec;
+}
+
+function vlMarkSuccess(item) {
+  const st = state.verbLab;
+  const rec = st.srs[item.key] || { streak: 0, boost: false, due: 0, seen: 0, misses: 0 };
+  rec.seen = (rec.seen || 0) + 1;
+  rec.streak = (rec.streak || 0) + 1;
+  if (rec.streak >= 2) { rec.boost = false; rec.due = 0; }
+  st.srs[item.key] = rec;
+  vlSaveSRS();
+  return rec;
+}
+
+function vlMasteredCount() {
+  return VL_ITEMS.filter((it) => {
+    const r = state.verbLab.srs[it.key];
+    return !!r && (r.streak || 0) >= 2 && !r.boost;
+  }).length;
+}
+
+function vlScore(item, said) {
+  const clean = (s) => norm(s).replace(/ς/g, 'σ');
+  const spoken = clean(said);
+  const target = clean(item.form);
+  if (!spoken || !target) return false;
+  const hasTha = /(^|\s)θα(\s|$)/.test(spoken);
+  const targetHasTha = /(^|\s)θα(\s|$)/.test(target);
+  if (!targetHasTha && hasTha) return false;
+  return spoken === target || spoken.includes(target);
+}
+
+function vlSpeakTarget(item) {
+  if (!item) return;
+  cancelAllSpeech();
+  speak(vlFullSentence(item), { rate: 0.9 });
+}
+
+function vlCheck() {
+  const st = state.verbLab;
+  const item = vlCurrentItem();
+  if (!item || st.readyNext) return;
+  if (vlListening) stopVerbLabMic();
+  const input = $('#vlInput');
+  const said = input ? input.value.trim() : '';
+  if (!said) { toast(t('vlTypeFirst')); return; }
+  cancelAllSpeech();
+  st.attempts++;
+  st.heard = said;
+
+  if (vlScore(item, said)) {
+    vlMarkSuccess(item);
+    st.showAnswer = true;
+    st.readyNext = true;
+    st.feedback = {
+      kind: 'ok',
+      html: `<div class="fb-title">${esc(t('vlCorrect'))}</div>
+        <div style="margin-top:5px"><span class="el" dir="ltr">${esc(item.form)}</span></div>`
+    };
+    renderVerbLab();
+    vlSpeakTarget(item);
+    return;
+  }
+
+  vlMarkBoost(item);
+  if (st.attempts >= 2) {
+    st.showAnswer = true;
+    st.readyNext = true;
+    st.feedback = {
+      kind: 'warn',
+      html: `<div class="fb-title">${esc(t('vlAnswerWas'))}</div>
+        <div style="margin-top:5px"><span class="el" dir="ltr">${esc(item.form)}</span></div>
+        <div style="margin-top:5px">${esc(t('vlHeard'))} <b dir="ltr">${esc(said)}</b></div>`
+    };
+    renderVerbLab();
+    vlSpeakTarget(item);
+  } else {
+    st.feedback = {
+      kind: 'bad',
+      html: `<div class="fb-title">${esc(t('vlWrong'))}</div>
+        <div style="margin-top:5px">${esc(t('vlHeard'))} <b dir="ltr">${esc(said)}</b></div>`
+    };
+    renderVerbLab();
+  }
+}
+
+function vlHint() {
+  const st = state.verbLab;
+  const item = vlCurrentItem();
+  if (!item || st.readyNext) return;
+  st.hintUsed = true;
+  vlMarkBoost(item);
+  const fam = vlFamily(item.verb.family);
+  const root = item.form.slice(0, Math.max(1, Math.ceil(item.form.length / 2))).trim();
+  const letters = item.form.replace(/\s/g, '').length;
+  st.feedback = {
+    kind: 'hint',
+    html: `<div class="fb-title">${esc(t('vlHint'))}</div>
+      <div>${esc(t('vlHintText', { root, n: letters }))}</div>
+      <div class="vl-hint-rule">${esc(t('vlHintFamily', { rule: vlFamilyRule(fam) }))}</div>`
+  };
+  renderVerbLab();
+}
+
+function vlReveal() {
+  const st = state.verbLab;
+  const item = vlCurrentItem();
+  if (!item || st.readyNext) return;
+  st.hintUsed = true;
+  vlMarkBoost(item);
+  st.showAnswer = true;
+  st.readyNext = true;
+  st.feedback = {
+    kind: 'warn',
+    html: `<div class="fb-title">${esc(t('vlAnswerWas'))}</div>
+      <div style="margin-top:5px"><span class="el" dir="ltr">${esc(item.form)}</span></div>`
+  };
+  renderVerbLab();
+  vlSpeakTarget(item);
+}
+
+function vlAdvance() {
+  if (!state.verbLab.readyNext) return;
+  cancelAllSpeech();
+  vlNext();
+  renderVerbLab();
+}
+
+function vlAnswerHTML(item) {
+  return `<div class="vl-answer-title">${esc(t('vlAnswerTitle'))}</div>
+    <div class="vl-answer-form el" dir="ltr">${esc(item.form)}</div>
+    <div class="vl-answer-sentence el" dir="ltr">${vlFullSentenceHTML(item)}</div>
+    <div class="vl-answer-tr">${vlTranslationHTML(item)}</div>
+    <button class="btn sm" type="button" data-vl-say="${esc(vlFullSentence(item))}">${esc(t('vlSpeakAnswer'))}</button>`;
+}
+
+function vlChainHTML() {
+  const st = state.verbLab;
+  const labels = [
+    { tense: 'future', key: 'vlTenseFutureShort' },
+    { tense: 'present', key: 'vlTensePresentShort' },
+    { tense: 'past', key: 'vlTensePastShort' }
+  ];
+  return `<span class="vl-chain-hint">${esc(t('vlChainHint'))}</span>` + labels.map((x, i) => {
+    const cls = i === st.chainIndex ? 'is-active' : i < st.chainIndex ? 'is-done' : '';
+    const arrow = i ? '<span class="vl-chain-arrow">→</span>' : '';
+    return `${arrow}<span class="vl-chain-chip ${cls}">${esc(t(x.key))}</span>`;
+  }).join('');
+}
+
+function vlFamilyCardHTML(fam) {
+  const active = state.verbLab.family === fam.id;
+  const count = VL_VERBS.filter((v) => v.family === fam.id).length;
+  const examples = fam.examples.map((ex) => vlMarkForm(ex.text, ex.root, ex.end)).join(' <span style="color:#b3a99a">→</span> ');
+  const say = fam.examples.map((ex) => ex.text).join(', ');
+  return `<div class="vl-family ${active ? 'is-active' : ''}" data-vl-family="${esc(fam.id)}" role="button" tabindex="0">
+    <div class="vl-family-head"><span>${esc(vlFamilyTitle(fam))}</span><span class="vl-family-count">${count}</span></div>
+    <p>${esc(vlFamilyRule(fam))}</p>
+    <div class="vl-example" dir="ltr">${examples}</div>
+    <button class="btn sm" type="button" data-vl-say="${esc(say)}">🔊 ${esc(t('vlListen'))}</button>
+  </div>`;
+}
+
+function renderVerbLab() {
+  const st = state.verbLab;
+  if (!st.started) { vlInit(); return; }
+  const famWrap = $('#vlFamilies');
+  if (famWrap) famWrap.innerHTML = VL_FAMILIES.map(vlFamilyCardHTML).join('');
+  $$('[data-vl-mode]').forEach((b) => b.classList.toggle('is-active', b.dataset.vlMode === st.mode));
+
+  const mastered = vlMasteredCount();
+  const mastery = $('#vlMastery');
+  if (mastery) mastery.textContent = t('vlMastery', { done: mastered, total: VL_ITEMS.length });
+  const bar = $('#vlBar');
+  if (bar) bar.style.width = (VL_ITEMS.length ? (mastered / VL_ITEMS.length * 100) : 0) + '%';
+
+  const driving = !!(st.drive.active || handsFree.active);
+  const driveBar = $('#drivingBar');
+  if (driveBar) driveBar.hidden = !driving;
+  const driveWrap = $('#vlDriveWrap');
+  if (driveWrap) driveWrap.hidden = driving;
+  document.body.classList.toggle('driving-on', driving);
+
+  const chain = $('#vlChain');
+  if (chain) {
+    chain.hidden = st.mode !== 'chain';
+    if (st.mode === 'chain') chain.innerHTML = vlChainHTML();
+  }
+
+  const item = vlCurrentItem();
+  if (!item) return;
+  const fam = vlFamily(item.verb.family);
+  const p = vlPerson(item);
+  const counter = $('#vlCounter');
+  if (counter) counter.textContent = `${t('vlCounter', { n: st.step })} · ${vlFamilyTitle(fam)}`;
+  const title = $('#vlVerbTitle');
+  if (title) {
+    const verbMeaning = state.lang === 'en' ? item.verb.en : item.verb.he;
+    title.innerHTML = `<span class="el" dir="ltr">${esc(item.verb.lemma)}</span> — ${esc(verbMeaning)}`;
+  }
+  const tenseLabel = $('#vlTenseLabel');
+  if (tenseLabel) tenseLabel.textContent = `${t(vlTenseKey(item.tense))} · ${t('vlPromptLabel')}`;
+  const sentence = $('#vlSentence');
+  if (sentence) sentence.innerHTML = vlSentenceHTML(item);
+  const translation = $('#vlTranslation');
+  if (translation) translation.innerHTML = vlTranslationHTML(item);
+
+  const opts = $('#vlOptions');
+  if (opts) {
+    opts.hidden = st.readyNext || st.showAnswer;
+    opts.innerHTML = opts.hidden ? '' : st.options.map((f) =>
+      `<button class="vl-option" type="button" data-vl-answer="${esc(f)}" dir="ltr">${esc(f)}</button>`
+    ).join('');
+  }
+
+  const input = $('#vlInput');
+  if (input) input.disabled = st.readyNext;
+  const check = $('#vlCheck');
+  if (check) check.disabled = st.readyNext;
+  const mic = $('#vlMicBtn');
+  if (mic) {
+    mic.disabled = st.readyNext || !SR;
+    mic.classList.toggle('is-listening', vlListening);
+  }
+  const hintBtn = $('#vlHintBtn');
+  if (hintBtn) hintBtn.hidden = st.readyNext;
+  const showAnswer = $('#vlShowAnswer');
+  if (showAnswer) showAnswer.hidden = st.readyNext;
+  const next = $('#vlNext');
+  if (next) next.hidden = !st.readyNext;
+
+  const feedback = $('#vlFeedback');
+  if (feedback) {
+    feedback.className = st.feedback ? `feedback ${st.feedback.kind} show` : 'feedback';
+    feedback.innerHTML = st.feedback ? st.feedback.html : '';
+  }
+  const answer = $('#vlAnswer');
+  if (answer) {
+    answer.hidden = !st.showAnswer;
+    answer.innerHTML = st.showAnswer ? vlAnswerHTML(item) : '';
+  }
+}
+
+function onVerbLabClick(e) {
+  const say = e.target.closest('[data-vl-say]');
+  if (say) { speak(say.dataset.vlSay, { rate: 0.9 }); return; }
+  const fam = e.target.closest('[data-vl-family]');
+  if (fam) { vlSetFamily(fam.dataset.vlFamily); return; }
+  const mode = e.target.closest('[data-vl-mode]');
+  if (mode) { vlSetMode(mode.dataset.vlMode); return; }
+  const option = e.target.closest('[data-vl-answer]');
+  if (option) {
+    const input = $('#vlInput');
+    if (input) input.value = option.dataset.vlAnswer;
+    vlCheck();
+  }
+}
+
+function vlCommitSpeech(txt) {
+  const input = $('#vlInput');
+  if (!input) return;
+  const merged = mergeTranscript(input.value, txt);
+  if (merged === null) return;
+  input.value = merged;
+}
+
+function startVerbLabRecognition() {
+  if (!SR || !vlListening) return;
+  vlRecog = new SR();
+  vlRecog.lang = 'el-GR';
+  vlRecog.interimResults = true;
+  vlRecog.continuous = false;
+  vlRecog.maxAlternatives = 1;
+  let gotFinal = false;
+  const tr = $('#vlTranscript');
+
+  vlRecog.onresult = (ev) => {
+    let interim = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const r = ev.results[i];
+      const txt = r[0] ? r[0].transcript : '';
+      if (r.isFinal) {
+        if (!gotFinal) { gotFinal = true; vlCommitSpeech(txt); }
+      } else {
+        interim += txt + ' ';
+      }
+    }
+    if (tr) {
+      tr.textContent = interim.trim();
+      tr.classList.toggle('is-interim', !!interim.trim());
+    }
+    if (gotFinal) {
+      vlListening = false;
+      try { vlRecog && vlRecog.stop(); } catch (e) { /* noop */ }
+      stopVerbLabMicUI();
+      vlCheck();
+    }
+  };
+
+  vlRecog.onerror = (ev) => {
+    const err = ev.error;
+    if (err === 'no-speech' || err === 'aborted') {
+      if (err === 'no-speech' && tr) tr.textContent = t('micNoSpeech');
+      return;
+    }
+    if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'audio-capture') {
+      stopVerbLabMic();
+      toast(err === 'audio-capture' ? t('micStartFail') : t('micDenied'), 'error');
+    } else if (err === 'network') {
+      stopVerbLabMic();
+      toast(t('micNetwork'), 'error');
+    }
+  };
+
+  vlRecog.onend = () => {
+    if (vlListening && !gotFinal) stopVerbLabMicUI();
+  };
+
+  try { vlRecog.start(); } catch (e) {
+    vlListening = false;
+    stopVerbLabMicUI();
+    toast(t('micStartFail'), 'error');
+  }
+}
+
+function stopVerbLabMicUI() {
+  const btn = $('#vlMicBtn');
+  if (btn) btn.classList.remove('is-listening');
+  const tr = $('#vlTranscript');
+  if (tr) { tr.textContent = ''; tr.classList.remove('is-interim'); }
+  const input = $('#vlInput');
+  if (input && SR) input.placeholder = t('vlTypePh');
+}
+
+function stopVerbLabMic() {
+  vlListening = false;
+  try { if (vlRecog) vlRecog.stop(); } catch (e) { /* noop */ }
+  vlRecog = null;
+  stopVerbLabMicUI();
+}
+
+function toggleVerbLabMic() {
+  if (!SR) { toast(t('vlNoMic'), 'error'); return; }
+  if (vlListening) { stopVerbLabMic(); return; }
+  const st = state.verbLab;
+  if (st.readyNext) return;
+  cancelAllSpeech();
+  if (listening) { try { recog && recog.stop(); } catch (e) { /* noop */ } }
+  if (retellListening) stopRetellMic();
+  if (drillListening) stopRoleplayMic();
+  if (tmListening) stopTimeMic();
+
+  vlListening = true;
+  const btn = $('#vlMicBtn');
+  if (btn) btn.classList.add('is-listening');
+  const tr = $('#vlTranscript');
+  if (tr) { tr.textContent = ''; tr.classList.add('is-interim'); }
+  const input = $('#vlInput');
+  if (input) input.placeholder = t('vlListening');
+  startVerbLabRecognition();
+}
+
+function vlDriveAlive(runId) {
+  const d = state.verbLab.drive;
+  return !!d && d.active && d.runId === runId;
+}
+
+function vlDriveItems() {
+  return VL_ITEMS.filter((it) => {
+    const r = state.verbLab.srs[it.key];
+    return !!r && !!r.boost;
+  }).sort((a, b) => {
+    const ra = state.verbLab.srs[a.key] || {};
+    const rb = state.verbLab.srs[b.key] || {};
+    return (rb.misses || 0) - (ra.misses || 0);
+  });
+}
+
+function vlHfSpeak(text, lang, rate, runId) {
+  if (!vlDriveAlive(runId)) return Promise.resolve();
+  return speak(text, { lang, rate }).then(() => {});
+}
+
+function vlDriveSetStatus(item, i, total) {
+  const el = $('#drivingStatus');
+  if (!el) return;
+  const tense = t(vlTenseShortKey(item.tense));
+  el.textContent = `${t('vlDriveStatus', { i: i + 1, n: total })} · ${item.verb.lemma} · ${tense}`;
+}
+
+function vlDriveSleep(ms, runId) {
+  return new Promise((resolve) => {
+    const d = state.verbLab.drive;
+    if (!vlDriveAlive(runId)) { resolve(); return; }
+    d.sleepResolve = resolve;
+    d.sleepTimer = setTimeout(() => {
+      d.sleepTimer = null;
+      d.sleepResolve = null;
+      resolve();
+    }, ms);
+  });
+}
+
+function vlDriveWake() {
+  const d = state.verbLab.drive;
+  if (d.sleepTimer) { clearTimeout(d.sleepTimer); d.sleepTimer = null; }
+  const resolve = d.sleepResolve;
+  d.sleepResolve = null;
+  if (resolve) resolve();
+}
+
+async function vlRequestWakeLock(runId) {
+  const d = state.verbLab.drive;
+  try {
+    if (!navigator.wakeLock || d.wakeLock) return;
+    const lock = await navigator.wakeLock.request('screen');
+    if (!vlDriveAlive(runId)) { try { lock.release(); } catch (e) { /* noop */ } return; }
+    d.wakeLock = lock;
+  } catch (e) { /* wake lock unavailable */ }
+}
+
+function vlReleaseWakeLock() {
+  const d = state.verbLab.drive;
+  const lock = d.wakeLock;
+  d.wakeLock = null;
+  if (lock) { try { lock.release(); } catch (e) { /* noop */ } }
+}
+
+async function vlDriveLoop(items, runId) {
+  let completed = false;
+  try {
+    for (let i = 0; i < items.length; i++) {
+      if (!vlDriveAlive(runId)) break;
+      const item = items[i];
+      vlDriveSetStatus(item, i, items.length);
+      await vlHfSpeak(vlPromptSpeech(item), 'el-GR', 0.95, runId);
+      if (!vlDriveAlive(runId)) break;
+
+      const p = vlPerson(item);
+      const verb = state.lang === 'en' ? item.verb.en : item.verb.he;
+      const tense = t(vlTenseShortKey(item.tense));
+      const person = state.lang === 'en' ? p.en : p.he;
+      await vlHfSpeak(t('vlDriveInstruction', { verb, tense, person }), state.lang === 'en' ? 'en-US' : 'he-IL', 1, runId);
+      if (!vlDriveAlive(runId)) break;
+
+      hfBeep();
+      await vlDriveSleep(5000, runId);
+      if (!vlDriveAlive(runId)) break;
+
+      const full = vlFullSentence(item);
+      await vlHfSpeak(full, 'el-GR', 0.75, runId);
+      if (!vlDriveAlive(runId)) break;
+      await vlDriveSleep(3000, runId);
+      if (!vlDriveAlive(runId)) break;
+      await vlHfSpeak(full, 'el-GR', 1, runId);
+      if (!vlDriveAlive(runId)) break;
+      await vlDriveSleep(500, runId);
+    }
+    completed = vlDriveAlive(runId);
+  } finally {
+    if (state.verbLab.drive.runId === runId) {
+      state.verbLab.drive.active = false;
+      vlDriveWake();
+      vlReleaseWakeLock();
+      document.body.classList.remove('driving-on');
+      renderVerbLab();
+      if (completed) {
+        toast(t('vlDriveDone'));
+        hfBeep();
+      }
+    }
+  }
+}
+
+function vlStartDriving() {
+  const st = state.verbLab;
+  const items = vlDriveItems();
+  if (!items.length) { toast(t('vlDriveNone'), 'error'); return; }
+  handsFreeStop(true);
+  stopVerbLabMic();
+  cancelAllSpeech();
+  st.drive.active = true;
+  st.drive.runId++;
+  const runId = st.drive.runId;
+  document.body.classList.add('driving-on');
+  renderVerbLab();
+  unlockAudio();
+  vlRequestWakeLock(runId);
+  vlDriveLoop(items, runId);
+}
+
+function vlDriveStop(silent) {
+  const d = state.verbLab.drive;
+  const wasActive = d.active;
+  d.active = false;
+  d.runId++;
+  vlDriveWake();
+  cancelAllSpeech();
+  vlReleaseWakeLock();
+  if (!handsFree.active) document.body.classList.remove('driving-on');
+  renderVerbLab();
+  if (wasActive && !silent) toast(t('vlDriveStopped'));
+}
+
+document.addEventListener('visibilitychange', () => {
+  const d = state.verbLab.drive;
+  if (d.active && document.visibilityState === 'visible' && !d.wakeLock) vlRequestWakeLock(d.runId);
+});
+
+function vlInit() {
+  const st = state.verbLab;
+  if (st.started) return;
+  const saved = vlLoadSRS();
+  st.srs = saved.srs && typeof saved.srs === 'object' ? saved.srs : {};
+  const step = Number(saved.step);
+  st.step = Number.isFinite(step) && step >= 0 ? step : 0;
+  st.started = true;
+  vlNext();
+  renderVerbLab();
+}
+
+
 /* ---------- main view switching ---------- */
 function syncViewTabs() {
   $$('[data-view-tab]').forEach((b) => {
@@ -9321,7 +10401,7 @@ function syncViewTabs() {
 }
 
 function showView(view) {
-  const v = view === 'roleplay' ? 'roleplay' : view === 'time' ? 'time' : 'stories';
+  const v = view === 'roleplay' ? 'roleplay' : view === 'time' ? 'time' : view === 'verbs' ? 'verbs' : 'stories';
   if (v === state.view) { syncViewTabs(); return; }
   if (v !== 'stories') {
     cancelAllSpeech();
@@ -9334,6 +10414,11 @@ function showView(view) {
   }
   if (state.view === 'time' && v !== 'time') {
     stopTimeMic();
+    cancelAllSpeech();
+  }
+  if (state.view === 'verbs' && v !== 'verbs') {
+    stopVerbLabMic();
+    vlDriveStop(true);
     cancelAllSpeech();
   }
 
@@ -9349,6 +10434,9 @@ function showView(view) {
     $$('.panel').forEach((p) => { p.hidden = p.id !== 'panel-time'; });
     renderTime();
     tmScheduleSpeak(250);
+  } else if (v === 'verbs') {
+    $$('.panel').forEach((p) => { p.hidden = p.id !== 'panel-verbs'; });
+    renderVerbLab();
   } else {
     goStep(state.step);
   }
@@ -9375,6 +10463,7 @@ function init() {
   syncViewTabs();
   renderRoleplay();
   renderTime();
+  vlInit();
 
   if (!micSupported()) {
     const mic = $('#btnMic');
