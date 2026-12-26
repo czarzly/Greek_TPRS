@@ -339,6 +339,18 @@ html[lang="en"] .drill-instruction{text-align:left}
 .miss-chip{display:inline-block;background:#fde8c8;color:#8a5620;border-radius:999px;padding:1px 8px;font-weight:800;font-size:.8rem;margin-inline-start:4px}
 #drillHistory:empty{display:none}
 
+/* ---------- hands-free driving mode ---------- */
+.driving-start-wrap{margin:12px 0 2px}
+.driving-start{display:block;width:100%;border:0;border-radius:18px;padding:16px 18px;background:linear-gradient(150deg,#35836f,#256656);color:#fff;font-size:1.08rem;font-weight:900;letter-spacing:.01em;box-shadow:0 10px 24px rgba(47,122,104,.25)}
+.driving-start:active{transform:translateY(1px)}
+.driving-hint{margin:7px 2px 0;font-size:.8rem;color:var(--muted);text-align:center}
+.driving-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(30,42,50,.96);backdrop-filter:blur(8px);box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+.driving-bar-in{max-width:1060px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.driving-status{color:#eaf4f0;font-size:.86rem;font-weight:700;text-align:center}
+.driving-stop{width:100%;border:0;border-radius:16px;padding:20px 18px;background:#b3261e;color:#fff;font-size:1.3rem;font-weight:900;letter-spacing:.01em;box-shadow:0 8px 20px rgba(179,38,30,.35)}
+.driving-stop:active{transform:translateY(1px)}
+body.driving-on{padding-bottom:170px}
+
 /* ---------- responsive ---------- */
 @media (max-width:760px){
   .grid-2{grid-template-columns:1fr}
@@ -627,6 +639,11 @@ html[lang="en"] .drill-instruction{text-align:left}
         </div>
       </div>
 
+      <div class="driving-start-wrap" id="drivingStartWrap">
+        <button class="driving-start" id="drivingStart" type="button" data-i18n="hfStart">🚗 התחל מצב נהיגה / ללא ידיים (Hands-Free)</button>
+        <p class="driving-hint" data-i18n="hfHint">האפליקציה תקריא את כל המשפטים אוטומטית — בלי לגעת במסך.</p>
+      </div>
+
       <div class="rp-chat" id="drillHistory"></div>
 
       <div class="drill-step">
@@ -744,6 +761,13 @@ html[lang="en"] .drill-instruction{text-align:left}
       <button class="chip" type="button" data-level="A2">A2</button>
     </div>
     <div id="libraryList"></div>
+  </div>
+</div>
+
+<div class="driving-bar" id="drivingBar" role="region" aria-live="polite" hidden>
+  <div class="driving-bar-in">
+    <div class="driving-status" id="drivingStatus">—</div>
+    <button class="driving-stop" id="drivingStop" type="button" data-i18n="hfStop">⏹ עצור מצב נהיגה</button>
   </div>
 </div>
 
@@ -3363,7 +3387,19 @@ const UI_STRINGS = {
     rpMicHint: 'אפשר לענות בקול עם המיקרופון (זיהוי דיבור ביוונית, ללא כפילות מילים) או להקליד. אפשר לחשוף את התשובה הנכונה בכל רגע.',
     rpMicAria: 'לחצו ואמרו את המשפט ביוונית',
     rpListening: 'מקשיב… אמרו את המשפט',
-    rpMicUnsupported: 'הדפדפן לא תומך בזיהוי דיבור — אפשר להקליד.'
+    rpMicUnsupported: 'הדפדפן לא תומך בזיהוי דיבור — אפשר להקליד.',
+    hfStart: '🚗 התחל מצב נהיגה / ללא ידיים (Hands-Free)',
+    hfHint: 'האפליקציה תקריא את כל המשפטים אוטומטית — בלי לגעת במסך.',
+    hfStop: '⏹ עצור מצב נהיגה',
+    hfStatus: 'מצב נהיגה פעיל — שלב {i} מתוך {n}',
+    hfPhaseChar: 'מקריאה את הדמות…',
+    hfPhaseInstruction: 'מקריאה את ההנחיה…',
+    hfPhaseYourTurn: 'תורך: אמרו את המשפט עכשיו',
+    hfPhaseSlow: 'התשובה הנכונה — לאט',
+    hfPhaseRepeat: 'חזרו על המשפט',
+    hfPhaseNormal: 'שוב, במהירות רגילה',
+    hfDone: 'מצב הנהיגה הסתיים. כל הכבוד!',
+    hfStopped: 'מצב הנהיגה הופסק.'
   },
   en: {
     skip: 'Skip to content',
@@ -3600,7 +3636,19 @@ const UI_STRINGS = {
     rpMicHint: 'Answer by voice with the microphone (Greek speech recognition, without duplicated words) or type. You can reveal the correct answer at any moment.',
     rpMicAria: 'Tap and say the sentence in Greek',
     rpListening: 'Listening… say the sentence',
-    rpMicUnsupported: 'This browser does not support speech recognition — you can type.'
+    rpMicUnsupported: 'This browser does not support speech recognition — you can type.',
+    hfStart: '🚗 Start driving mode / Hands-Free',
+    hfHint: 'The app will read all the sentences automatically — no need to touch the screen.',
+    hfStop: '⏹ Stop driving mode',
+    hfStatus: 'Driving mode active — step {i} of {n}',
+    hfPhaseChar: 'Reading the character…',
+    hfPhaseInstruction: 'Reading the instruction…',
+    hfPhaseYourTurn: 'Your turn: say the sentence now',
+    hfPhaseSlow: 'The correct answer — slowly',
+    hfPhaseRepeat: 'Repeat the sentence',
+    hfPhaseNormal: 'Again, at normal speed',
+    hfDone: 'Driving mode finished. Well done!',
+    hfStopped: 'Driving mode stopped.'
   }
 };
 
@@ -3794,6 +3842,22 @@ function greekVoice() {
   if (!list.length) return null;
   return list.find((v) => /^el/i.test(v.lang)) ||
     list.find((v) => /greek|ελλην/i.test(v.name)) ||
+    null;
+}
+
+function voiceForLang(lang) {
+  if (synth) {
+    try {
+      const fresh = synth.getVoices();
+      if (fresh && fresh.length) voices = fresh;
+    } catch (e) { /* noop */ }
+  }
+  const list = voices || [];
+  if (!list.length) return null;
+  const target = String(lang || '').toLowerCase();
+  const prefix = target.split('-')[0];
+  return list.find((v) => String(v.lang || '').toLowerCase() === target) ||
+    list.find((v) => String(v.lang || '').toLowerCase().startsWith(prefix)) ||
     null;
 }
 
@@ -4097,7 +4161,7 @@ function speakBrowser(text, opts = {}) {
     if (!synth || !text) { resolve(); return; }
     const rate = Math.max(0.3, Math.min(1.6, opts.rate || state.rate || 1));
     const lang = opts.lang || 'el-GR';
-    const voice = greekVoice();
+    const voice = /^el/i.test(lang) ? greekVoice() : voiceForLang(lang);
     const clean = String(text);
 
     let done = false;
@@ -5584,6 +5648,8 @@ function bindEvents() {
   $('#drillRestart').addEventListener('click', drillRestart);
   $('#drillChange').addEventListener('click', drillChange);
   $('#drillNext').addEventListener('click', drillAdvance);
+  $('#drivingStart').addEventListener('click', handsFreeStart);
+  $('#drivingStop').addEventListener('click', () => handsFreeStop());
   $('#drillInput').addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
@@ -7773,6 +7839,217 @@ function drillSpeakExpected(slow) {
   speak(step.expect, { rate: slow ? 0.6 : state.rate });
 }
 
+/* ---------- hands-free driving mode ---------- */
+const handsFree = {
+  active: false,
+  runId: 0,
+  step: 0,
+  sleepTimer: null,
+  sleepResolve: null,
+  wakeLock: null
+};
+
+function hfAlive(runId) {
+  return handsFree.active && handsFree.runId === runId;
+}
+
+function hfSetStatus(key, i, n) {
+  const el = $('#drivingStatus');
+  if (!el) return;
+  const base = t('hfStatus', { i: Math.min(i + 1, n), n });
+  el.textContent = base + (key ? ' · ' + t(key) : '');
+}
+
+function hfSleep(ms) {
+  return new Promise((resolve) => {
+    handsFree.sleepResolve = resolve;
+    handsFree.sleepTimer = setTimeout(() => {
+      handsFree.sleepTimer = null;
+      handsFree.sleepResolve = null;
+      resolve();
+    }, ms);
+  });
+}
+
+function hfWake() {
+  const resolve = handsFree.sleepResolve;
+  handsFree.sleepResolve = null;
+  if (handsFree.sleepTimer) {
+    clearTimeout(handsFree.sleepTimer);
+    handsFree.sleepTimer = null;
+  }
+  if (resolve) resolve();
+}
+
+function hfBeep() {
+  try {
+    if (!audioCtx) unlockAudio();
+    if (!audioCtx) return;
+    if (audioCtx.state === 'suspended') {
+      const resumed = audioCtx.resume();
+      if (resumed && resumed.catch) resumed.catch(() => {});
+    }
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const t0 = audioCtx.currentTime;
+    osc.type = 'sine';
+    osc.frequency.value = 880;
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(0.2, t0 + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.18);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(t0);
+    osc.stop(t0 + 0.2);
+  } catch (e) { /* noop */ }
+}
+
+async function hfRequestWakeLock(runId) {
+  try {
+    if (!navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') return false;
+    const lock = await navigator.wakeLock.request('screen');
+    if (!hfAlive(runId)) {
+      try { lock.release(); } catch (e) { /* noop */ }
+      return false;
+    }
+    handsFree.wakeLock = lock;
+    try {
+      lock.addEventListener('release', () => {
+        if (handsFree.wakeLock === lock) handsFree.wakeLock = null;
+      });
+    } catch (e) { /* noop */ }
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function hfReleaseWakeLock() {
+  const lock = handsFree.wakeLock;
+  handsFree.wakeLock = null;
+  if (lock) { try { lock.release(); } catch (e) { /* noop */ } }
+}
+
+function hfSpeak(text, lang, rate, runId) {
+  if (!hfAlive(runId)) return Promise.resolve();
+  return speak(text, { lang, rate }).then(() => {});
+}
+
+async function handsFreeStart() {
+  const sc = state.drill.scenario;
+  if (!sc) return;
+  handsFreeStop(true);
+  stopRoleplayMic();
+  cancelAllSpeech();
+
+  const d = state.drill;
+  d.step = 0;
+  d.attempts = 0;
+  d.showAnswer = false;
+  d.showTr = false;
+  d.done = false;
+  d.readyNext = false;
+  d.history = [];
+  d.pending = null;
+  d.feedback = null;
+  d.missing = [];
+
+  handsFree.active = true;
+  handsFree.step = 0;
+  handsFree.runId++;
+  const runId = handsFree.runId;
+  document.body.classList.add('driving-on');
+  renderDrill();
+  unlockAudio();
+
+  await hfRequestWakeLock(runId);
+  if (!hfAlive(runId)) return;
+
+  let completed = false;
+  try {
+    for (let i = 0; i < sc.steps.length; i++) {
+      if (!hfAlive(runId)) break;
+      handsFree.step = i;
+      d.step = i;
+      d.attempts = 0;
+      d.showAnswer = false;
+      d.readyNext = false;
+      d.feedback = null;
+      d.pending = null;
+      d.missing = [];
+      renderDrill();
+
+      const step = sc.steps[i];
+      hfSetStatus('hfPhaseChar', i, sc.steps.length);
+      await hfSpeak(rpGet(step.char, 'el'), 'el-GR', 1, runId);
+      if (!hfAlive(runId)) break;
+
+      hfSetStatus('hfPhaseInstruction', i, sc.steps.length);
+      const say = state.lang === 'en' ? step.sayEn : step.sayHe;
+      const sayKey = sc.feminine && state.lang === 'he' ? 'rpSayInGreekF' : 'rpSayInGreek';
+      await hfSpeak(t(sayKey, { text: say }), state.lang === 'en' ? 'en-US' : 'he-IL', 1, runId);
+      if (!hfAlive(runId)) break;
+
+      hfSetStatus('hfPhaseYourTurn', i, sc.steps.length);
+      hfBeep();
+      await hfSleep(6000);
+      if (!hfAlive(runId)) break;
+
+      hfSetStatus('hfPhaseSlow', i, sc.steps.length);
+      await hfSpeak(step.expect, 'el-GR', 0.75, runId);
+      if (!hfAlive(runId)) break;
+
+      hfSetStatus('hfPhaseRepeat', i, sc.steps.length);
+      await hfSleep(4000);
+      if (!hfAlive(runId)) break;
+
+      hfSetStatus('hfPhaseNormal', i, sc.steps.length);
+      await hfSpeak(step.expect, 'el-GR', 1, runId);
+      if (!hfAlive(runId)) break;
+
+      await hfSleep(600);
+    }
+    completed = hfAlive(runId);
+  } finally {
+    if (handsFree.runId === runId) {
+      handsFree.active = false;
+      hfReleaseWakeLock();
+      document.body.classList.remove('driving-on');
+      if (completed) {
+        d.step = sc.steps.length;
+        d.done = true;
+        d.readyNext = false;
+        d.feedback = null;
+        handsFree.step = sc.steps.length;
+      }
+      renderDrill();
+      if (completed) {
+        toast(t('hfDone'));
+        hfBeep();
+      }
+    }
+  }
+}
+
+function handsFreeStop(silent) {
+  const wasActive = handsFree.active;
+  handsFree.active = false;
+  handsFree.runId++;
+  hfWake();
+  cancelAllSpeech();
+  hfReleaseWakeLock();
+  handsFree.step = 0;
+  document.body.classList.remove('driving-on');
+  renderDrill();
+  if (wasActive && !silent) toast(t('hfStopped'));
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (handsFree.active && document.visibilityState === 'visible' && !handsFree.wakeLock) {
+    hfRequestWakeLock(handsFree.runId);
+  }
+});
+
 function drillAnswerText(step) {
   const missing = new Set((state.drill.missing || []).map((w) => norm(w)));
   return String(step.expect).split(/(\s+)/).map((part) => {
@@ -7841,6 +8118,12 @@ function renderDrill() {
   const active = !!d.scenario;
   picker.hidden = active;
   card.hidden = !active;
+  const hf = handsFree.active && active;
+  const bar = $('#drivingBar');
+  if (bar) bar.hidden = !hf;
+  const startWrap = $('#drivingStartWrap');
+  if (startWrap) startWrap.hidden = hf;
+  document.body.classList.toggle('driving-on', hf);
   if (!active) return;
 
   const sc = d.scenario;
@@ -7865,7 +8148,7 @@ function renderDrill() {
 
   const locked = d.done || d.readyNext;
   const answerRow = $('#drillAnswerRow');
-  if (answerRow) answerRow.hidden = d.done;
+  if (answerRow) answerRow.hidden = d.done || hf;
   const input = $('#drillInput');
   const check = $('#drillCheck');
   const mic = $('#drillMicBtn');
@@ -7874,7 +8157,12 @@ function renderDrill() {
   if (mic) mic.disabled = locked || !SR;
 
   const nextRow = $('#drillNextRow');
-  if (nextRow) nextRow.hidden = !d.readyNext;
+  if (nextRow) nextRow.hidden = !d.readyNext || hf;
+
+  const status = $('#drivingStatus');
+  if (status && hf) {
+    status.textContent = t('hfStatus', { i: Math.min(handsFree.step + 1, total), n: total });
+  }
 
   const done = $('#drillDone');
   if (done) {
@@ -7893,6 +8181,7 @@ function renderRoleplay() {
 /* ---------- drill flow ---------- */
 function drillStart(scenario) {
   if (!scenario) return;
+  handsFreeStop(true);
   stopRoleplayMic();
   cancelAllSpeech();
   const d = state.drill;
@@ -7992,6 +8281,7 @@ function drillRestart() {
 }
 
 function drillChange() {
+  handsFreeStop(true);
   stopRoleplayMic();
   cancelAllSpeech();
   const d = state.drill;
@@ -8159,7 +8449,10 @@ function showView(view) {
     if (retellListening) stopRetellMic();
     if (listening) { try { recog && recog.stop(); } catch (e) { /* noop */ } }
   }
-  if (v === 'stories' && state.view === 'roleplay') stopRoleplayMic();
+  if (v === 'stories' && state.view === 'roleplay') {
+    stopRoleplayMic();
+    handsFreeStop(true);
+  }
 
   state.view = v;
   syncViewTabs();
