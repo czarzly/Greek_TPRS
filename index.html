@@ -428,6 +428,7 @@ html[lang="en"] .tm-answer-he{text-align:left;direction:rtl}
 .vl-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
 .vl-option{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font-size:1rem;font-weight:800;color:#22313a;cursor:pointer;text-align:center;direction:ltr}
 .vl-option:hover{border-color:var(--brand);background:#f4fbf8}
+.vl-why{margin-top:7px;font-size:.84rem;color:#6f6453;line-height:1.55}
 .vl-input{margin-top:2px}
 .vl-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .vl-answer{margin-top:14px;border:1px solid #f0d9ad;border-radius:14px;padding:12px;background:#fff8ea}
@@ -3783,6 +3784,8 @@ const UI_STRINGS = {
     vlNext: 'המשך',
     vlCorrect: '✅ מעולה! הצורה נכונה.',
     vlWrong: 'עוד לא. נסו שוב — שימו לב לגזע ולסיומת.',
+    vlWhyTense: 'זוהי צורת {wrongTense} של אותו פועל, אבל מילת הזמן בשאלה היא {anchor}, ולכן צריך {rightTense}. שימו לב גם לגוף {person}.',
+    vlWhyPerson: 'זה אותו זמן ({tense}), אבל זו צורת {wrongPerson} — בשאלה מופיע {rightPerson}, ולכן צריך את הצורה שמתאימה לו.',
     vlAnswerWas: 'התשובה הנכונה:',
     vlAnswerTitle: 'הצורה הנכונה',
     vlHeard: 'המיקרופון שמע:',
@@ -4131,6 +4134,8 @@ const UI_STRINGS = {
     vlNext: 'Next',
     vlCorrect: '✅ Excellent! That is the correct form.',
     vlWrong: 'Not yet. Try again — check the stem and the ending.',
+    vlWhyTense: 'This is the {wrongTense} form of the same verb, but the time word is {anchor}, so the answer must be {rightTense}. Watch the person too: {person}.',
+    vlWhyPerson: 'The tense is right ({tense}), but this is the {wrongPerson} form. The question uses {rightPerson}, so choose the form for that person.',
     vlAnswerWas: 'The correct answer:',
     vlAnswerTitle: 'The correct form',
     vlHeard: 'The microphone heard:',
@@ -6622,6 +6627,37 @@ const VL_VERBS = [
   { id: 'vlepo', lemma: 'βλέπω', family: 'irr', person: 'eseis', he: 'לראות', en: 'see', obj: { el: 'τη θάλασσα', he: 'את הים', en: 'the sea' }, forms: { present: 'βλέπετε', past: 'είδατε', future: 'θα δείτε' } },
   { id: 'erchomai', lemma: 'έρχομαι', family: 'irr', person: 'autoi', he: 'לבוא', en: 'come', obj: { el: 'σπίτι', he: 'הביתה', en: 'home' }, forms: { present: 'έρχονται', past: 'ήρθαν', future: 'θα έρθουν' } }
 ];
+
+// One extra person per verb keeps every distractor inside the same verb.
+const VL_ALT = {
+  agorazo: { person: 'emeis', forms: { present: 'αγοράζουμε', past: 'αγοράσαμε', future: 'θα αγοράσουμε' } },
+  plirono: { person: 'emeis', forms: { present: 'πληρώνουμε', past: 'πληρώσαμε', future: 'θα πληρώσουμε' } },
+  diavazo: { person: 'emeis', forms: { present: 'διαβάζουμε', past: 'διαβάσαμε', future: 'θα διαβάσουμε' } },
+  archizo: { person: 'ego', forms: { present: 'αρχίζω', past: 'άρχισα', future: 'θα αρχίσω' } },
+  klino: { person: 'emeis', forms: { present: 'κλείνουμε', past: 'κλείσαμε', future: 'θα κλείσουμε' } },
+  milao: { person: 'emeis', forms: { present: 'μιλάμε', past: 'μιλήσαμε', future: 'θα μιλήσουμε' } },
+
+  grafo: { person: 'emeis', forms: { present: 'γράφουμε', past: 'γράψαμε', future: 'θα γράψουμε' } },
+  douleuo: { person: 'emeis', forms: { present: 'δουλεύουμε', past: 'δουλέψαμε', future: 'θα δουλέψουμε' } },
+  mageirevo: { person: 'emeis', forms: { present: 'μαγειρεύουμε', past: 'μαγειρέψαμε', future: 'θα μαγειρέψουμε' } },
+  taxidevo: { person: 'ego', forms: { present: 'ταξιδεύω', past: 'ταξίδεψα', future: 'θα ταξιδέψω' } },
+  epistrefo: { person: 'emeis', forms: { present: 'επιστρέφουμε', past: 'επιστρέψαμε', future: 'θα επιστρέψουμε' } },
+  kovo: { person: 'emeis', forms: { present: 'κόβουμε', past: 'κόψαμε', future: 'θα κόψουμε' } },
+
+  anoigo: { person: 'emeis', forms: { present: 'ανοίγουμε', past: 'ανοίξαμε', future: 'θα ανοίξουμε' } },
+  ftiachno: { person: 'emeis', forms: { present: 'φτιάχνουμε', past: 'φτιάξαμε', future: 'θα φτιάξουμε' } },
+  prosecho: { person: 'emeis', forms: { present: 'προσέχουμε', past: 'προσέξαμε', future: 'θα προσέξουμε' } },
+  allazo: { person: 'ego', forms: { present: 'αλλάζω', past: 'άλλαξα', future: 'θα αλλάξω' } },
+  dialego: { person: 'emeis', forms: { present: 'διαλέγουμε', past: 'διαλέξαμε', future: 'θα διαλέξουμε' } },
+  psachno: { person: 'emeis', forms: { present: 'ψάχνουμε', past: 'ψάξαμε', future: 'θα ψάξουμε' } },
+
+  pao: { person: 'emeis', forms: { present: 'πάμε', past: 'πήγαμε', future: 'θα πάμε' } },
+  troo: { person: 'emeis', forms: { present: 'τρώμε', past: 'φάγαμε', future: 'θα φάμε' } },
+  pino: { person: 'emeis', forms: { present: 'πίνουμε', past: 'ήπιαμε', future: 'θα πιούμε' } },
+  leo: { person: 'ego', forms: { present: 'λέω', past: 'είπα', future: 'θα πω' } },
+  vlepo: { person: 'emeis', forms: { present: 'βλέπουμε', past: 'είδαμε', future: 'θα δούμε' } },
+  erchomai: { person: 'emeis', forms: { present: 'ερχόμαστε', past: 'ήρθαμε', future: 'θα έρθουμε' } }
+};
 
 const VL_ITEMS = VL_VERBS.flatMap((verb) => ['future', 'present', 'past'].map((tense) => ({
   key: verb.id + '|' + verb.person + '|' + tense,
@@ -9816,25 +9852,58 @@ function vlTranslationHTML(item) {
   return state.lang === 'en' ? en + he : he + en;
 }
 
+function vlTimeDistractor(item) {
+  const tense = item.tense === 'present' ? 'past' : 'present';
+  return { form: item.verb.forms[tense], tense, person: item.person };
+}
+
+function vlPersonDistractor(item) {
+  const alt = VL_ALT[item.verb.id];
+  return alt ? { form: alt.forms[item.tense], tense: item.tense, person: alt.person } : null;
+}
+
 function vlBuildOptions(item) {
-  const seen = new Set([norm(item.form)]);
-  const out = [];
-  const groups = [
-    VL_ITEMS.filter((x) => x.key !== item.key && x.tense === item.tense && x.person === item.person),
-    VL_ITEMS.filter((x) => x.key !== item.key && x.tense === item.tense),
-    VL_ITEMS.filter((x) => x.key !== item.key)
-  ];
-  for (const group of groups) {
-    for (const x of vlShuffle(group)) {
-      if (out.length >= 3) break;
-      const n = norm(x.form);
-      if (!n || seen.has(n)) continue;
-      seen.add(n);
-      out.push(x.form);
-    }
-    if (out.length >= 3) break;
+  const time = vlTimeDistractor(item);
+  const person = vlPersonDistractor(item);
+  const forms = [];
+  const push = (form) => {
+    if (!form) return;
+    const n = norm(form);
+    if (!n || forms.some((f) => norm(f) === n)) return;
+    forms.push(form);
+  };
+  push(item.form);
+  push(time && time.form);
+  push(person && person.form);
+  ['present', 'past', 'future'].forEach((tense) => push(forms.length < 3 && item.verb.forms[tense]));
+  return vlShuffle(forms.slice(0, 3));
+}
+
+function vlOptionExplanation(item, said) {
+  const n = norm(said);
+  if (!n) return '';
+  const time = vlTimeDistractor(item);
+  const person = vlPersonDistractor(item);
+  const personText = (id) => {
+    const p = VL_PERSONS[id] || VL_PERSONS.ego;
+    return state.lang === 'en' ? `${p.en} (${p.el})` : `${p.he} (${p.el})`;
+  };
+  if (time && norm(time.form) === n) {
+    return t('vlWhyTense', {
+      wrongTense: t(vlTenseShortKey(time.tense)),
+      rightTense: t(vlTenseShortKey(item.tense)),
+      anchor: state.lang === 'en' ? item.anchor.en : item.anchor.he,
+      person: personText(item.person)
+    });
   }
-  return vlShuffle([item.form, ...out]);
+  if (person && norm(person.form) === n) {
+    return t('vlWhyPerson', {
+      tense: t(vlTenseShortKey(item.tense)),
+      wrongPerson: personText(person.person),
+      rightPerson: personText(item.person)
+    });
+  }
+  return '';
 }
 
 function vlSetCurrent(item) {
@@ -9998,6 +10067,8 @@ function vlCheck() {
   }
 
   vlMarkBoost(item);
+  const why = vlOptionExplanation(item, said);
+  const whyHTML = why ? `<div class="vl-why">${esc(why)}</div>` : '';
   if (st.attempts >= 2) {
     st.showAnswer = true;
     st.readyNext = true;
@@ -10005,7 +10076,7 @@ function vlCheck() {
       kind: 'warn',
       html: `<div class="fb-title">${esc(t('vlAnswerWas'))}</div>
         <div style="margin-top:5px"><span class="el" dir="ltr">${esc(item.form)}</span></div>
-        <div style="margin-top:5px">${esc(t('vlHeard'))} <b dir="ltr">${esc(said)}</b></div>`
+        <div style="margin-top:5px">${esc(t('vlHeard'))} <b dir="ltr">${esc(said)}</b></div>${whyHTML}`
     };
     renderVerbLab();
     vlSpeakTarget(item);
@@ -10013,7 +10084,7 @@ function vlCheck() {
     st.feedback = {
       kind: 'bad',
       html: `<div class="fb-title">${esc(t('vlWrong'))}</div>
-        <div style="margin-top:5px">${esc(t('vlHeard'))} <b dir="ltr">${esc(said)}</b></div>`
+        <div style="margin-top:5px">${esc(t('vlHeard'))} <b dir="ltr">${esc(said)}</b></div>${whyHTML}`
     };
     renderVerbLab();
   }
