@@ -4911,7 +4911,7 @@ function getOpenAiAudio(text, rate) {
   return job;
 }
 
-function playUrl(url) {
+function playUrl(url, rate) {
   return new Promise((resolve) => {
     const audio = ttsAudio;
     unlockClipActive = false;
@@ -4934,6 +4934,7 @@ function playUrl(url) {
       audio.src = url;
       audio.currentTime = 0;
       audio.volume = 1;
+      audio.playbackRate = Math.max(0.5, Math.min(2, Number(rate) || 1));
     } catch (e) { finish(false); return; }
     const p = audio.play();
     if (p && typeof p.catch === 'function') p.catch(() => finish(false));
@@ -5030,8 +5031,64 @@ async function prepareSpeechLang(lang) {
   activeSpeechLang = target;
 }
 
+let localAudioManifest = null;
+let localAudioManifestPromise = null;
+const localAudioIdCache = new Map();
+
+function localAudioLang(lang) {
+  const value = String(lang || '').toLowerCase();
+  if (value.startsWith('el')) return 'el';
+  if (value.startsWith('he') || value === 'iw' || value.startsWith('iw-')) return 'he';
+  return null;
+}
+
+async function localAudioId(lang, text) {
+  const code = localAudioLang(lang);
+  if (!code || !text) return null;
+  const key = code + '|' + text;
+  if (localAudioIdCache.has(key)) return localAudioIdCache.get(key);
+  try {
+    if (!window.crypto || !crypto.subtle || typeof TextEncoder === 'undefined') return null;
+    const bytes = new TextEncoder().encode(key);
+    const digest = await crypto.subtle.digest('SHA-1', bytes);
+    const id = code + '_' + Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 10);
+    localAudioIdCache.set(key, id);
+    return id;
+  } catch (e) {
+    return null;
+  }
+}
+
+function loadLocalAudioManifest() {
+  if (localAudioManifest) return Promise.resolve(localAudioManifest);
+  if (!localAudioManifestPromise) {
+    localAudioManifestPromise = fetch(new URL('audio/manifest.json', document.baseURI).href, { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const ids = data && Array.isArray(data.ids) ? data.ids : [];
+        localAudioManifest = new Set(ids);
+        return localAudioManifest;
+      })
+      .catch(() => {
+        localAudioManifest = new Set();
+        return localAudioManifest;
+      });
+  }
+  return localAudioManifestPromise;
+}
+
+async function playLocalTts(text, lang, rate) {
+  const id = await localAudioId(lang, text);
+  if (!id) return false;
+  const ids = await loadLocalAudioManifest();
+  const canTry = !ids || ids.has(id) || (ids.size === 0 && location.protocol === 'file:');
+  if (!canTry) return false;
+  const url = new URL('audio/' + id + '.mp3', document.baseURI).href;
+  return playUrl(url, rate);
+}
+
 async function speak(text, opts = {}) {
-  const clean = String(text || '').trim();
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
   if (!clean) return;
   const my = speakToken;
   const rate = Math.max(0.3, Math.min(1.6, opts.rate || state.rate || 1));
@@ -5039,6 +5096,10 @@ async function speak(text, opts = {}) {
 
   await prepareSpeechLang(lang);
   if (my !== speakToken) return;
+
+  const localPlayed = await playLocalTts(clean, lang, rate);
+  if (my !== speakToken) return;
+  if (localPlayed) return;
 
   const engine = ttsEngine();
   const googleFirst = shouldUseGoogleTts(lang);
