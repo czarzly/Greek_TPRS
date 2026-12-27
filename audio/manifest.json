@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "provider": "gtts",
+  "provider": "gtts+edge",
   "voices": {
     "el": "el-GR-AthinaNeural",
-    "he": "he-IL-HilaNeural"
+    "he": "he-IL-AvriNeural"
   },
   "ids": [
     "el_0002739809",

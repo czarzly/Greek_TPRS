@@ -7760,7 +7760,7 @@ const AUDIO_MAP = {
 let localAudioManifest = null;
 let localAudioManifestPromise = null;
 const localAudioIdCache = new Map();
-const LOCAL_AUDIO_VERSION = '3';
+const LOCAL_AUDIO_VERSION = '5';
 
 function appAudioUrl(file) {
   if (location.protocol === 'file:') return new URL('audio/' + file, document.baseURI).href;
